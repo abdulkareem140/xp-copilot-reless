@@ -4,6 +4,8 @@ XPCopilot is a voice-controlled First Officer plugin for X-Plane 12.
 Hold push-to-talk and give commands: *"gear up"*, *"flaps one"*, *"heading two seven zero"*, *"autopilot one on"*.
 The F/O checks limits, carries out the action, verifies it, and reads it back. It also makes the standard callouts by itself (100 knots, V1, Rotate, Positive climb, 1000 to go, Spoilers, Reverse green, 70 knots).
 
+It does the **F/O's own work**: after landing it disarms the spoilers, retracts the flaps, switches the lights and starts the APU, and it offers each checklist at the right moment (*"Before takeoff checklist?"* while you taxi, *"After landing checklist?"* after you vacate). Say *"start the APU"*, *"lined up"* or *"flows off"* any time.
+
 It also reads the **checklists** with you (*"before start checklist"*): it reads each item, you answer, and it checks the aircraft. If the parking brake isn't set, it says *"Check parking brake"*.
 
 Everything runs offline, with no subscription.
