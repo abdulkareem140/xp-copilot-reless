@@ -11,7 +11,7 @@ XPCopilot is a native X-Plane 12 plugin (C++, XPLM SDK 4.x) that acts as your Pi
 - **Everything runs offline.** Speech recognition is Vosk and the voice is Piper (four natural voices included: American and British, male and female) or the system voice. There is no cloud service and no subscription.
 - **New aircraft without recompiling.** Each aircraft is a JSON profile. A profile inherits the generic one and overrides only what differs.
 
-Status: **v1.5.0.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
+Status: **v1.6.0.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
 
 ## Supported aircraft
 
@@ -36,7 +36,7 @@ Each new profile has its own checklists (`checklists/b737.json`, `b777.json`, `m
 
 ### Updates with SkunkCrafts Updater
 
-From 1.5.0 the plugin folder has a `skunkcrafts_updater.cfg`, so [SkunkCrafts Updater](https://forums.x-plane.org/index.php?/forums/topic/292710-skunkcrafts-updater-standalone-client/) finds XPCopilot by itself and updates it: install the zip once, then let the updater bring each new version. It downloads only the files that changed. It never touches `config.json`, `settings.json` or `crash.txt`.
+From 1.6.0 the plugin folder has a `skunkcrafts_updater.cfg`, so [SkunkCrafts Updater](https://forums.x-plane.org/index.php?/forums/topic/292710-skunkcrafts-updater-standalone-client/) finds XPCopilot by itself and updates it: install the zip once, then let the updater bring each new version. It downloads only the files that changed. It never touches `config.json`, `settings.json` or `crash.txt`.
 
 ## The window
 
