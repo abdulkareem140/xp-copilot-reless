@@ -10,7 +10,7 @@ Like a real F/O it **confirms the runway** with you (*"Runway two seven left, co
 
 Say *"go around"* and it sets the go-around flaps, calls *"Positive climb"* and re-arms its flows. It also tunes the radios (*"com one one two one decimal five"*, *"squawk four two one seven"*, *"q n h one zero one three"*), gives the departure and approach **briefings**, starts **BetterPushback** (*"push back"*) and makes cabin announcements.
 
-It also reads the **checklists** with you (*"before start checklist"*): it reads each item, you answer, and it checks the aircraft. If the parking brake isn't set, it says *"Check parking brake"*.
+It also reads the **checklists** with you (*"before start checklist"*): it reads each item, you answer, he confirms *"Check"* and checks the aircraft. If the parking brake or the beacon isn't set, he says so and sets it himself.
 
 Everything runs offline, with no subscription. The F/O speaks with a natural neural voice; four are included (American or British, male or female).
 
