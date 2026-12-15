@@ -32,7 +32,7 @@ Everything runs offline, with no subscription. The F/O speaks with a natural neu
 
 ### Updates with SkunkCrafts Updater
 
-From version 1.5.0, [SkunkCrafts Updater](https://forums.x-plane.org/index.php?/forums/topic/292710-skunkcrafts-updater-standalone-client/) finds XPCopilot by itself (the folder has a `skunkcrafts_updater.cfg`). Install the zip once, and the updater brings each new version. It downloads only the files that changed. It never touches your `config.json`, `settings.json` or `crash.txt`.
+From version 1.6.0, [SkunkCrafts Updater](https://forums.x-plane.org/index.php?/forums/topic/292710-skunkcrafts-updater-standalone-client/) finds XPCopilot by itself (the folder has a `skunkcrafts_updater.cfg`). Install the zip once, and the updater brings each new version. It downloads only the files that changed. It never touches your `config.json`, `settings.json` or `crash.txt`.
 
 Open the window from **Plugins > XPCopilot**. You can also type commands there. Settings are saved automatically.
 
