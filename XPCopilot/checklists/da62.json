@@ -1,0 +1,348 @@
+{
+  "name": "Diamond DA62 checklists",
+  "_comment": "Read by the First Officer. Answer by voice ('checked', 'set', or the response), or press Check. Items with a 'check' are verified in the aircraft. 'fo' items are answered by the F/O. Piston twin: no APU, no V1.",
+  "lists": [
+    {
+      "id": "before_start",
+      "name": "Before engine start",
+      "items": [
+        {
+          "c": "Preflight inspection",
+          "r": "Completed"
+        },
+        {
+          "c": "Doors",
+          "r": "Closed and locked"
+        },
+        {
+          "c": "Seat belts",
+          "r": "Fastened"
+        },
+        {
+          "c": "Parking brake",
+          "r": "Set",
+          "check": {
+            "dataref": "sim/cockpit2/controls/parking_brake_ratio",
+            "op": ">=",
+            "value": 0.9
+          },
+          "fix": {
+            "action": "PARK_BRAKE_SET"
+          }
+        },
+        {
+          "c": "Electrical master",
+          "r": "On"
+        },
+        {
+          "c": "Fuel quantity",
+          "r": "Checked"
+        },
+        {
+          "c": "Anti collision light",
+          "r": "On",
+          "check": {
+            "dataref": "sim/cockpit2/switches/beacon_on",
+            "value": 1
+          },
+          "fo": true,
+          "fix": {
+            "action": "BEACON",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "after_start",
+      "name": "After engine start",
+      "items": [
+        {
+          "c": "Engine instruments",
+          "r": "In the green"
+        },
+        {
+          "c": "Avionics master",
+          "r": "On"
+        },
+        {
+          "c": "Alternators",
+          "r": "Checked"
+        },
+        {
+          "c": "Flaps",
+          "r": "Checked"
+        }
+      ],
+      "spoken": [
+        "after start",
+        "after engine start"
+      ]
+    },
+    {
+      "id": "before_takeoff",
+      "name": "Before takeoff",
+      "items": [
+        {
+          "c": "Engine run up",
+          "r": "Completed"
+        },
+        {
+          "c": "Flight controls",
+          "r": "Free and correct"
+        },
+        {
+          "c": "Trim",
+          "r": "Set for takeoff"
+        },
+        {
+          "c": "Flaps",
+          "r": "Up or approach"
+        },
+        {
+          "c": "Fuel selectors",
+          "r": "On"
+        },
+        {
+          "c": "Autopilot",
+          "r": "Off"
+        },
+        {
+          "c": "Landing lights",
+          "r": "On",
+          "check": {
+            "dataref": "sim/cockpit2/switches/landing_lights_on",
+            "value": 1
+          },
+          "fo": true,
+          "fix": {
+            "action": "LANDING_LIGHTS",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        },
+        {
+          "c": "Strobe lights",
+          "r": "On",
+          "check": {
+            "dataref": "sim/cockpit2/switches/strobe_lights_on",
+            "value": 1
+          },
+          "fo": true,
+          "fix": {
+            "action": "STROBES",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        },
+        {
+          "c": "Takeoff runway",
+          "r": "Confirmed"
+        }
+      ],
+      "spoken": [
+        "before takeoff",
+        "before take off"
+      ]
+    },
+    {
+      "id": "after_takeoff",
+      "name": "After takeoff",
+      "items": [
+        {
+          "c": "Landing gear",
+          "r": "Up",
+          "check": {
+            "dataref": "sim/cockpit2/controls/gear_handle_down",
+            "value": 0
+          },
+          "fo": true
+        },
+        {
+          "c": "Flaps",
+          "r": "Up",
+          "check": {
+            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+            "op": "<",
+            "value": 0.05
+          },
+          "fo": true
+        },
+        {
+          "c": "Power",
+          "r": "Climb power set"
+        }
+      ],
+      "spoken": [
+        "after takeoff",
+        "after take off",
+        "climb"
+      ]
+    },
+    {
+      "id": "approach",
+      "name": "Approach",
+      "items": [
+        {
+          "c": "Approach briefing",
+          "r": "Completed"
+        },
+        {
+          "c": "Altimeter",
+          "r": "Set"
+        },
+        {
+          "c": "Minimums",
+          "r": "Set",
+          "check": {
+            "var": "mins",
+            "op": ">",
+            "value": 0,
+            "unknown": false
+          }
+        },
+        {
+          "c": "Fuel selectors",
+          "r": "On"
+        }
+      ],
+      "spoken": [
+        "descent",
+        "approach"
+      ]
+    },
+    {
+      "id": "landing",
+      "name": "Before landing",
+      "items": [
+        {
+          "c": "Landing gear",
+          "r": "Down, three green",
+          "check": {
+            "dataref": "sim/cockpit2/controls/gear_handle_down",
+            "value": 1
+          },
+          "fo": true
+        },
+        {
+          "c": "Flaps",
+          "r": "As required"
+        },
+        {
+          "c": "Landing lights",
+          "r": "On",
+          "check": {
+            "dataref": "sim/cockpit2/switches/landing_lights_on",
+            "value": 1
+          },
+          "fo": true,
+          "fix": {
+            "action": "LANDING_LIGHTS",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        }
+      ],
+      "spoken": [
+        "landing",
+        "before landing"
+      ]
+    },
+    {
+      "id": "after_landing",
+      "name": "After landing",
+      "items": [
+        {
+          "c": "Flaps",
+          "r": "Up",
+          "check": {
+            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+            "op": "<",
+            "value": 0.05
+          },
+          "fo": true
+        },
+        {
+          "c": "Strobe lights",
+          "r": "Off",
+          "check": {
+            "dataref": "sim/cockpit2/switches/strobe_lights_on",
+            "value": 0
+          },
+          "fo": true,
+          "fix": {
+            "action": "STROBES",
+            "slots": {
+              "onoff": "off"
+            }
+          }
+        },
+        {
+          "c": "Transponder",
+          "r": "As required"
+        }
+      ],
+      "spoken": [
+        "after landing"
+      ]
+    },
+    {
+      "id": "shutdown",
+      "name": "Shutdown",
+      "items": [
+        {
+          "c": "Parking brake",
+          "r": "Set",
+          "check": {
+            "dataref": "sim/cockpit2/controls/parking_brake_ratio",
+            "op": ">=",
+            "value": 0.9
+          },
+          "fix": {
+            "action": "PARK_BRAKE_SET"
+          }
+        },
+        {
+          "c": "Avionics master",
+          "r": "Off"
+        },
+        {
+          "c": "Engine master switches",
+          "r": "Off",
+          "check": {
+            "all": [
+              {
+                "dataref": "sim/flightmodel/engine/ENGN_running",
+                "index": 0,
+                "value": 0
+              },
+              {
+                "dataref": "sim/flightmodel/engine/ENGN_running",
+                "index": 1,
+                "value": 0
+              }
+            ]
+          }
+        },
+        {
+          "c": "Electrical master",
+          "r": "Off"
+        },
+        {
+          "c": "Anti collision light",
+          "r": "Off"
+        }
+      ],
+      "spoken": [
+        "shutdown",
+        "shut down",
+        "parking"
+      ]
+    }
+  ]
+}

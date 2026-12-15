@@ -1,0 +1,9 @@
+{
+  "_comment": "The neural voices offered in Settings > Voice, in this order. Each needs <id>.onnx and <id>.onnx.json in this folder. Other Piper voices you put here are listed too, by file name.",
+  "voices": [
+    { "id": "en_US-joe-medium",                    "label": "American male (Joe)" },
+    { "id": "en_US-kristin-medium",                "label": "American female (Kristin)" },
+    { "id": "en_GB-northern_english_male-medium",  "label": "British male (Northern English)" },
+    { "id": "en_GB-cori-medium",                   "label": "British female (Cori)" }
+  ]
+}

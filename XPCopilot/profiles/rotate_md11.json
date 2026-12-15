@@ -1,0 +1,155 @@
+{
+  "name": "Rotate MD-11",
+  "inherits": "_generic",
+  "checklists": "md11",
+  "_comment": "Rotate MD-11 / MD-11F (three engines). UNVERIFIED names (from public documentation and memory): the first alternative that exists is used, and Log.txt lists anything this aircraft does not have. Send the Log.txt and these get fixed.",
+  "match": [
+    {
+      "author_contains": [
+        "Rotate"
+      ],
+      "path_contains": [
+        "MD-11",
+        "MD11",
+        "md11"
+      ]
+    },
+    {
+      "path_contains": [
+        "Rotate-MD-11",
+        "Rotate MD-11",
+        "MD-11F"
+      ]
+    },
+    {
+      "icao": [
+        "MD11"
+      ]
+    }
+  ],
+  "go_around_flaps": {
+    "fifty": "twenty eight",
+    "thirty five": "twenty eight"
+  },
+  "actions": {
+    "FLAPS": {
+      "_comment": "MD-11 flap handle: UP/RET 15 20 25 28 35 50. UNVERIFIED detent spacing (assumed even) and placard speeds.",
+      "require": [
+        {
+          "dataref": "sim/flightmodel/position/indicated_airspeed",
+          "op": "<=",
+          "value": {
+            "slot": "flaps",
+            "map": {
+              "zero": 999,
+              "fifteen": 255,
+              "twenty": 240,
+              "twenty five": 220,
+              "twenty eight": 210,
+              "thirty five": 190,
+              "fifty": 175
+            }
+          },
+          "fail": "Unable, speed too high for flaps {flaps}"
+        }
+      ],
+      "do": [
+        {
+          "step_to": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+          "target": {
+            "slot": "flaps",
+            "map": {
+              "zero": 0.0,
+              "fifteen": 0.1667,
+              "twenty": 0.3333,
+              "twenty five": 0.5,
+              "twenty eight": 0.6667,
+              "thirty five": 0.8333,
+              "fifty": 1.0
+            }
+          },
+          "inc_cmd": "sim/flight_controls/flaps_down",
+          "dec_cmd": "sim/flight_controls/flaps_up",
+          "tolerance": 0.04
+        }
+      ],
+      "verify": {
+        "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+        "op": "==",
+        "tolerance": 0.04,
+        "value": {
+          "slot": "flaps",
+          "map": {
+            "zero": 0.0,
+            "fifteen": 0.1667,
+            "twenty": 0.3333,
+            "twenty five": 0.5,
+            "twenty eight": 0.6667,
+            "thirty five": 0.8333,
+            "fifty": 1.0
+          }
+        }
+      },
+      "reply": "Flaps {flaps}",
+      "reply_airborne": "Speed checked, flaps {flaps}"
+    },
+    "SPOILERS_ARM": {
+      "do": [
+        {
+          "set": "sim/cockpit2/controls/speedbrake_ratio",
+          "value": -0.5
+        }
+      ],
+      "verify": {
+        "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+        "op": "<",
+        "value": -0.4
+      },
+      "reply": "Spoilers armed"
+    }
+  },
+  "flows": [
+    {
+      "id": "after_start",
+      "group": "departure",
+      "phases": [
+        "PARKED",
+        "PUSHBACK",
+        "TAXI"
+      ],
+      "edge": true,
+      "when": {
+        "all": [
+          {
+            "dataref": "sim/flightmodel/engine/ENGN_running",
+            "index": 0,
+            "value": 1
+          },
+          {
+            "dataref": "sim/flightmodel/engine/ENGN_running",
+            "index": 1,
+            "value": 1
+          },
+          {
+            "dataref": "sim/flightmodel/engine/ENGN_running",
+            "index": 2,
+            "value": 1
+          }
+        ]
+      },
+      "delay": 5,
+      "spoken": [
+        "after start"
+      ],
+      "steps": [
+        {
+          "action": "APU_OFF"
+        }
+      ],
+      "checklist": [
+        "after_start",
+        "before_taxi"
+      ]
+    }
+  ]
+}

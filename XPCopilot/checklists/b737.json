@@ -1,0 +1,383 @@
+{
+  "name": "Boeing 737 checklists",
+  "_comment": "Read by the First Officer. Answer by voice ('checked', 'set', or the response), or press Check. Items with a 'check' are verified in the aircraft. 'fo' items are answered by the F/O.",
+  "lists": [
+    {
+      "id": "before_start",
+      "name": "Before start",
+      "items": [
+        {
+          "c": "Flight deck door",
+          "r": "Closed and locked"
+        },
+        {
+          "c": "Fuel",
+          "r": "Checked, pumps on"
+        },
+        {
+          "c": "Passenger signs",
+          "r": "Set",
+          "check": {
+            "dataref": "sim/cockpit2/switches/fasten_seat_belts",
+            "op": ">=",
+            "value": 1
+          },
+          "fix": {
+            "action": "SEATBELTS",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        },
+        {
+          "c": "Windows",
+          "r": "Locked"
+        },
+        {
+          "c": "MCP",
+          "r": "V2, heading, altitude set"
+        },
+        {
+          "c": "Takeoff speeds",
+          "r": "V1, VR, V2 set",
+          "check": {
+            "var": "v1",
+            "op": ">",
+            "value": 0,
+            "unknown": false
+          },
+          "hint": "V speeds are not entered in the FMS"
+        },
+        {
+          "c": "CDU preflight",
+          "r": "Completed"
+        },
+        {
+          "c": "Rudder and aileron trim",
+          "r": "Free and zero"
+        },
+        {
+          "c": "Taxi and takeoff briefing",
+          "r": "Completed"
+        },
+        {
+          "c": "Anti collision light",
+          "r": "On",
+          "check": {
+            "dataref": "sim/cockpit2/switches/beacon_on",
+            "value": 1
+          },
+          "fo": true,
+          "fix": {
+            "action": "BEACON",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "before_taxi",
+      "name": "Before taxi",
+      "items": [
+        {
+          "c": "Generators",
+          "r": "On"
+        },
+        {
+          "c": "Probe heat",
+          "r": "On"
+        },
+        {
+          "c": "Anti ice",
+          "r": "As required"
+        },
+        {
+          "c": "Isolation valve",
+          "r": "Auto"
+        },
+        {
+          "c": "Engine start switches",
+          "r": "Continuous"
+        },
+        {
+          "c": "Recall",
+          "r": "Checked"
+        },
+        {
+          "c": "Autobrake",
+          "r": "RTO"
+        },
+        {
+          "c": "Engine start levers",
+          "r": "Idle"
+        },
+        {
+          "c": "Flight controls",
+          "r": "Checked"
+        },
+        {
+          "c": "Ground equipment",
+          "r": "Clear"
+        }
+      ],
+      "spoken": [
+        "before taxi",
+        "after start"
+      ]
+    },
+    {
+      "id": "before_takeoff",
+      "name": "Before takeoff",
+      "items": [
+        {
+          "c": "Flaps",
+          "r": "Set, green light",
+          "check": {
+            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+            "op": ">",
+            "value": 0.05
+          },
+          "fo": true
+        },
+        {
+          "c": "Stabilizer trim",
+          "r": "Set"
+        },
+        {
+          "c": "Takeoff runway",
+          "r": "Confirmed"
+        }
+      ],
+      "spoken": [
+        "before takeoff",
+        "before take off"
+      ]
+    },
+    {
+      "id": "after_takeoff",
+      "name": "After takeoff",
+      "items": [
+        {
+          "c": "Engine bleeds",
+          "r": "On"
+        },
+        {
+          "c": "Packs",
+          "r": "Auto"
+        },
+        {
+          "c": "Landing gear",
+          "r": "Up and off",
+          "check": {
+            "dataref": "sim/cockpit2/controls/gear_handle_down",
+            "value": 0
+          },
+          "fo": true
+        },
+        {
+          "c": "Flaps",
+          "r": "Up, no lights",
+          "check": {
+            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+            "op": "<",
+            "value": 0.05
+          },
+          "fo": true
+        }
+      ],
+      "spoken": [
+        "after takeoff",
+        "after take off",
+        "climb"
+      ]
+    },
+    {
+      "id": "approach",
+      "name": "Descent and approach",
+      "items": [
+        {
+          "c": "Pressurization",
+          "r": "Landing altitude set"
+        },
+        {
+          "c": "Recall",
+          "r": "Checked"
+        },
+        {
+          "c": "Autobrake",
+          "r": "Set"
+        },
+        {
+          "c": "Landing data",
+          "r": "VREF and minimums set",
+          "check": {
+            "var": "mins",
+            "op": ">",
+            "value": 0,
+            "unknown": false
+          }
+        },
+        {
+          "c": "Approach briefing",
+          "r": "Completed"
+        },
+        {
+          "c": "Altimeters",
+          "r": "Set"
+        }
+      ],
+      "spoken": [
+        "descent",
+        "approach"
+      ]
+    },
+    {
+      "id": "landing",
+      "name": "Landing",
+      "items": [
+        {
+          "c": "Engine start switches",
+          "r": "Continuous"
+        },
+        {
+          "c": "Speedbrake",
+          "r": "Armed",
+          "check": {
+            "any": [
+              {
+                "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+                "op": "<",
+                "value": -0.4
+              },
+              {
+                "dataref": "laminar/B738/flt_ctrls/speedbrake_lever",
+                "op": ">",
+                "value": 0.05
+              }
+            ]
+          },
+          "fo": true,
+          "fix": {
+            "action": "SPOILERS_ARM"
+          }
+        },
+        {
+          "c": "Landing gear",
+          "r": "Down",
+          "check": {
+            "dataref": "sim/cockpit2/controls/gear_handle_down",
+            "value": 1
+          },
+          "fo": true
+        },
+        {
+          "c": "Flaps",
+          "r": "Set, green light",
+          "check": {
+            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+            "op": ">",
+            "value": 0.05
+          },
+          "fo": true
+        }
+      ]
+    },
+    {
+      "id": "shutdown",
+      "name": "Shutdown",
+      "items": [
+        {
+          "c": "Fuel pumps",
+          "r": "Off"
+        },
+        {
+          "c": "Probe heat",
+          "r": "Auto"
+        },
+        {
+          "c": "Hydraulic panel",
+          "r": "Set"
+        },
+        {
+          "c": "Flaps",
+          "r": "Up",
+          "check": {
+            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+            "op": "<",
+            "value": 0.05
+          }
+        },
+        {
+          "c": "Parking brake",
+          "r": "Set",
+          "check": {
+            "dataref": "sim/cockpit2/controls/parking_brake_ratio",
+            "op": ">=",
+            "value": 0.9
+          },
+          "fix": {
+            "action": "PARK_BRAKE_SET"
+          }
+        },
+        {
+          "c": "Engine start levers",
+          "r": "Cutoff",
+          "check": {
+            "all": [
+              {
+                "dataref": "sim/flightmodel/engine/ENGN_running",
+                "index": 0,
+                "value": 0
+              },
+              {
+                "dataref": "sim/flightmodel/engine/ENGN_running",
+                "index": 1,
+                "value": 0
+              }
+            ]
+          }
+        },
+        {
+          "c": "Weather radar",
+          "r": "Off"
+        }
+      ],
+      "spoken": [
+        "shutdown",
+        "shut down",
+        "parking"
+      ]
+    },
+    {
+      "id": "secure",
+      "name": "Secure",
+      "items": [
+        {
+          "c": "IRS mode selectors",
+          "r": "Off"
+        },
+        {
+          "c": "Emergency exit lights",
+          "r": "Off"
+        },
+        {
+          "c": "Window heat",
+          "r": "Off"
+        },
+        {
+          "c": "Packs",
+          "r": "Off"
+        }
+      ],
+      "spoken": [
+        "secure",
+        "secure aircraft",
+        "securing",
+        "securing the aircraft",
+        "securing aircraft"
+      ]
+    }
+  ]
+}

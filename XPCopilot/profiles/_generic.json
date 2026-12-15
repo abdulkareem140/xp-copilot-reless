@@ -1,0 +1,1274 @@
+{
+  "name": "Generic (X-Plane default systems)",
+  "_comment": "Fallback for any aircraft. Uses only standard X-Plane datarefs/commands, so it works fully on the default airliners and partly on add-ons. Aircraft profiles inherit from this one and override what differs.",
+  "checklists": "generic",
+  "vars": {"target_speed": {"dataref": "sim/cockpit2/autopilot/airspeed_dial_kts"}},
+  "actions": {
+              "GEAR_UP": {
+                            "require": [
+                                        {
+                                          "dataref": "sim/flightmodel/failures/onground_any",
+                                          "op": "==",
+                                          "value": 0,
+                                          "fail": "Unable, we are on the ground"
+                                        }
+                                      ],
+                            "do": [{"cmd": "sim/flight_controls/landing_gear_up"}],
+                            "verify": {
+                                        "dataref": "sim/cockpit2/controls/gear_handle_down",
+                                        "op": "==",
+                                        "value": 0
+                                      },
+                            "reply": "Gear up"
+                          },
+              "GEAR_DOWN": {
+                              "do": [{"cmd": "sim/flight_controls/landing_gear_down"}],
+                              "verify": {
+                                          "dataref": "sim/cockpit2/controls/gear_handle_down",
+                                          "op": "==",
+                                          "value": 1
+                                        },
+                              "reply": "Gear down"
+                            },
+              "FLAPS": {
+                          "_comment": "Assumes 4 flap detents. Aircraft profiles should override the map.",
+                          "do": [
+                                  {
+                                    "step_to": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+                                    "target": {
+                                                "slot": "flaps",
+                                                "map": {
+                                                        "zero": 0,
+                                                        "one": 0.25,
+                                                        "two": 0.5,
+                                                        "three": 0.75,
+                                                        "full": 1.0
+                                                      }
+                                              },
+                                    "inc_cmd": "sim/flight_controls/flaps_down",
+                                    "dec_cmd": "sim/flight_controls/flaps_up",
+                                    "tolerance": 0.05
+                                  }
+                                ],
+                          "verify": {
+                                      "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+                                      "op": "==",
+                                      "tolerance": 0.05,
+                                      "value": {
+                                                "slot": "flaps",
+                                                "map": {
+                                                          "zero": 0,
+                                                          "one": 0.25,
+                                                          "two": 0.5,
+                                                          "three": 0.75,
+                                                          "full": 1.0
+                                                        }
+                                              }
+                                    },
+                          "_require": "Full flaps only below the aircraft's VFE (X-Plane's white arc top, sim/aircraft/view/acf_Vfe).",
+                          "require": [
+                                      {
+                                        "any": [
+                                                  {
+                                                    "slot": "flaps",
+                                                    "map": {
+                                                            "zero": 0,
+                                                            "one": 0,
+                                                            "two": 0,
+                                                            "three": 0,
+                                                            "full": 1
+                                                          },
+                                                    "value": 0
+                                                  },
+                                                  {
+                                                    "dataref": "sim/aircraft/view/acf_Vfe",
+                                                    "op": "<=",
+                                                    "value": 0
+                                                  },
+                                                  {
+                                                    "dataref": "sim/flightmodel/position/indicated_airspeed",
+                                                    "op": "<=",
+                                                    "value": {"dataref": "sim/aircraft/view/acf_Vfe"}
+                                                  }
+                                                ],
+                                        "fail": "Unable, speed too high for flaps {flaps}"
+                                      }
+                                    ],
+                          "reply": "Flaps {flaps}",
+                          "reply_airborne": "Speed checked, flaps {flaps}"
+                        },
+              "COM1_TUNE": {
+                              "do": [
+                                      {
+                                        "set": "sim/cockpit2/radios/actuators/com1_standby_frequency_hz_833",
+                                        "value": "$freq"
+                                      },
+                                      {"cmd": "sim/radios/com1_standy_flip|sim/radios/com1_standby_flip"}
+                                    ],
+                              "verify": {
+                                          "dataref": "sim/cockpit2/radios/actuators/com1_frequency_hz_833",
+                                          "value": "$freq",
+                                          "tolerance": 0.5
+                                        },
+                              "reply": "{freq:freq}, com one"
+                            },
+              "COM2_TUNE": {
+                              "do": [
+                                      {
+                                        "set": "sim/cockpit2/radios/actuators/com2_standby_frequency_hz_833",
+                                        "value": "$freq"
+                                      },
+                                      {"cmd": "sim/radios/com2_standy_flip|sim/radios/com2_standby_flip"}
+                                    ],
+                              "verify": {
+                                          "dataref": "sim/cockpit2/radios/actuators/com2_frequency_hz_833",
+                                          "value": "$freq",
+                                          "tolerance": 0.5
+                                        },
+                              "reply": "{freq:freq}, com two"
+                            },
+              "COM1_STBY": {
+                              "do": [
+                                      {
+                                        "set": "sim/cockpit2/radios/actuators/com1_standby_frequency_hz_833",
+                                        "value": "$freq"
+                                      }
+                                    ],
+                              "verify": {
+                                          "dataref": "sim/cockpit2/radios/actuators/com1_standby_frequency_hz_833",
+                                          "value": "$freq",
+                                          "tolerance": 0.5
+                                        },
+                              "reply": "{freq:freq} on standby, com one"
+                            },
+              "COM2_STBY": {
+                              "do": [
+                                      {
+                                        "set": "sim/cockpit2/radios/actuators/com2_standby_frequency_hz_833",
+                                        "value": "$freq"
+                                      }
+                                    ],
+                              "verify": {
+                                          "dataref": "sim/cockpit2/radios/actuators/com2_standby_frequency_hz_833",
+                                          "value": "$freq",
+                                          "tolerance": 0.5
+                                        },
+                              "reply": "{freq:freq} on standby, com two"
+                            },
+              "COM1_SWAP": {
+                              "do": [{"cmd": "sim/radios/com1_standy_flip|sim/radios/com1_standby_flip"}],
+                              "reply": "Com one swapped"
+                            },
+              "COM2_SWAP": {
+                              "do": [{"cmd": "sim/radios/com2_standy_flip|sim/radios/com2_standby_flip"}],
+                              "reply": "Com two swapped"
+                            },
+              "SQUAWK": {
+                          "do": [
+                                  {
+                                    "set": "sim/cockpit2/radios/actuators/transponder_code",
+                                    "value": "$squawk"
+                                  }
+                                ],
+                          "verify": {
+                                      "dataref": "sim/cockpit2/radios/actuators/transponder_code",
+                                      "value": "$squawk",
+                                      "tolerance": 0.5
+                                    },
+                          "reply": "Squawk {squawk:code}"
+                        },
+              "QNH": {
+                        "_comment": "hectopascals -> inches of mercury, both altimeters",
+                        "do": [
+                                {
+                                  "set": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+                                  "value": {"slot": "qnh", "mul": 0.0295299830714}
+                                },
+                                {
+                                  "set": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_copilot",
+                                  "value": {"slot": "qnh", "mul": 0.0295299830714}
+                                }
+                              ],
+                        "verify": {
+                                    "dataref": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+                                    "value": {"slot": "qnh", "mul": 0.0295299830714},
+                                    "tolerance": 0.01
+                                  },
+                        "reply": "QNH {qnh:digits} set"
+                      },
+              "ALTIMETER": {
+                              "do": [
+                                      {
+                                        "set": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+                                        "value": {"slot": "inhg", "mul": 0.01}
+                                      },
+                                      {
+                                        "set": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_copilot",
+                                        "value": {"slot": "inhg", "mul": 0.01}
+                                      }
+                                    ],
+                              "verify": {
+                                          "dataref": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+                                          "value": {"slot": "inhg", "mul": 0.01},
+                                          "tolerance": 0.005
+                                        },
+                              "reply": "Altimeter {inhg:digits} set"
+                            },
+              "BARO_STD": {
+                            "do": [
+                                    {
+                                      "set": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+                                      "value": 29.92
+                                    },
+                                    {
+                                      "set": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_copilot",
+                                      "value": 29.92
+                                    }
+                                  ],
+                            "verify": {
+                                        "dataref": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+                                        "value": 29.92,
+                                        "tolerance": 0.005
+                                      },
+                            "reply": "Standard set"
+                          },
+              "SPOILERS_ARM": {
+                                "do": [{"set": "sim/cockpit2/controls/speedbrake_ratio", "value": -0.5}],
+                                "verify": {
+                                            "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+                                            "op": "<",
+                                            "value": -0.4
+                                          },
+                                "reply": "Spoilers armed"
+                              },
+              "SPOILERS_DISARM": {
+                                    "do": [{"set": "sim/cockpit2/controls/speedbrake_ratio", "value": 0}],
+                                    "verify": {
+                                                "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+                                                "op": "==",
+                                                "value": 0,
+                                                "tolerance": 0.05
+                                              },
+                                    "reply": "Spoilers disarmed"
+                                  },
+              "SET_HDG": {
+                            "do": [
+                                    {
+                                      "set": "sim/cockpit2/autopilot/heading_dial_deg_mag_pilot",
+                                      "value": "$heading"
+                                    }
+                                  ],
+                            "verify": {
+                                        "dataref": "sim/cockpit2/autopilot/heading_dial_deg_mag_pilot",
+                                        "op": "==",
+                                        "value": "$heading",
+                                        "tolerance": 1.0
+                                      },
+                            "reply": "Heading {heading:digits}"
+                          },
+              "SET_ALT": {
+                            "do": [{"set": "sim/cockpit2/autopilot/altitude_dial_ft", "value": "$altitude"}],
+                            "verify": {
+                                        "dataref": "sim/cockpit2/autopilot/altitude_dial_ft",
+                                        "op": "==",
+                                        "value": "$altitude",
+                                        "tolerance": 10
+                                      },
+                            "reply": "{altitude:alt} set"
+                          },
+              "SET_SPD": {
+                            "do": [
+                                    {
+                                      "set": "sim/cockpit2/autopilot/airspeed_dial_kts_mach",
+                                      "value": "$speed"
+                                    }
+                                  ],
+                            "verify": {
+                                        "dataref": "sim/cockpit2/autopilot/airspeed_dial_kts_mach",
+                                        "op": "==",
+                                        "value": "$speed",
+                                        "tolerance": 1.0
+                                      },
+                            "reply": "Speed {speed:digits}"
+                          },
+              "SET_VS": {
+                          "do": [
+                                  {"set": "sim/cockpit2/autopilot/vvi_dial_fpm", "value": "$vs"},
+                                  {"cmd": "sim/autopilot/vertical_speed_pre_sel"}
+                                ],
+                          "reply": "Vertical speed {vs:words}"
+                        },
+              "HDG_PULL": {"do": [{"cmd": "sim/autopilot/heading"}], "reply": "Heading select"},
+              "HDG_PUSH": {"do": [{"cmd": "sim/autopilot/NAV"}], "reply": "Nav"},
+              "ALT_PULL": {"do": [{"cmd": "sim/autopilot/level_change"}], "reply": "Level change"},
+              "ALT_PUSH": {"do": [{"cmd": "sim/autopilot/altitude_hold"}], "reply": "Altitude hold"},
+              "AP1_ON": {
+                          "do": [{"cmd": "sim/autopilot/servos_on"}],
+                          "verify": {"dataref": "sim/cockpit2/autopilot/servos_on", "op": "==", "value": 1},
+                          "reply": "Autopilot engaged"
+                        },
+              "AP_OFF": {
+                          "do": [{"cmd": "sim/autopilot/servos_off_any"}],
+                          "verify": {"dataref": "sim/cockpit2/autopilot/servos_on", "op": "==", "value": 0},
+                          "reply": "Autopilot off"
+                        },
+              "ATHR_ON": {
+                            "do": [{"cmd": "sim/autopilot/autothrottle_on"}],
+                            "verify": {
+                                        "dataref": "sim/cockpit2/autopilot/autothrottle_enabled",
+                                        "op": ">=",
+                                        "value": 1
+                                      },
+                            "reply": "Autothrottle on"
+                          },
+              "ATHR_OFF": {
+                            "do": [{"cmd": "sim/autopilot/autothrottle_off"}],
+                            "verify": {
+                                        "dataref": "sim/cockpit2/autopilot/autothrottle_enabled",
+                                        "op": "==",
+                                        "value": 0
+                                      },
+                            "reply": "Autothrottle off"
+                          },
+              "LOC_ARM": {"do": [{"cmd": "sim/autopilot/NAV"}], "reply": "Localizer armed"},
+              "APPR_ARM": {"do": [{"cmd": "sim/autopilot/approach"}], "reply": "Approach armed"},
+              "LANDING_LIGHTS": {
+                                  "do": [
+                                          {
+                                            "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 1},
+                                            "cmd": "sim/lights/landing_lights_on"
+                                          },
+                                          {
+                                            "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 0},
+                                            "cmd": "sim/lights/landing_lights_off"
+                                          }
+                                        ],
+                                  "verify": {
+                                              "dataref": "sim/cockpit2/switches/landing_lights_on",
+                                              "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                            },
+                                  "reply": "Landing lights {onoff}"
+                                },
+              "TAXI_LIGHT": {
+                              "do": [
+                                      {
+                                        "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 1},
+                                        "cmd": "sim/lights/taxi_lights_on"
+                                      },
+                                      {
+                                        "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 0},
+                                        "cmd": "sim/lights/taxi_lights_off"
+                                      }
+                                    ],
+                              "verify": {
+                                          "dataref": "sim/cockpit2/switches/taxi_light_on",
+                                          "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                        },
+                              "reply": "Taxi light {onoff}"
+                            },
+              "STROBES": {
+                            "do": [
+                                    {
+                                      "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 1},
+                                      "cmd": "sim/lights/strobe_lights_on"
+                                    },
+                                    {
+                                      "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 0},
+                                      "cmd": "sim/lights/strobe_lights_off"
+                                    }
+                                  ],
+                            "verify": {
+                                        "dataref": "sim/cockpit2/switches/strobe_lights_on",
+                                        "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                      },
+                            "reply": "Strobes {onoff}"
+                          },
+              "BEACON": {
+                          "do": [
+                                  {
+                                    "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 1},
+                                    "cmd": "sim/lights/beacon_lights_on"
+                                  },
+                                  {
+                                    "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 0},
+                                    "cmd": "sim/lights/beacon_lights_off"
+                                  }
+                                ],
+                          "verify": {
+                                      "dataref": "sim/cockpit2/switches/beacon_on",
+                                      "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                    },
+                          "reply": "Beacon {onoff}"
+                        },
+              "NAV_LIGHTS": {
+                              "do": [
+                                      {
+                                        "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 1},
+                                        "cmd": "sim/lights/nav_lights_on"
+                                      },
+                                      {
+                                        "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 0},
+                                        "cmd": "sim/lights/nav_lights_off"
+                                      }
+                                    ],
+                              "verify": {
+                                          "dataref": "sim/cockpit2/switches/navigation_lights_on",
+                                          "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                        },
+                              "reply": "Nav lights {onoff}"
+                            },
+              "CHRONO_START": {
+                                "_comment": "X-Plane's own clock timer. Started silently by the takeoff flow.",
+                                "do": [
+                                        {
+                                          "if": {"dataref": "sim/time/timer_is_running_sec", "value": 0},
+                                          "cmd": "sim/instruments/timer_start_stop"
+                                        }
+                                      ],
+                                "reply": "Chrono running"
+                              },
+              "CHRONO_STOP": {
+                                "do": [
+                                        {
+                                          "if": {"dataref": "sim/time/timer_is_running_sec", "value": 1},
+                                          "cmd": "sim/instruments/timer_start_stop"
+                                        }
+                                      ],
+                                "reply": "Chrono stopped"
+                              },
+              "SEATBELTS": {
+                              "do": [
+                                      {
+                                        "set": "sim/cockpit2/switches/fasten_seat_belts",
+                                        "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                      }
+                                    ],
+                              "reply": "Seatbelt signs {onoff}"
+                            },
+              "PARK_BRAKE_SET": {
+                                  "do": [{"set": "sim/cockpit2/controls/parking_brake_ratio", "value": 1}],
+                                  "verify": {
+                                              "dataref": "sim/cockpit2/controls/parking_brake_ratio",
+                                              "op": ">=",
+                                              "value": 0.9
+                                            },
+                                  "reply": "Parking brake set"
+                                },
+              "PARK_BRAKE_REL": {
+                                  "do": [{"set": "sim/cockpit2/controls/parking_brake_ratio", "value": 0}],
+                                  "verify": {
+                                              "dataref": "sim/cockpit2/controls/parking_brake_ratio",
+                                              "op": "<=",
+                                              "value": 0.1
+                                            },
+                                  "reply": "Parking brake released"
+                                },
+              "AUTOBRAKE": {
+                              "_comment": "X-Plane: 0=RTO 1=off 2=1 3=2 4=3 5=max",
+                              "do": [
+                                      {
+                                        "set": "sim/cockpit2/switches/auto_brake_level",
+                                        "value": {
+                                                  "slot": "autobrake",
+                                                  "map": {"off": 1, "low": 2, "medium": 3, "max": 5}
+                                                }
+                                      }
+                                    ],
+                              "verify": {
+                                          "dataref": "sim/cockpit2/switches/auto_brake_level",
+                                          "value": {
+                                                    "slot": "autobrake",
+                                                    "map": {"off": 1, "low": 2, "medium": 3, "max": 5}
+                                                  }
+                                        },
+                              "reply": "Autobrake {autobrake}"
+                            },
+              "APU_MASTER": {
+                              "do": [
+                                      {
+                                        "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 1},
+                                        "cmd": "sim/electrical/APU_on"
+                                      },
+                                      {
+                                        "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 0},
+                                        "cmd": "sim/electrical/APU_off"
+                                      }
+                                    ],
+                              "verify": {
+                                          "any": [
+                                                    {
+                                                      "all": [
+                                                              {
+                                                                "slot": "onoff",
+                                                                "map": {"on": 1, "off": 0},
+                                                                "value": 1
+                                                              },
+                                                              {
+                                                                "dataref": "sim/cockpit2/electrical/APU_starter_switch",
+                                                                "op": ">=",
+                                                                "value": 1
+                                                              }
+                                                            ]
+                                                    },
+                                                    {
+                                                      "all": [
+                                                              {
+                                                                "slot": "onoff",
+                                                                "map": {"on": 1, "off": 0},
+                                                                "value": 0
+                                                              },
+                                                              {
+                                                                "dataref": "sim/cockpit2/electrical/APU_starter_switch",
+                                                                "value": 0
+                                                              }
+                                                            ]
+                                                    }
+                                                  ]
+                                        },
+                              "reply": "APU master {onoff}"
+                            },
+              "APU_START": {
+                              "require": [
+                                          {
+                                            "dataref": "sim/cockpit2/electrical/APU_running",
+                                            "value": 0,
+                                            "fail": "APU is already running"
+                                          }
+                                        ],
+                              "do": [
+                                      {"cmd": "sim/electrical/APU_on"},
+                                      {"wait": 0.5},
+                                      {"hold": "sim/electrical/APU_start", "seconds": 1.5}
+                                    ],
+                              "verify": {
+                                          "any": [
+                                                  {
+                                                    "dataref": "sim/cockpit2/electrical/APU_N1_percent",
+                                                    "op": ">",
+                                                    "value": 1
+                                                  },
+                                                  {
+                                                    "dataref": "sim/cockpit2/electrical/APU_running",
+                                                    "value": 1
+                                                  }
+                                                ]
+                                        },
+                              "timeout": 8,
+                              "reply": "APU starting",
+                              "fail_reply": "APU did not start"
+                            },
+              "APU_BLEED": {
+                              "do": [
+                                      {
+                                        "set": "sim/cockpit2/bleedair/actuators/apu_bleed",
+                                        "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                      }
+                                    ],
+                              "verify": {
+                                          "dataref": "sim/cockpit2/bleedair/actuators/apu_bleed",
+                                          "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                        },
+                              "reply": "APU bleed {onoff}"
+                            },
+              "APU_OFF": {
+                            "do": [
+                                    {"set": "sim/cockpit2/bleedair/actuators/apu_bleed", "value": 0},
+                                    {"wait": 0.5},
+                                    {"cmd": "sim/electrical/APU_off"}
+                                  ],
+                            "verify": {"dataref": "sim/cockpit2/electrical/APU_starter_switch", "value": 0},
+                            "reply": "APU off"
+                          }
+            },
+  "callouts": [
+                {
+                  "id": "eighty_knots",
+                  "text": "Eighty knots",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "when": {"dataref": "sim/flightmodel/position/indicated_airspeed", "op": ">=", "value": 80}
+                },
+                {
+                  "id": "v1",
+                  "text": "V1",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "requires_var": "v1",
+                  "when": {
+                            "dataref": "sim/flightmodel/position/indicated_airspeed",
+                            "op": ">=",
+                            "value": {"var": "v1", "add": -3}
+                          }
+                },
+                {
+                  "id": "rotate",
+                  "text": "Rotate",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "requires_var": "vr",
+                  "when": {
+                            "dataref": "sim/flightmodel/position/indicated_airspeed",
+                            "op": ">=",
+                            "value": {"var": "vr", "add": -2}
+                          }
+                },
+                {
+                  "id": "positive_rate",
+                  "text": "Positive rate",
+                  "phases": ["TAKEOFF"],
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/flightmodel/position/vh_ind_fpm",
+                                      "op": ">",
+                                      "value": 300
+                                    },
+                                    {"dataref": "sim/flightmodel/position/y_agl", "op": ">", "value": 10}
+                                  ]
+                          }
+                },
+                {
+                  "id": "thousand_to_go_climb",
+                  "text": "One thousand to go",
+                  "phases": ["CLIMB", "TAKEOFF"],
+                  "edge": true,
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
+                                      "op": ">=",
+                                      "value": {
+                                                  "dataref": "sim/cockpit2/autopilot/altitude_dial_ft",
+                                                  "add": -1000
+                                                }
+                                    },
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
+                                      "op": "<",
+                                      "value": {
+                                                  "dataref": "sim/cockpit2/autopilot/altitude_dial_ft",
+                                                  "add": -500
+                                                }
+                                    }
+                                  ]
+                          },
+                  "rearm": {
+                            "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
+                            "op": "<",
+                            "value": {"dataref": "sim/cockpit2/autopilot/altitude_dial_ft", "add": -1500}
+                          }
+                },
+                {
+                  "id": "thousand_to_go_descent",
+                  "text": "One thousand to go",
+                  "phases": ["DESCENT", "APPROACH"],
+                  "edge": true,
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
+                                      "op": "<=",
+                                      "value": {
+                                                  "dataref": "sim/cockpit2/autopilot/altitude_dial_ft",
+                                                  "add": 1000
+                                                }
+                                    },
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
+                                      "op": ">",
+                                      "value": {
+                                                  "dataref": "sim/cockpit2/autopilot/altitude_dial_ft",
+                                                  "add": 500
+                                                }
+                                    }
+                                  ]
+                          },
+                  "rearm": {
+                            "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
+                            "op": ">",
+                            "value": {"dataref": "sim/cockpit2/autopilot/altitude_dial_ft", "add": 1500}
+                          }
+                },
+                {
+                  "id": "approaching_minimums",
+                  "text": "Approaching minimums",
+                  "phases": ["APPROACH"],
+                  "requires_var": "mins",
+                  "when": {
+                            "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
+                            "op": "<=",
+                            "value": {"var": "mins", "add": 100}
+                          }
+                },
+                {
+                  "id": "minimums",
+                  "text": "Minimums",
+                  "phases": ["APPROACH"],
+                  "requires_var": "mins",
+                  "when": {
+                            "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
+                            "op": "<=",
+                            "value": {"var": "mins"}
+                          }
+                },
+                {
+                  "id": "speedbrakes_up",
+                  "text": "Speedbrakes up",
+                  "phases": ["LANDING"],
+                  "when": {"dataref": "sim/flightmodel2/controls/speedbrake_ratio", "op": ">=", "value": 0.8}
+                },
+                {
+                  "id": "sixty_knots",
+                  "text": "Sixty knots",
+                  "phases": ["LANDING"],
+                  "when": {"dataref": "sim/flightmodel/position/indicated_airspeed", "op": "<=", "value": 60}
+                },
+                {
+                  "id": "speed_low",
+                  "text": "Speed",
+                  "phases": ["APPROACH"],
+                  "requires_var": "target_speed",
+                  "_comment": "PM approach calls: more than 5 kt below or 10 kt above the target speed, gear down, below 1500 ft.",
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": "<=",
+                                      "value": 1500
+                                    },
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": ">",
+                                      "value": 50
+                                    },
+                                    {"dataref": "sim/cockpit2/controls/gear_handle_down", "value": 1},
+                                    {
+                                      "dataref": "sim/flightmodel/position/indicated_airspeed",
+                                      "op": "<",
+                                      "value": {"var": "target_speed", "add": -5}
+                                    }
+                                  ]
+                          },
+                  "rearm": {
+                            "dataref": "sim/flightmodel/position/indicated_airspeed",
+                            "op": ">=",
+                            "value": {"var": "target_speed", "add": -2}
+                          }
+                },
+                {
+                  "id": "speed_high",
+                  "text": "Speed",
+                  "phases": ["APPROACH"],
+                  "requires_var": "target_speed",
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": "<=",
+                                      "value": 1500
+                                    },
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": ">",
+                                      "value": 50
+                                    },
+                                    {"dataref": "sim/cockpit2/controls/gear_handle_down", "value": 1},
+                                    {
+                                      "dataref": "sim/flightmodel/position/indicated_airspeed",
+                                      "op": ">",
+                                      "value": {"var": "target_speed", "add": 10}
+                                    }
+                                  ]
+                          },
+                  "rearm": {
+                            "dataref": "sim/flightmodel/position/indicated_airspeed",
+                            "op": "<=",
+                            "value": {"var": "target_speed", "add": 5}
+                          }
+                },
+                {
+                  "id": "sink_rate",
+                  "text": "Sink rate",
+                  "phases": ["APPROACH"],
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": "<=",
+                                      "value": 1000
+                                    },
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": ">",
+                                      "value": 50
+                                    },
+                                    {
+                                      "dataref": "sim/flightmodel/position/vh_ind_fpm",
+                                      "op": "<",
+                                      "value": -1000
+                                    }
+                                  ]
+                          },
+                  "rearm": {"dataref": "sim/flightmodel/position/vh_ind_fpm", "op": ">", "value": -900}
+                },
+                {
+                  "id": "bank_angle",
+                  "text": "Bank angle",
+                  "phases": ["TAKEOFF", "CLIMB", "CRUISE", "DESCENT", "APPROACH"],
+                  "when": {
+                            "any": [
+                                    {"dataref": "sim/flightmodel/position/phi", "op": ">", "value": 35},
+                                    {"dataref": "sim/flightmodel/position/phi", "op": "<", "value": -35}
+                                  ]
+                          },
+                  "rearm": {
+                            "all": [
+                                      {"dataref": "sim/flightmodel/position/phi", "op": "<", "value": 30},
+                                      {"dataref": "sim/flightmodel/position/phi", "op": ">", "value": -30}
+                                    ]
+                          }
+                },
+                {
+                  "id": "localizer",
+                  "text": "Localizer",
+                  "phases": ["APPROACH"],
+                  "_comment": "ILS deviation on NAV1: more than half a dot (localizer) or one dot (glideslope), below 1500 ft, while the needle is on the scale.",
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": "<=",
+                                      "value": 1500
+                                    },
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": ">",
+                                      "value": 100
+                                    },
+                                    {"dataref": "sim/cockpit2/controls/gear_handle_down", "value": 1},
+                                    {
+                                      "dataref": "sim/cockpit2/radios/indicators/nav1_display_horizontal",
+                                      "value": 1
+                                    },
+                                    {
+                                      "any": [
+                                                {
+                                                  "dataref": "sim/cockpit2/radios/indicators/nav1_hdef_dots_pilot",
+                                                  "op": ">",
+                                                  "value": 0.5
+                                                },
+                                                {
+                                                  "dataref": "sim/cockpit2/radios/indicators/nav1_hdef_dots_pilot",
+                                                  "op": "<",
+                                                  "value": -0.5
+                                                }
+                                              ]
+                                    },
+                                    {
+                                      "all": [
+                                                {
+                                                  "dataref": "sim/cockpit2/radios/indicators/nav1_hdef_dots_pilot",
+                                                  "op": "<",
+                                                  "value": 2.4
+                                                },
+                                                {
+                                                  "dataref": "sim/cockpit2/radios/indicators/nav1_hdef_dots_pilot",
+                                                  "op": ">",
+                                                  "value": -2.4
+                                                }
+                                              ]
+                                    }
+                                  ]
+                          },
+                  "rearm": {
+                            "all": [
+                                      {
+                                        "dataref": "sim/cockpit2/radios/indicators/nav1_hdef_dots_pilot",
+                                        "op": "<",
+                                        "value": 0.3
+                                      },
+                                      {
+                                        "dataref": "sim/cockpit2/radios/indicators/nav1_hdef_dots_pilot",
+                                        "op": ">",
+                                        "value": -0.3
+                                      }
+                                    ]
+                          }
+                },
+                {
+                  "id": "glideslope",
+                  "text": "Glideslope",
+                  "phases": ["APPROACH"],
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": "<=",
+                                      "value": 1500
+                                    },
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": ">",
+                                      "value": 100
+                                    },
+                                    {"dataref": "sim/cockpit2/controls/gear_handle_down", "value": 1},
+                                    {
+                                      "dataref": "sim/cockpit2/radios/indicators/nav1_display_vertical",
+                                      "value": 1
+                                    },
+                                    {
+                                      "any": [
+                                                {
+                                                  "dataref": "sim/cockpit2/radios/indicators/nav1_vdef_dots_pilot",
+                                                  "op": ">",
+                                                  "value": 1.0
+                                                },
+                                                {
+                                                  "dataref": "sim/cockpit2/radios/indicators/nav1_vdef_dots_pilot",
+                                                  "op": "<",
+                                                  "value": -1.0
+                                                }
+                                              ]
+                                    },
+                                    {
+                                      "all": [
+                                                {
+                                                  "dataref": "sim/cockpit2/radios/indicators/nav1_vdef_dots_pilot",
+                                                  "op": "<",
+                                                  "value": 2.4
+                                                },
+                                                {
+                                                  "dataref": "sim/cockpit2/radios/indicators/nav1_vdef_dots_pilot",
+                                                  "op": ">",
+                                                  "value": -2.4
+                                                }
+                                              ]
+                                    }
+                                  ]
+                          },
+                  "rearm": {
+                            "all": [
+                                      {
+                                        "dataref": "sim/cockpit2/radios/indicators/nav1_vdef_dots_pilot",
+                                        "op": "<",
+                                        "value": 0.5
+                                      },
+                                      {
+                                        "dataref": "sim/cockpit2/radios/indicators/nav1_vdef_dots_pilot",
+                                        "op": ">",
+                                        "value": -0.5
+                                      }
+                                    ]
+                          }
+                },
+                {
+                  "id": "stable_1000",
+                  "text": "One thousand, stabilized",
+                  "text_fail": "One thousand, not stabilized, go around",
+                  "text_unknown": "One thousand",
+                  "_comment": "1000 ft gate: gear down, landing flaps, speed -5/+10 of the target, sink rate under 1000 fpm.",
+                  "phases": ["APPROACH"],
+                  "edge": true,
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": "<=",
+                                      "value": 1000
+                                    },
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": ">",
+                                      "value": 700
+                                    }
+                                  ]
+                          },
+                  "check": {
+                            "all": [
+                                      {"dataref": "sim/cockpit2/controls/gear_handle_down", "value": 1},
+                                      {
+                                        "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+                                        "op": ">=",
+                                        "value": 0.6
+                                      },
+                                      {
+                                        "dataref": "sim/flightmodel/position/indicated_airspeed",
+                                        "op": ">=",
+                                        "value": {"var": "target_speed", "add": -5}
+                                      },
+                                      {
+                                        "dataref": "sim/flightmodel/position/indicated_airspeed",
+                                        "op": "<=",
+                                        "value": {"var": "target_speed", "add": 10}
+                                      },
+                                      {
+                                        "dataref": "sim/flightmodel/position/vh_ind_fpm",
+                                        "op": ">=",
+                                        "value": -1000
+                                      }
+                                    ]
+                          }
+                },
+                {
+                  "id": "reverse_green",
+                  "text": "Reversers normal",
+                  "phases": ["LANDING"],
+                  "when": {
+                            "dataref": "sim/flightmodel2/engines/thrust_reverser_deploy_ratio",
+                            "index": 0,
+                            "op": ">=",
+                            "value": 0.9
+                          }
+                },
+                {
+                  "id": "rto_speedbrakes",
+                  "text": "Speedbrakes up",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "requires_var": "rto",
+                  "edge": true,
+                  "_comment": "Rejected takeoff (the captain said stop): the roll-out calls.",
+                  "when": {"dataref": "sim/flightmodel2/controls/speedbrake_ratio", "op": ">=", "value": 0.8}
+                },
+                {
+                  "id": "rto_reverse",
+                  "text": "Reversers normal",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "requires_var": "rto",
+                  "edge": true,
+                  "when": {
+                            "dataref": "sim/flightmodel2/engines/thrust_reverser_deploy_ratio",
+                            "index": 0,
+                            "op": ">=",
+                            "value": 0.9
+                          }
+                },
+                {
+                  "id": "rto_sixty",
+                  "text": "Sixty knots",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "requires_var": "rto",
+                  "edge": true,
+                  "when": {"dataref": "sim/flightmodel/position/indicated_airspeed", "op": "<=", "value": 60}
+                },
+                {
+                  "id": "apu_available",
+                  "text": "APU available",
+                  "when": {"dataref": "AirbusFBW/APUAvail|sim/cockpit2/electrical/APU_running", "value": 1},
+                  "rearm": {"dataref": "AirbusFBW/APUAvail|sim/cockpit2/electrical/APU_running", "value": 0}
+                }
+              ],
+  "_flows": "The F/O's own tasks: see src/aircraft/Flows.h. Steps already done are skipped.",
+  "flows": [
+            {
+              "id": "after_start",
+              "group": "departure",
+              "phases": ["PARKED", "PUSHBACK", "TAXI"],
+              "edge": true,
+              "when": {
+                        "all": [
+                                  {"dataref": "sim/flightmodel/engine/ENGN_running", "index": 0, "value": 1},
+                                  {"dataref": "sim/flightmodel/engine/ENGN_running", "index": 1, "value": 1}
+                                ]
+                      },
+              "delay": 5,
+              "spoken": ["after start"],
+              "steps": [{"action": "APU_OFF"}],
+              "checklist": ["after_start", "before_taxi"]
+            },
+            {
+              "id": "pushback",
+              "group": "departure",
+              "phases": ["PUSHBACK"],
+              "delay": 2,
+              "cabin": "doors_arm"
+            },
+            {
+              "id": "taxi_out",
+              "group": "departure",
+              "phases": ["TAXI"],
+              "delay": 8,
+              "cabin": "takeoff",
+              "steps": [{"action": "TAXI_LIGHT", "slots": {"onoff": "on"}}],
+              "checklist": ["before_takeoff"]
+            },
+            {
+              "id": "lineup",
+              "group": "departure",
+              "phases": [],
+              "say": "Lineup items",
+              "steps": [
+                          {"action": "STROBES", "slots": {"onoff": "on"}},
+                          {"action": "LANDING_LIGHTS", "slots": {"onoff": "on"}},
+                          {"action": "TAXI_LIGHT", "slots": {"onoff": "on"}}
+                        ]
+            },
+            {
+              "id": "takeoff_lights",
+              "group": "departure",
+              "phases": ["TAKEOFF_ROLL"],
+              "steps": [
+                          {"action": "STROBES", "slots": {"onoff": "on"}},
+                          {"action": "LANDING_LIGHTS", "slots": {"onoff": "on"}},
+                          {"action": "CHRONO_START", "quiet": true}
+                        ]
+            },
+            {
+              "id": "after_takeoff",
+              "group": "enroute",
+              "phases": ["TAKEOFF", "CLIMB"],
+              "delay": 3,
+              "when": {
+                        "all": [
+                                  {
+                                    "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+                                    "op": "<",
+                                    "value": 0.05
+                                  },
+                                  {"dataref": "sim/cockpit2/controls/gear_handle_down", "value": 0}
+                                ]
+                      },
+              "steps": [{"action": "TAXI_LIGHT", "slots": {"onoff": "off"}}],
+              "checklist": ["after_takeoff"]
+            },
+            {
+              "id": "transition_climb",
+              "group": "enroute",
+              "phases": ["TAKEOFF", "CLIMB"],
+              "_comment": "Through the transition altitude (var ta: said by the captain, the FMS's, else 18000 ft): standard.",
+              "when": {
+                        "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
+                        "op": ">=",
+                        "value": {"var": "ta"}
+                      },
+              "say": "Transition altitude",
+              "say_if_steps": true,
+              "steps": [{"action": "BARO_STD"}],
+              "after_go_around": false
+            },
+            {
+              "id": "climb_10000",
+              "group": "enroute",
+              "phases": ["CLIMB", "CRUISE"],
+              "when": {
+                        "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
+                        "op": ">",
+                        "value": 10000
+                      },
+              "say": "Ten thousand",
+              "steps": [{"action": "LANDING_LIGHTS", "slots": {"onoff": "off"}}],
+              "after_go_around": false
+            },
+            {
+              "id": "gear_down",
+              "group": "enroute",
+              "phases": ["DESCENT", "APPROACH"],
+              "edge": true,
+              "when": {"dataref": "sim/cockpit2/controls/gear_handle_down", "value": 1},
+              "steps": [
+                          {"action": "LANDING_LIGHTS", "slots": {"onoff": "on"}},
+                          {"action": "TAXI_LIGHT", "slots": {"onoff": "on"}}
+                        ]
+            },
+            {
+              "id": "transition_descent",
+              "group": "enroute",
+              "phases": ["DESCENT", "APPROACH"],
+              "_comment": "Through the transition level (var tl): the destination QNH (said by the captain, the FMS's, else the sim's).",
+              "when": {
+                        "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
+                        "op": "<=",
+                        "value": {"var": "tl"}
+                      },
+              "say": "Transition level",
+              "say_if_steps": true,
+              "steps": [{"action": "QNH", "slots": {"qnh": {"var": "dest_qnh"}}}]
+            },
+            {
+              "id": "descent_10000",
+              "cabin": "landing",
+              "group": "enroute",
+              "phases": ["DESCENT", "APPROACH"],
+              "delay": 2,
+              "when": {
+                        "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
+                        "op": "<",
+                        "value": 10000
+                      },
+              "say": "Ten thousand",
+              "steps": [{"action": "LANDING_LIGHTS", "slots": {"onoff": "on"}}],
+              "checklist": ["approach"],
+              "after_go_around": false
+            },
+            {
+              "id": "landing_offer",
+              "group": "enroute",
+              "phases": ["APPROACH"],
+              "delay": 2,
+              "when": {
+                        "all": [
+                                  {"dataref": "sim/cockpit2/controls/gear_handle_down", "value": 1},
+                                  {
+                                    "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+                                    "op": ">=",
+                                    "value": 0.7
+                                  }
+                                ]
+                      },
+              "checklist": ["landing"]
+            },
+            {
+              "id": "after_landing",
+              "group": "arrival",
+              "phases": ["TAXI"],
+              "delay": 3,
+              "spoken": ["after landing"],
+              "steps": [
+                          {"action": "SPOILERS_DISARM"},
+                          {"action": "FLAPS", "slots": {"flaps": "zero"}},
+                          {"action": "STROBES", "slots": {"onoff": "off"}},
+                          {"action": "LANDING_LIGHTS", "slots": {"onoff": "off"}},
+                          {"action": "TAXI_LIGHT", "slots": {"onoff": "on"}},
+                          {"action": "APU_START"}
+                        ],
+              "checklist": ["after_landing"]
+            },
+            {
+              "id": "parking",
+              "cabin": "doors_disarm",
+              "group": "arrival",
+              "phases": ["PARKED"],
+              "delay": 5,
+              "spoken": ["parking"],
+              "when": {
+                        "all": [
+                                  {
+                                    "any": [
+                                            {"dataref": "AirbusFBW/ParkBrake", "value": 1},
+                                            {
+                                              "dataref": "sim/cockpit2/controls/parking_brake_ratio",
+                                              "op": ">",
+                                              "value": 0.5
+                                            }
+                                          ]
+                                  },
+                                  {
+                                    "all": [
+                                            {
+                                              "dataref": "sim/flightmodel/engine/ENGN_running",
+                                              "index": 0,
+                                              "value": 0
+                                            },
+                                            {
+                                              "dataref": "sim/flightmodel/engine/ENGN_running",
+                                              "index": 1,
+                                              "value": 0
+                                            }
+                                          ]
+                                  }
+                                ]
+                      },
+              "steps": [
+                          {"action": "BEACON", "slots": {"onoff": "off"}},
+                          {"action": "CHRONO_STOP", "quiet": true}
+                        ],
+              "checklist": ["parking", "shutdown"]
+            }
+          ]
+}

@@ -1,0 +1,852 @@
+{
+  "name": "ToLiss A319/A320/A321/A340/A330",
+  "inherits": "_generic",
+  "checklists": "a320",
+  "_comment": "ToLiss Airbus family. Anything not listed here is inherited from _generic. Items marked UNVERIFIED are from memory of the ToLiss dataref/command set and must be confirmed in the sim (the plugin lists every missing dataref/command in Log.txt when the aircraft loads).",
+  "match": [{"author_contains": ["ToLiss", "Gliding Kiwi"]}, {"path_contains": ["ToLiss"]}],
+  "vars": {
+            "_comment": "UNVERIFIED: V-speeds entered in the MCDU PERF page. If missing, say 'V one one four five' etc.",
+            "v1": {"dataref": "toliss_airbus/performance/V1"},
+            "vr": {"dataref": "toliss_airbus/performance/VR"},
+            "v2": {"dataref": "toliss_airbus/performance/V2"},
+            "ta": {"dataref": "toliss_airbus/performance/DeptTrans"},
+            "tl": {"dataref": "toliss_airbus/performance/DestTrans"},
+            "dest_qnh": {"dataref": "toliss_airbus/performance/DestQNH"},
+            "target_speed": {"dataref": "toliss_airbus/pfdoutputs/general/ap_speed_value"},
+            "_comment2": "UNVERIFIED on the A320 (found in the ToLiss A340 list): transition altitude/level, destination QNH from the MCDU PERF pages; target speed from the PFD."
+          },
+  "actions": {
+              "FLAPS": {
+                          "_comment": "A320 lever 0/1/2/3/FULL = 0,.25,.5,.75,1. Extending: below VFE (A320: 1 230, 2 200, 3 185, FULL 177). Retracting in flight: flaps 0 at S speed, flaps 1 at F speed (ToLiss PFD values).",
+                          "require": [
+                                      {
+                                        "dataref": "sim/flightmodel/position/indicated_airspeed",
+                                        "op": "<=",
+                                        "value": {
+                                                    "slot": "flaps",
+                                                    "map": {
+                                                            "zero": 999,
+                                                            "one": 230,
+                                                            "two": 200,
+                                                            "three": 185,
+                                                            "full": 177
+                                                          }
+                                                  },
+                                        "fail": "Unable, speed too high for flaps {flaps}"
+                                      },
+                                      {
+                                        "any": [
+                                                  {
+                                                    "slot": "flaps",
+                                                    "map": {
+                                                            "zero": 1,
+                                                            "one": 0,
+                                                            "two": 0,
+                                                            "three": 0,
+                                                            "full": 0
+                                                          },
+                                                    "value": 0
+                                                  },
+                                                  {
+                                                    "dataref": "sim/flightmodel/failures/onground_any",
+                                                    "value": 1
+                                                  },
+                                                  {
+                                                    "dataref": "toliss_airbus/pfdoutputs/general/VS_value",
+                                                    "op": "<=",
+                                                    "value": 0
+                                                  },
+                                                  {
+                                                    "dataref": "sim/flightmodel/position/indicated_airspeed",
+                                                    "op": ">=",
+                                                    "value": {
+                                                              "dataref": "toliss_airbus/pfdoutputs/general/VS_value",
+                                                              "add": -3
+                                                            }
+                                                  }
+                                                ],
+                                        "fail": "Unable, speed below S speed"
+                                      },
+                                      {
+                                        "any": [
+                                                  {
+                                                    "slot": "flaps",
+                                                    "map": {
+                                                            "zero": 0,
+                                                            "one": 1,
+                                                            "two": 0,
+                                                            "three": 0,
+                                                            "full": 0
+                                                          },
+                                                    "value": 0
+                                                  },
+                                                  {
+                                                    "dataref": "sim/flightmodel/failures/onground_any",
+                                                    "value": 1
+                                                  },
+                                                  {
+                                                    "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+                                                    "op": "<=",
+                                                    "value": 0.27
+                                                  },
+                                                  {
+                                                    "dataref": "toliss_airbus/pfdoutputs/general/VF_value",
+                                                    "op": "<=",
+                                                    "value": 0
+                                                  },
+                                                  {
+                                                    "dataref": "sim/flightmodel/position/indicated_airspeed",
+                                                    "op": ">=",
+                                                    "value": {
+                                                              "dataref": "toliss_airbus/pfdoutputs/general/VF_value",
+                                                              "add": -3
+                                                            }
+                                                  }
+                                                ],
+                                        "fail": "Unable, speed below F speed"
+                                      }
+                                    ],
+                          "do": [
+                                  {
+                                    "step_to": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+                                    "target": {
+                                                "slot": "flaps",
+                                                "map": {
+                                                        "zero": 0,
+                                                        "one": 0.25,
+                                                        "two": 0.5,
+                                                        "three": 0.75,
+                                                        "full": 1.0
+                                                      }
+                                              },
+                                    "inc_cmd": "sim/flight_controls/flaps_down",
+                                    "dec_cmd": "sim/flight_controls/flaps_up",
+                                    "tolerance": 0.05
+                                  }
+                                ],
+                          "verify": {
+                                      "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+                                      "op": "==",
+                                      "tolerance": 0.05,
+                                      "value": {
+                                                "slot": "flaps",
+                                                "map": {
+                                                          "zero": 0,
+                                                          "one": 0.25,
+                                                          "two": 0.5,
+                                                          "three": 0.75,
+                                                          "full": 1.0
+                                                        }
+                                              }
+                                    },
+                          "reply": "Flaps {flaps}",
+                          "reply_airborne": "Speed checked, flaps {flaps}"
+                        },
+              "HDG_PULL": {"do": [{"cmd": "AirbusFBW/PullHDGSel"}], "reply": "Heading selected"},
+              "HDG_PUSH": {"do": [{"cmd": "AirbusFBW/PushHDGSel"}], "reply": "Nav"},
+              "ALT_PULL": {"do": [{"cmd": "AirbusFBW/PullAltitude"}], "reply": "Open"},
+              "ALT_PUSH": {"do": [{"cmd": "AirbusFBW/PushAltitude"}], "reply": "Managed"},
+              "SPD_PULL": {"do": [{"cmd": "AirbusFBW/PullSPDSel"}], "reply": "Speed selected"},
+              "SPD_PUSH": {"do": [{"cmd": "AirbusFBW/PushSPDSel"}], "reply": "Speed managed"},
+              "SET_VS": {
+                          "do": [
+                                  {"set": "sim/cockpit2/autopilot/vvi_dial_fpm", "value": "$vs"},
+                                  {"cmd": "AirbusFBW/PullVSSel"}
+                                ],
+                          "reply": "Vertical speed {vs:words}"
+                        },
+              "AP1_ON": {
+                          "_comment": "Dataref AirbusFBW/AP1Engage (1 = engaged) exists in ToLiss. The FCU button command name is not confirmed: the first of these alternatives that exists is used. The button is only pressed if AP1 is off.",
+                          "do": [
+                                  {
+                                    "if": {"dataref": "AirbusFBW/AP1Engage", "value": 0},
+                                    "cmd": "toliss_airbus/ap1_push|toliss_airbus/fcu/ap1_push|AirbusFBW/AP1Push|AirbusFBW/AP1push|AirbusFBW/AP1Engage"
+                                  }
+                                ],
+                          "verify": {"dataref": "AirbusFBW/AP1Engage", "value": 1},
+                          "reply": "Autopilot one engaged"
+                        },
+              "AP2_ON": {
+                          "do": [
+                                  {
+                                    "if": {"dataref": "AirbusFBW/AP2Engage", "value": 0},
+                                    "cmd": "toliss_airbus/ap2_push|toliss_airbus/fcu/ap2_push|AirbusFBW/AP2Push|AirbusFBW/AP2push|AirbusFBW/AP2Engage"
+                                  }
+                                ],
+                          "verify": {"dataref": "AirbusFBW/AP2Engage", "value": 1},
+                          "reply": "Autopilot two engaged"
+                        },
+              "AP_OFF": {
+                          "do": [
+                                  {
+                                    "if": {"dataref": "AirbusFBW/AP1Engage", "value": 1},
+                                    "cmd": "toliss_airbus/ap1_push|toliss_airbus/fcu/ap1_push|AirbusFBW/AP1Push|AirbusFBW/AP1push|AirbusFBW/AP1Engage"
+                                  },
+                                  {
+                                    "if": {"dataref": "AirbusFBW/AP2Engage", "value": 1},
+                                    "cmd": "toliss_airbus/ap2_push|toliss_airbus/fcu/ap2_push|AirbusFBW/AP2Push|AirbusFBW/AP2push|AirbusFBW/AP2Engage"
+                                  }
+                                ],
+                          "verify": {
+                                      "all": [
+                                                {"dataref": "AirbusFBW/AP1Engage", "value": 0},
+                                                {"dataref": "AirbusFBW/AP2Engage", "value": 0}
+                                              ]
+                                    },
+                          "reply": "Autopilot off"
+                        },
+              "ATHR_ON": {"do": [{"cmd": "AirbusFBW/ATHRbutton"}], "reply": "A thrust on"},
+              "ATHR_OFF": {"do": [{"cmd": "AirbusFBW/ATHRbutton"}], "reply": "A thrust off"},
+              "LOC_ARM": {"do": [{"cmd": "AirbusFBW/LOCbutton"}], "reply": "Loc armed"},
+              "APPR_ARM": {"do": [{"cmd": "AirbusFBW/APPRbutton"}], "reply": "Approach armed"},
+              "LANDING_LIGHTS": {
+                                  "_comment": "OHPLightSwitches[4]/[5] = left/right landing light: 0 retract, 1 off, 2 on; moved with L/RLandLightUp/Down.",
+                                  "do": [
+                                          {
+                                            "step_to": "AirbusFBW/OHPLightSwitches",
+                                            "index": 4,
+                                            "target": {"slot": "onoff", "map": {"on": 2, "off": 0}},
+                                            "inc_cmd": "toliss_airbus/lightcommands/LLandLightUp",
+                                            "dec_cmd": "toliss_airbus/lightcommands/LLandLightDown",
+                                            "tolerance": 0.1,
+                                            "max_steps": 3,
+                                            "interval": 0.3
+                                          },
+                                          {
+                                            "step_to": "AirbusFBW/OHPLightSwitches",
+                                            "index": 5,
+                                            "target": {"slot": "onoff", "map": {"on": 2, "off": 0}},
+                                            "inc_cmd": "toliss_airbus/lightcommands/RLandLightUp",
+                                            "dec_cmd": "toliss_airbus/lightcommands/RLandLightDown",
+                                            "tolerance": 0.1,
+                                            "max_steps": 3,
+                                            "interval": 0.3
+                                          }
+                                        ],
+                                  "verify": {
+                                              "dataref": "AirbusFBW/OHPLightSwitches",
+                                              "index": 4,
+                                              "value": {"slot": "onoff", "map": {"on": 2, "off": 0}},
+                                              "tolerance": 0.1
+                                            },
+                                  "reply": "Landing lights {onoff}"
+                                },
+              "TAXI_LIGHT": {
+                              "_comment": "OHPLightSwitches[3] = nose light: 0 off, 1 taxi, 2 T.O.",
+                              "do": [
+                                      {
+                                        "step_to": "AirbusFBW/OHPLightSwitches",
+                                        "index": 3,
+                                        "target": {"slot": "onoff", "map": {"on": 1, "off": 0}},
+                                        "inc_cmd": "toliss_airbus/lightcommands/NoseLightUp",
+                                        "dec_cmd": "toliss_airbus/lightcommands/NoseLightDown",
+                                        "tolerance": 0.1,
+                                        "max_steps": 3,
+                                        "interval": 0.3
+                                      }
+                                    ],
+                              "verify": {
+                                          "dataref": "AirbusFBW/OHPLightSwitches",
+                                          "index": 3,
+                                          "value": {"slot": "onoff", "map": {"on": 1, "off": 0}},
+                                          "tolerance": 0.1
+                                        },
+                              "reply": "Taxi light {onoff}"
+                            },
+              "STROBES": {
+                            "_comment": "OHPLightSwitches[7] = strobe: 0 off, 1 auto, 2 on.",
+                            "do": [
+                                    {
+                                      "step_to": "AirbusFBW/OHPLightSwitches",
+                                      "index": 7,
+                                      "target": {"slot": "onoff", "map": {"on": 2, "off": 0}},
+                                      "inc_cmd": "toliss_airbus/lightcommands/StrobeLightUp",
+                                      "dec_cmd": "toliss_airbus/lightcommands/StrobeLightDown",
+                                      "tolerance": 0.1,
+                                      "max_steps": 3,
+                                      "interval": 0.3
+                                    }
+                                  ],
+                            "verify": {
+                                        "dataref": "AirbusFBW/OHPLightSwitches",
+                                        "index": 7,
+                                        "value": {"slot": "onoff", "map": {"on": 2, "off": 0}},
+                                        "tolerance": 0.1
+                                      },
+                            "reply": "Strobes {onoff}"
+                          },
+              "BEACON": {
+                          "_comment": "ToLiss light commands (toliss_airbus/lightcommands).",
+                          "do": [
+                                  {
+                                    "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 1},
+                                    "cmd": "toliss_airbus/lightcommands/BeaconOn"
+                                  },
+                                  {
+                                    "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 0},
+                                    "cmd": "toliss_airbus/lightcommands/BeaconOff"
+                                  }
+                                ],
+                          "verify": {
+                                      "dataref": "sim/cockpit2/switches/beacon_on",
+                                      "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                    },
+                          "reply": "Beacon {onoff}"
+                        },
+              "NAV_LIGHTS": {
+                              "_comment": "OHPLightSwitches[2] = nav & logo: 0 off, 1 nav, 2 nav and logo.",
+                              "do": [
+                                      {
+                                        "step_to": "AirbusFBW/OHPLightSwitches",
+                                        "index": 2,
+                                        "target": {"slot": "onoff", "map": {"on": 2, "off": 0}},
+                                        "inc_cmd": "toliss_airbus/lightcommands/NavLightUp",
+                                        "dec_cmd": "toliss_airbus/lightcommands/NavLightDown",
+                                        "tolerance": 0.1,
+                                        "max_steps": 3,
+                                        "interval": 0.3
+                                      }
+                                    ],
+                              "verify": {
+                                          "dataref": "AirbusFBW/OHPLightSwitches",
+                                          "index": 2,
+                                          "value": {"slot": "onoff", "map": {"on": 2, "off": 0}},
+                                          "tolerance": 0.1
+                                        },
+                              "reply": "Nav lights {onoff}"
+                            },
+              "PARK_BRAKE_SET": {
+                                  "_comment": "UNVERIFIED dataref AirbusFBW/ParkBrake.",
+                                  "do": [{"set": "AirbusFBW/ParkBrake", "value": 1}],
+                                  "verify": {"dataref": "AirbusFBW/ParkBrake", "value": 1},
+                                  "reply": "Parking brake set"
+                                },
+              "PARK_BRAKE_REL": {
+                                  "do": [{"set": "AirbusFBW/ParkBrake", "value": 0}],
+                                  "verify": {"dataref": "AirbusFBW/ParkBrake", "value": 0},
+                                  "reply": "Parking brake released"
+                                },
+              "AUTOBRAKE": {
+                              "_comment": "UNVERIFIED commands AirbusFBW/AbrkLo, AbrkMed, AbrkMax.",
+                              "require": [
+                                          {
+                                            "slot": "autobrake",
+                                            "map": {"off": 0, "low": 1, "medium": 2, "max": 3},
+                                            "op": ">",
+                                            "value": 0,
+                                            "fail": "Autobrake off is not available, press the selected button"
+                                          }
+                                        ],
+                              "do": [
+                                      {
+                                        "if": {
+                                                "slot": "autobrake",
+                                                "map": {"off": 0, "low": 1, "medium": 2, "max": 3},
+                                                "value": 1
+                                              },
+                                        "cmd": "AirbusFBW/AbrkLo"
+                                      },
+                                      {
+                                        "if": {
+                                                "slot": "autobrake",
+                                                "map": {"off": 0, "low": 1, "medium": 2, "max": 3},
+                                                "value": 2
+                                              },
+                                        "cmd": "AirbusFBW/AbrkMed"
+                                      },
+                                      {
+                                        "if": {
+                                                "slot": "autobrake",
+                                                "map": {"off": 0, "low": 1, "medium": 2, "max": 3},
+                                                "value": 3
+                                              },
+                                        "cmd": "AirbusFBW/AbrkMax"
+                                      }
+                                    ],
+                              "reply": "Autobrake {autobrake}"
+                            },
+              "APU_MASTER": {
+                              "_comment": "UNVERIFIED ToLiss names: tries each command, then the dataref. Log.txt lists them if none exists.",
+                              "do": [
+                                      {
+                                        "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 1},
+                                        "try": [
+                                                  {"cmd": "toliss_airbus/apucommands/MasterOn"},
+                                                  {
+                                                    "if": {"dataref": "AirbusFBW/APUMaster", "value": 0},
+                                                    "cmd": "toliss_airbus/apucommands/MasterToggle"
+                                                  },
+                                                  {"set": "AirbusFBW/APUMaster", "value": 1}
+                                                ]
+                                      },
+                                      {
+                                        "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 0},
+                                        "try": [
+                                                  {"cmd": "toliss_airbus/apucommands/MasterOff"},
+                                                  {
+                                                    "if": {"dataref": "AirbusFBW/APUMaster", "value": 1},
+                                                    "cmd": "toliss_airbus/apucommands/MasterToggle"
+                                                  },
+                                                  {"set": "AirbusFBW/APUMaster", "value": 0}
+                                                ]
+                                      }
+                                    ],
+                              "verify": {
+                                          "dataref": "AirbusFBW/APUMaster",
+                                          "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                        },
+                              "reply": "APU master {onoff}"
+                            },
+              "APU_START": {
+                              "_comment": "UNVERIFIED ToLiss names: tries each command, then the dataref. Log.txt lists them if none exists.",
+                              "require": [
+                                          {
+                                            "not": {"dataref": "AirbusFBW/APUAvail", "value": 1},
+                                            "fail": "APU is already available"
+                                          }
+                                        ],
+                              "do": [
+                                      {
+                                        "try": [
+                                                {"cmd": "toliss_airbus/apucommands/MasterOn"},
+                                                {
+                                                  "if": {"dataref": "AirbusFBW/APUMaster", "value": 0},
+                                                  "cmd": "toliss_airbus/apucommands/MasterToggle"
+                                                },
+                                                {"set": "AirbusFBW/APUMaster", "value": 1}
+                                              ]
+                                      },
+                                      {"wait": 1.0},
+                                      {
+                                        "try": [
+                                                {"cmd": "toliss_airbus/apucommands/StarterOn"},
+                                                {"cmd": "toliss_airbus/apucommands/StarterToggle"},
+                                                {"set": "AirbusFBW/APUStarter", "value": 1}
+                                              ]
+                                      }
+                                    ],
+                              "verify": {
+                                          "any": [
+                                                  {"dataref": "AirbusFBW/APUStarter", "value": 1},
+                                                  {"dataref": "AirbusFBW/APUAvail", "value": 1}
+                                                ]
+                                        },
+                              "timeout": 8,
+                              "reply": "APU starting",
+                              "fail_reply": "APU did not start"
+                            },
+              "SQUAWK": {
+                          "_comment": "The ToLiss ATC panel ignores sim transponder_code: the code is typed on its keypad (AirbusFBW/ATCCodeKey0..7).",
+                          "do": [
+                                  {
+                                    "try": [
+                                              {
+                                                "keys": "squawk",
+                                                "key_cmd": "AirbusFBW/ATCCodeKey%",
+                                                "interval": 0.25
+                                              },
+                                              {
+                                                "set": "sim/cockpit2/radios/actuators/transponder_code",
+                                                "value": "$squawk"
+                                              }
+                                            ]
+                                  },
+                                  {"wait": 0.5}
+                                ],
+                          "verify": {
+                                      "dataref": "sim/cockpit2/radios/actuators/transponder_code",
+                                      "value": "$squawk",
+                                      "tolerance": 0.5
+                                    },
+                          "reply": "Squawk {squawk:code}"
+                        },
+              "CHRONO_START": {
+                                "_comment": "UNVERIFIED: AirbusFBW/ClockETSwitch = the clock's ET switch (0 RUN, 1 STP, 2 RST). Log.txt lists it if missing.",
+                                "do": [
+                                        {
+                                          "try": [
+                                                    {"set": "AirbusFBW/ClockETSwitch", "value": 0},
+                                                    {
+                                                      "if": {
+                                                              "dataref": "sim/time/timer_is_running_sec",
+                                                              "value": 0
+                                                            },
+                                                      "cmd": "sim/instruments/timer_start_stop"
+                                                    }
+                                                  ]
+                                        }
+                                      ],
+                                "reply": "Chrono running"
+                              },
+              "CHRONO_STOP": {
+                                "do": [
+                                        {
+                                          "try": [
+                                                  {"set": "AirbusFBW/ClockETSwitch", "value": 1},
+                                                  {
+                                                    "if": {
+                                                            "dataref": "sim/time/timer_is_running_sec",
+                                                            "value": 1
+                                                          },
+                                                    "cmd": "sim/instruments/timer_start_stop"
+                                                  }
+                                                ]
+                                        }
+                                      ],
+                                "reply": "Chrono stopped"
+                              },
+              "ADIRS": {
+                          "_comment": "UNVERIFIED: AirbusFBW/ADIRUSwitchArray[0..2] = ADIRS 1-3 mode knobs, 0 off, 1 nav, 2 att.",
+                          "do": [
+                                  {
+                                    "set": "AirbusFBW/ADIRUSwitchArray",
+                                    "index": 0,
+                                    "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                  },
+                                  {
+                                    "set": "AirbusFBW/ADIRUSwitchArray",
+                                    "index": 1,
+                                    "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                  },
+                                  {
+                                    "set": "AirbusFBW/ADIRUSwitchArray",
+                                    "index": 2,
+                                    "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                  }
+                                ],
+                          "verify": {
+                                      "dataref": "AirbusFBW/ADIRUSwitchArray",
+                                      "index": 0,
+                                      "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                    },
+                          "reply": "ADIRS {onoff}"
+                        },
+              "APU_BLEED": {
+                              "_comment": "UNVERIFIED ToLiss names: tries each command, then the dataref. Log.txt lists them if none exists.",
+                              "do": [
+                                      {
+                                        "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 1},
+                                        "try": [
+                                                {"cmd": "toliss_airbus/apucommands/BleedOn"},
+                                                {
+                                                  "if": {"dataref": "AirbusFBW/APUBleedSwitch", "value": 0},
+                                                  "cmd": "toliss_airbus/apucommands/BleedToggle"
+                                                },
+                                                {"set": "AirbusFBW/APUBleedSwitch", "value": 1}
+                                              ]
+                                      },
+                                      {
+                                        "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 0},
+                                        "try": [
+                                                {"cmd": "toliss_airbus/apucommands/BleedOff"},
+                                                {
+                                                  "if": {"dataref": "AirbusFBW/APUBleedSwitch", "value": 1},
+                                                  "cmd": "toliss_airbus/apucommands/BleedToggle"
+                                                },
+                                                {"set": "AirbusFBW/APUBleedSwitch", "value": 0}
+                                              ]
+                                      }
+                                    ],
+                              "verify": {
+                                          "dataref": "AirbusFBW/APUBleedSwitch",
+                                          "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                        },
+                              "reply": "APU bleed {onoff}"
+                            },
+              "APU_OFF": {
+                            "_comment": "UNVERIFIED ToLiss names: tries each command, then the dataref. Log.txt lists them if none exists.",
+                            "do": [
+                                    {
+                                      "try": [
+                                              {"cmd": "toliss_airbus/apucommands/BleedOff"},
+                                              {
+                                                "if": {"dataref": "AirbusFBW/APUBleedSwitch", "value": 1},
+                                                "cmd": "toliss_airbus/apucommands/BleedToggle"
+                                              },
+                                              {"set": "AirbusFBW/APUBleedSwitch", "value": 0}
+                                            ]
+                                    },
+                                    {"wait": 0.5},
+                                    {
+                                      "try": [
+                                              {"cmd": "toliss_airbus/apucommands/MasterOff"},
+                                              {
+                                                "if": {"dataref": "AirbusFBW/APUMaster", "value": 1},
+                                                "cmd": "toliss_airbus/apucommands/MasterToggle"
+                                              },
+                                              {"set": "AirbusFBW/APUMaster", "value": 0}
+                                            ]
+                                    }
+                                  ],
+                            "verify": {"dataref": "AirbusFBW/APUMaster", "value": 0},
+                            "reply": "APU off"
+                          },
+              "SEATBELTS": {
+                              "_comment": "ToLiss seat belt signs.",
+                              "do": [
+                                      {
+                                        "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 1},
+                                        "cmd": "toliss_airbus/lightcommands/FSBSignOn"
+                                      },
+                                      {
+                                        "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 0},
+                                        "cmd": "toliss_airbus/lightcommands/FSBSignOff"
+                                      }
+                                    ],
+                              "verify": {
+                                          "dataref": "AirbusFBW/SeatBeltSignsOn|sim/cockpit2/switches/fasten_seat_belts",
+                                          "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                        },
+                              "reply": "Seatbelt signs {onoff}"
+                            },
+              "WING_LIGHTS": {
+                                "do": [
+                                        {
+                                          "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 1},
+                                          "cmd": "toliss_airbus/lightcommands/WingLightOn"
+                                        },
+                                        {
+                                          "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 0},
+                                          "cmd": "toliss_airbus/lightcommands/WingLightOff"
+                                        }
+                                      ],
+                                "reply": "Wing lights {onoff}"
+                              },
+              "RWY_TURNOFF": {
+                                "do": [
+                                        {
+                                          "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 1},
+                                          "cmd": "toliss_airbus/lightcommands/TurnoffLightOn"
+                                        },
+                                        {
+                                          "if": {"slot": "onoff", "map": {"on": 1, "off": 0}, "value": 0},
+                                          "cmd": "toliss_airbus/lightcommands/TurnoffLightOff"
+                                        }
+                                      ],
+                                "reply": "Runway turnoff lights {onoff}"
+                              },
+              "BARO_STD": {
+                            "_comment": "ToLiss: STD by pulling both baro knobs (commands from the ToLiss A340 list, UNVERIFIED on the A320).",
+                            "do": [
+                                    {
+                                      "if": {"dataref": "AirbusFBW/BaroStdCapt", "value": 0},
+                                      "cmd": "toliss_airbus/capt_baro_pull"
+                                    },
+                                    {
+                                      "if": {"dataref": "AirbusFBW/BaroStdFO", "value": 0},
+                                      "cmd": "toliss_airbus/copilot_baro_pull"
+                                    },
+                                    {
+                                      "set": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+                                      "value": 29.92
+                                    },
+                                    {
+                                      "set": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_copilot",
+                                      "value": 29.92
+                                    }
+                                  ],
+                            "verify": {
+                                        "any": [
+                                                  {"dataref": "AirbusFBW/BaroStdCapt", "value": 1},
+                                                  {
+                                                    "dataref": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+                                                    "value": 29.92,
+                                                    "tolerance": 0.005
+                                                  }
+                                                ]
+                                      },
+                            "reply": "Standard set"
+                          },
+              "QNH": {
+                        "_comment": "ToLiss: out of STD by pushing the baro knobs, then the setting.",
+                        "do": [
+                                {
+                                  "if": {"dataref": "AirbusFBW/BaroStdCapt", "value": 1},
+                                  "cmd": "toliss_airbus/capt_baro_push"
+                                },
+                                {
+                                  "if": {"dataref": "AirbusFBW/BaroStdFO", "value": 1},
+                                  "cmd": "toliss_airbus/copilot_baro_push"
+                                },
+                                {
+                                  "set": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+                                  "value": {"slot": "qnh", "mul": 0.0295299830714}
+                                },
+                                {
+                                  "set": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_copilot",
+                                  "value": {"slot": "qnh", "mul": 0.0295299830714}
+                                }
+                              ],
+                        "verify": {
+                                    "all": [
+                                            {
+                                              "any": [{"dataref": "AirbusFBW/BaroStdCapt", "value": 0}],
+                                              "unknown": true
+                                            },
+                                            {
+                                              "dataref": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+                                              "value": {"slot": "qnh", "mul": 0.0295299830714},
+                                              "tolerance": 0.01
+                                            }
+                                          ]
+                                  },
+                        "reply": "QNH {qnh:digits} set"
+                      }
+            },
+  "callouts": [
+                {"id": "eighty_knots", "enabled": false},
+                {
+                  "id": "one_hundred_knots",
+                  "text": "One hundred knots",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "when": {"dataref": "sim/flightmodel/position/indicated_airspeed", "op": ">=", "value": 100}
+                },
+                {
+                  "id": "positive_rate",
+                  "text": "Positive climb",
+                  "phases": ["TAKEOFF"],
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/flightmodel/position/vh_ind_fpm",
+                                      "op": ">",
+                                      "value": 300
+                                    },
+                                    {"dataref": "sim/flightmodel/position/y_agl", "op": ">", "value": 10}
+                                  ]
+                          }
+                },
+                {
+                  "id": "approaching_minimums",
+                  "enabled": false,
+                  "_comment": "The Airbus FWC makes these calls itself"
+                },
+                {"id": "minimums", "enabled": false},
+                {
+                  "id": "speedbrakes_up",
+                  "text": "Spoilers",
+                  "phases": ["LANDING"],
+                  "when": {"dataref": "sim/flightmodel2/controls/speedbrake_ratio", "op": ">=", "value": 0.8}
+                },
+                {
+                  "id": "reverse_green",
+                  "text": "Reverse green",
+                  "phases": ["LANDING"],
+                  "when": {
+                            "dataref": "sim/flightmodel2/engines/thrust_reverser_deploy_ratio",
+                            "index": 0,
+                            "op": ">=",
+                            "value": 0.9
+                          }
+                },
+                {"id": "sixty_knots", "enabled": false},
+                {
+                  "id": "seventy_knots",
+                  "text": "Seventy knots",
+                  "phases": ["LANDING"],
+                  "when": {"dataref": "sim/flightmodel/position/indicated_airspeed", "op": "<=", "value": 70}
+                },
+                {
+                  "id": "decel",
+                  "text": "Decel",
+                  "phases": ["LANDING"],
+                  "when": {
+                            "all": [
+                                    {
+                                      "any": [
+                                                {
+                                                  "dataref": "sim/flightmodel/forces/g_axil",
+                                                  "op": ">",
+                                                  "value": 0.15
+                                                },
+                                                {
+                                                  "dataref": "sim/flightmodel/forces/g_axil",
+                                                  "op": "<",
+                                                  "value": -0.15
+                                                }
+                                              ]
+                                    },
+                                    {
+                                      "dataref": "sim/flightmodel/position/groundspeed",
+                                      "op": ">",
+                                      "value": 15
+                                    }
+                                  ]
+                          }
+                },
+                {
+                  "id": "rto_speedbrakes",
+                  "text": "Spoilers",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "requires_var": "rto",
+                  "edge": true,
+                  "when": {"dataref": "sim/flightmodel2/controls/speedbrake_ratio", "op": ">=", "value": 0.8}
+                },
+                {
+                  "id": "rto_reverse",
+                  "text": "Reverse green",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "requires_var": "rto",
+                  "edge": true,
+                  "when": {
+                            "dataref": "sim/flightmodel2/engines/thrust_reverser_deploy_ratio",
+                            "index": 0,
+                            "op": ">=",
+                            "value": 0.9
+                          }
+                },
+                {
+                  "id": "rto_decel",
+                  "text": "Decel",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "requires_var": "rto",
+                  "edge": true,
+                  "when": {
+                            "all": [
+                                    {
+                                      "any": [
+                                                {
+                                                  "dataref": "sim/flightmodel/forces/g_axil",
+                                                  "op": ">",
+                                                  "value": 0.15
+                                                },
+                                                {
+                                                  "dataref": "sim/flightmodel/forces/g_axil",
+                                                  "op": "<",
+                                                  "value": -0.15
+                                                }
+                                              ]
+                                    },
+                                    {
+                                      "dataref": "sim/flightmodel/position/groundspeed",
+                                      "op": ">",
+                                      "value": 15
+                                    }
+                                  ]
+                          }
+                },
+                {"id": "rto_sixty", "enabled": false},
+                {
+                  "id": "rto_seventy",
+                  "text": "Seventy knots",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "requires_var": "rto",
+                  "edge": true,
+                  "when": {"dataref": "sim/flightmodel/position/indicated_airspeed", "op": "<=", "value": 70}
+                }
+              ],
+  "flows": [
+            {
+              "id": "gear_down",
+              "group": "arrival",
+              "phases": ["DESCENT", "APPROACH"],
+              "edge": true,
+              "when": {"dataref": "sim/cockpit2/controls/gear_handle_down", "value": 1},
+              "steps": [
+                          {"action": "LANDING_LIGHTS", "slots": {"onoff": "on"}},
+                          {"action": "RWY_TURNOFF", "slots": {"onoff": "on"}},
+                          {"action": "TAXI_LIGHT", "slots": {"onoff": "on"}}
+                        ]
+            }
+          ]
+}

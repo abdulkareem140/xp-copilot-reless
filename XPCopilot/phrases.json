@@ -1,0 +1,129 @@
+{
+  "_comment": "What the copilot understands. Pattern syntax: words, [optional], (alt1|alt2), {slot}. First matching pattern wins.",
+
+  "fillers": ["please", "uh", "um", "and", "the", "copilot"],
+
+  "slots": {
+    "flaps":     {"type": "enum", "values": {"up": "zero", "zero": "zero", "one": "one", "two": "two", "three": "three", "full": "full",
+                                             "five": "five", "ten": "ten", "fifteen": "fifteen", "twenty": "twenty", "twenty five": "twenty five",
+                                             "twenty eight": "twenty eight", "thirty": "thirty", "thirty five": "thirty five", "forty": "forty", "fifty": "fifty",
+                                             "approach": "approach", "landing": "landing"}},
+    "autobrake": {"type": "enum", "values": {"low": "low", "medium": "medium", "max": "max", "maximum": "max", "off": "off"}},
+    "onoff":     {"type": "enum", "values": {"on": "on", "off": "off"}},
+    "heading":   {"type": "number", "min": 0, "max": 360},
+    "altitude":  {"type": "altitude", "min": 0, "max": 45000},
+    "minimums":  {"type": "number", "min": 0, "max": 10000},
+    "speed":     {"type": "number", "min": 80, "max": 399},
+    "vs":        {"type": "signed", "min": -6000, "max": 6000},
+    "flow":      {"type": "enum", "values": {"after start": "after_start", "taxi": "taxi_out", "line up": "lineup", "lineup": "lineup", "after takeoff": "after_takeoff", "after landing": "after_landing", "parking": "parking"}},
+    "runway":    {"type": "runway"},
+    "side":      {"type": "enum", "values": {"left": "left", "right": "right"}},
+    "freq":      {"type": "frequency"},
+    "squawk":    {"type": "code"},
+    "qnh":       {"type": "number", "min": 940, "max": 1060},
+    "inhg":      {"type": "number", "min": 2780, "max": 3130},
+    "brief":     {"type": "enum", "values": {"takeoff": "takeoff", "departure": "takeoff", "approach": "approach", "arrival": "approach", "landing": "approach"}},
+    "cabin":     {"type": "enum", "values": {"seats for takeoff": "takeoff", "prepare for takeoff": "takeoff", "seats for landing": "landing", "prepare for landing": "landing", "arm doors and cross check": "doors_arm", "arm the doors": "doors_arm", "arm doors": "doors_arm", "disarm doors and cross check": "doors_disarm", "disarm the doors": "doors_disarm", "disarm doors": "doors_disarm", "boarding complete": "boarding"}}
+  },
+
+  "commands": [
+    {"action": "GEAR_UP",          "patterns": ["[landing] gear up"]},
+    {"action": "GEAR_DOWN",        "patterns": ["[landing] gear down"]},
+
+    {"action": "FLAPS",            "patterns": ["[speed] [checked] flaps {flaps}", "set flaps {flaps}"]},
+
+    {"action": "SPOILERS_ARM",     "patterns": ["[ground] spoilers arm", "arm [ground] spoilers", "speed brakes arm", "arm speed brakes"]},
+    {"action": "SPOILERS_DISARM",  "patterns": ["[ground] spoilers disarm", "disarm [ground] spoilers", "speed brakes disarm"]},
+
+    {"action": "SET_HDG",          "patterns": ["[set] [turn] [left|right] heading {heading}"]},
+    {"action": "HDG_PULL",         "patterns": ["pull heading", "heading pull", "heading select", "select heading"]},
+    {"action": "HDG_PUSH",         "patterns": ["push heading", "heading push", "managed navigation", "heading managed"]},
+
+    {"action": "SET_ALT",          "patterns": ["[set] altitude {altitude}", "(climb|descend) [and] [maintain] {altitude}", "(climb|descend) [to] {altitude}"]},
+    {"action": "ALT_PULL",         "patterns": ["pull altitude", "altitude pull", "open climb", "open descent"]},
+    {"action": "ALT_PUSH",         "patterns": ["push altitude", "altitude push", "managed climb", "managed descent"]},
+
+    {"action": "SET_SPD",          "patterns": ["[set] speed {speed}", "[set] speed {speed} knots"]},
+    {"action": "SPD_PULL",         "patterns": ["pull speed", "speed pull", "selected speed"]},
+    {"action": "SPD_PUSH",         "patterns": ["push speed", "speed push", "managed speed"]},
+
+    {"action": "SET_VS",           "patterns": ["[set] vertical speed {vs}", "[set] vertical speed {vs} feet"]},
+
+    {"action": "AP1_ON",           "patterns": ["autopilot [one] on", "engage autopilot [one]"]},
+    {"action": "AP2_ON",           "patterns": ["autopilot two on", "engage autopilot two"]},
+    {"action": "AP_OFF",           "patterns": ["autopilot off", "disconnect autopilot", "autopilot disconnect"]},
+    {"action": "ATHR_ON",          "patterns": ["(autothrust|autothrottle) on", "auto (thrust|throttle) on"]},
+    {"action": "ATHR_OFF",         "patterns": ["(autothrust|autothrottle) off", "auto (thrust|throttle) off"]},
+    {"action": "LOC_ARM",          "patterns": ["arm (loc|lock)", "(loc|lock) arm", "localize", "arm localize"]},
+    {"action": "APPR_ARM",         "patterns": ["[arm] approach", "approach arm", "arm i l s", "arm ils"]},
+
+    {"action": "LANDING_LIGHTS",   "patterns": ["landing (light|lights) {onoff}"]},
+    {"action": "TAXI_LIGHT",       "patterns": ["(taxi|nose) (light|lights) {onoff}"]},
+    {"action": "STROBES",          "patterns": ["(strobe|strobes) [light|lights] {onoff}"]},
+    {"action": "BEACON",           "patterns": ["beacon [light|lights] {onoff}", "anti collision [light|lights] {onoff}"]},
+    {"action": "WING_LIGHTS",      "patterns": ["wing (light|lights) {onoff}"]},
+    {"action": "RWY_TURNOFF",      "patterns": ["[runway] turnoff (light|lights) {onoff}", "runway turn off (light|lights) {onoff}"]},
+    {"action": "ALL_LIGHTS",       "patterns": ["all [exterior|outside] (light|lights) {onoff}", "(light|lights) all {onoff}"]},
+    {"action": "FMA_CHECK",        "patterns": ["(loc|lock|localizer) [star|blue|capture|captured]", "g s [star|blue|capture|captured]", "glide slope [star|blue|capture|captured]", "glide [star]", "land [green]", "flare", "roll out", "nav", "take off [mode]", "takeoff [mode]", "s r s", "runway mode", "alt [star]", "alt c s t", "open descent mode", "f m a checked"]},
+    {"action": "NAV_LIGHTS",       "patterns": ["(nav|navigation) (light|lights) {onoff}"]},
+    {"action": "SEATBELTS",        "patterns": ["(seatbelt|seatbelts|seat) [belt|belts] [sign|signs] {onoff}"]},
+
+    {"action": "PARK_BRAKE_SET",   "patterns": ["[set] parking brake [set|on]", "set [the] parking brake"]},
+    {"action": "PARK_BRAKE_REL",   "patterns": ["[release] parking brake (off|release|released)", "release parking brake"]},
+
+    {"action": "AUTOBRAKE",        "patterns": ["auto (brake|brakes) {autobrake}", "(autobrake|autobrakes) {autobrake}"]},
+
+    {"action": "SET_V1",           "patterns": ["v one {speed}", "v one is {speed}"]},
+    {"action": "SET_VR",           "patterns": ["v r {speed}", "rotate speed {speed}", "v rotate {speed}"]},
+    {"action": "SET_V2",           "patterns": ["v two {speed}", "v two is {speed}"]},
+    {"action": "SET_MINS",         "patterns": ["minimums {minimums}", "set minimums {minimums}", "decision (height|altitude) {minimums}"]},
+
+    {"action": "APU_START",        "patterns": ["start apu", "turn on apu", "apu (on|start)", "start up apu"]},
+    {"action": "APU_OFF",          "patterns": ["apu off", "(stop|shutdown) apu", "shut down apu", "turn off apu", "apu shut down"]},
+    {"action": "APU_MASTER",       "patterns": ["apu master [switch] {onoff}"]},
+    {"action": "CHRONO_START",     "patterns": ["start [the] (chrono|clock|timer)", "(chrono|clock|timer) (start|run|on)", "start [the] elapsed time", "elapsed time (start|run|on)"]},
+    {"action": "CHRONO_STOP",      "patterns": ["stop [the] (chrono|clock|timer)", "(chrono|clock|timer) (stop|off)", "stop [the] elapsed time", "elapsed time (stop|off)"]},
+    {"action": "ADIRS",            "patterns": ["(adirs|adiru|adirus|irs) {onoff}", "a d i r s {onoff}", "i r s {onoff}"]},
+    {"action": "APU_BLEED",        "patterns": ["apu bleed {onoff}", "(turn|switch) apu bleed {onoff}"]},
+
+    {"action": "RUN_FLOW",         "patterns": ["[do] [your] {flow} (flow|items)", "(line|lined|lining) up [items]", "cleared [for] takeoff", "below [the] line"]},
+    {"action": "FLOWS",            "patterns": ["flows {onoff}", "your flows {onoff}"]},
+    {"action": "CONFIRM_YES",      "patterns": ["yes", "yes please", "yeah", "affirm", "affirmative", "go ahead", "read it", "okay", "ok", "sure", "roger"]},
+    {"action": "GO_AROUND",        "patterns": ["go around [flaps]", "going around [flaps]"]},
+    {"action": "REJECT_TAKEOFF",   "patterns": ["stop", "stop stop [stop]", "reject", "rejecting", "reject [the] take off", "reject [the] takeoff", "rejected take off", "rejected takeoff", "abort [the] take off", "abort [the] takeoff", "abort", "aborting"]},
+    {"action": "CONTROLS_FO",      "patterns": ["your controls", "your control", "you have [the] controls", "you have [the] control", "your aircraft", "you have the aircraft"]},
+    {"action": "CONTROLS_CAPT",    "patterns": ["my controls", "my control", "i have [the] controls", "i have [the] control", "my aircraft", "i have the aircraft"]},
+    {"action": "SET_TA",           "patterns": ["transition altitude [is] {altitude}", "set transition altitude {altitude}"]},
+    {"action": "SET_TL",           "patterns": ["transition level [is] {altitude}", "set transition level {altitude}"]},
+    {"action": "DEST_QNH",         "patterns": ["(destination|arrival|landing) q n h [is] {qnh}"]},
+
+    {"action": "COM1_TUNE",        "patterns": ["(set|tune) com one {freq}", "com one {freq}"]},
+    {"action": "COM2_TUNE",        "patterns": ["(set|tune) com two {freq}", "com two {freq}"]},
+    {"action": "COM1_STBY",        "patterns": ["com one standby {freq}", "standby com one {freq}", "preset com one {freq}"]},
+    {"action": "COM2_STBY",        "patterns": ["com two standby {freq}", "standby com two {freq}", "preset com two {freq}"]},
+    {"action": "COM1_SWAP",        "patterns": ["(swap|flip) com one", "com one (swap|flip)"]},
+    {"action": "COM2_SWAP",        "patterns": ["(swap|flip) com two", "com two (swap|flip)"]},
+    {"action": "SQUAWK",           "patterns": ["squawk {squawk}", "set squawk {squawk}", "transponder {squawk}"]},
+    {"action": "QNH",              "patterns": ["[set] q n h {qnh}", "[set] barometer {qnh}"]},
+    {"action": "ALTIMETER",        "patterns": ["[set] altimeter {inhg}"]},
+    {"action": "BARO_STD",         "patterns": ["[set] standard", "barometer standard", "set standard barometer", "altimeter standard"]},
+
+    {"action": "BRIEFING",         "patterns": ["{brief} briefing", "brief [the] {brief}", "give me [the] {brief} briefing", "[let's] do [the] {brief} briefing"]},
+    {"action": "PUSHBACK_START",   "patterns": ["request push back", "start [the] push back", "ready for push back", "push back"]},
+    {"action": "PUSHBACK_STOP",    "patterns": ["stop [the] push back", "push back stop"]},
+    {"action": "CABIN",            "patterns": ["cabin crew {cabin}", "[tell] [the] cabin {cabin}"]},
+
+    {"action": "DEP_RWY",          "patterns": ["departure runway {runway}", "departing [from] runway {runway}", "we are departing [from] runway {runway}", "runway {runway} for departure", "takeoff runway {runway}"]},
+    {"action": "ARR_RWY",          "patterns": ["landing runway {runway}", "arrival runway {runway}", "runway {runway} for landing", "we are landing [on] runway {runway}", "expect [the] [ils] [approach] runway {runway}"]},
+    {"action": "CONFIRM_RWY",      "patterns": ["confirm [the] runway", "check [the] runway", "runway check", "verify [the] runway", "which runway [is] [this]"]},
+    {"action": "TRAFFIC_CHECK",    "patterns": ["check traffic", "traffic check", "any traffic", "check [the] final", "is [the] final clear", "check [the] approach", "is [the] runway clear", "final clear"]},
+    {"action": "CLEAR_SIDE",       "patterns": ["clear left", "left side clear", "clear on the left", "clear right", "clear on the right"]},
+    {"action": "CHECK_SIDE",       "patterns": ["check {side}", "check [the] {side} side", "is [it] clear [on] [the] {side}"]},
+    {"action": "CONFIRM_NO",       "patterns": ["no", "negative", "standby", "stand by", "later", "not now", "not yet", "wait", "hold on"]},
+
+    {"action": "CALLOUTS",         "patterns": ["callouts {onoff}", "call outs {onoff}"]},
+    {"action": "SAY_AGAIN",        "patterns": ["say again", "repeat"]},
+    {"action": "CANCEL",           "patterns": ["cancel", "disregard", "belay that"]},
+    {"action": "STATUS",           "patterns": ["status", "what phase", "flight phase"]}
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "name": "Diamond DA62",
+  "inherits": "_generic",
+  "checklists": "da62",
+  "cabin_crew": false,
+  "_comment": "Diamond DA62 (piston twin, G1000 autopilot on X-Plane's own systems). No APU, no spoilers, no V1. Flaps UP / APP / LDG.",
+  "match": [{"path_contains": ["DA62", "DA-62", "DA 62"]}, {"icao": ["DA62"]}],
+  "go_around_flaps": {"landing": "approach"},
+  "actions": {
+              "FLAPS": {
+                          "_comment": "UP / APP / LDG = 0, 0.5, 1. VFE APP 133, LDG 113 kt.",
+                          "require": [
+                                      {
+                                        "dataref": "sim/flightmodel/position/indicated_airspeed",
+                                        "op": "<=",
+                                        "value": {
+                                                    "slot": "flaps",
+                                                    "map": {"zero": 999, "approach": 133, "landing": 113}
+                                                  },
+                                        "fail": "Unable, speed too high for flaps {flaps}"
+                                      }
+                                    ],
+                          "do": [
+                                  {
+                                    "step_to": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+                                    "target": {
+                                                "slot": "flaps",
+                                                "map": {"zero": 0, "approach": 0.5, "landing": 1.0}
+                                              },
+                                    "inc_cmd": "sim/flight_controls/flaps_down",
+                                    "dec_cmd": "sim/flight_controls/flaps_up",
+                                    "tolerance": 0.04
+                                  }
+                                ],
+                          "verify": {
+                                      "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+                                      "op": "==",
+                                      "tolerance": 0.04,
+                                      "value": {
+                                                "slot": "flaps",
+                                                "map": {"zero": 0, "approach": 0.5, "landing": 1.0}
+                                              }
+                                    },
+                          "reply": "Flaps {flaps}",
+                          "reply_airborne": "Speed checked, flaps {flaps}"
+                        },
+              "APU_START": null,
+              "APU_OFF": null,
+              "APU_MASTER": null,
+              "APU_BLEED": null,
+              "SPOILERS_ARM": null,
+              "SPOILERS_DISARM": null
+            },
+  "callouts": [
+                {"id": "eighty_knots", "enabled": false},
+                {"id": "speedbrakes_up", "enabled": false},
+                {"id": "sixty_knots", "enabled": false},
+                {"id": "apu_available", "enabled": false},
+                {"id": "speed_low", "enabled": false},
+                {"id": "speed_high", "enabled": false}
+              ],
+  "flows": [
+            {"id": "after_start", "enabled": false},
+            {
+              "id": "after_landing",
+              "group": "arrival",
+              "phases": ["TAXI"],
+              "delay": 3,
+              "spoken": ["after landing"],
+              "steps": [
+                          {"action": "FLAPS", "slots": {"flaps": "zero"}},
+                          {"action": "STROBES", "slots": {"onoff": "off"}},
+                          {"action": "LANDING_LIGHTS", "slots": {"onoff": "off"}},
+                          {"action": "TAXI_LIGHT", "slots": {"onoff": "on"}}
+                        ],
+              "checklist": ["after_landing"]
+            }
+          ]
+}

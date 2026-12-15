@@ -1,0 +1,151 @@
+{
+  "name": "Boeing 747-8",
+  "inherits": "_generic",
+  "checklists": "b747",
+  "_comment": "Boeing 747-8I / 747-8F (four engines), any developer that uses X-Plane's own systems. UNVERIFIED names (from public documentation and memory): the first alternative that exists is used, and Log.txt lists anything this aircraft does not have. Send the Log.txt and these get fixed.",
+  "match": [
+    {
+      "path_contains": [
+        "747-8",
+        "747_8",
+        "B748",
+        "7478"
+      ]
+    },
+    {
+      "icao": [
+        "B748"
+      ]
+    }
+  ],
+  "go_around_flaps": {
+    "thirty": "twenty",
+    "twenty five": "twenty"
+  },
+  "actions": {
+    "FLAPS": {
+      "_comment": "747 lever: UP 1 5 10 20 25 30, seven detents (UNVERIFIED spacing). 747-8 placard speeds.",
+      "require": [
+        {
+          "dataref": "sim/flightmodel/position/indicated_airspeed",
+          "op": "<=",
+          "value": {
+            "slot": "flaps",
+            "map": {
+              "zero": 999,
+              "one": 280,
+              "five": 260,
+              "ten": 240,
+              "twenty": 230,
+              "twenty five": 205,
+              "thirty": 180
+            }
+          },
+          "fail": "Unable, speed too high for flaps {flaps}"
+        }
+      ],
+      "do": [
+        {
+          "step_to": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+          "target": {
+            "slot": "flaps",
+            "map": {
+              "zero": 0.0,
+              "one": 0.1667,
+              "five": 0.3333,
+              "ten": 0.5,
+              "twenty": 0.6667,
+              "twenty five": 0.8333,
+              "thirty": 1.0
+            }
+          },
+          "inc_cmd": "sim/flight_controls/flaps_down",
+          "dec_cmd": "sim/flight_controls/flaps_up",
+          "tolerance": 0.04
+        }
+      ],
+      "verify": {
+        "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+        "op": "==",
+        "tolerance": 0.04,
+        "value": {
+          "slot": "flaps",
+          "map": {
+            "zero": 0.0,
+            "one": 0.1667,
+            "five": 0.3333,
+            "ten": 0.5,
+            "twenty": 0.6667,
+            "twenty five": 0.8333,
+            "thirty": 1.0
+          }
+        }
+      },
+      "reply": "Flaps {flaps}",
+      "reply_airborne": "Speed checked, flaps {flaps}"
+    },
+    "SPOILERS_ARM": {
+      "do": [
+        {
+          "set": "sim/cockpit2/controls/speedbrake_ratio",
+          "value": -0.5
+        }
+      ],
+      "verify": {
+        "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+        "op": "<",
+        "value": -0.4
+      },
+      "reply": "Speedbrake armed"
+    }
+  },
+  "flows": [
+    {
+      "id": "after_start",
+      "group": "departure",
+      "phases": [
+        "PARKED",
+        "PUSHBACK",
+        "TAXI"
+      ],
+      "edge": true,
+      "when": {
+        "all": [
+          {
+            "dataref": "sim/flightmodel/engine/ENGN_running",
+            "index": 0,
+            "value": 1
+          },
+          {
+            "dataref": "sim/flightmodel/engine/ENGN_running",
+            "index": 1,
+            "value": 1
+          },
+          {
+            "dataref": "sim/flightmodel/engine/ENGN_running",
+            "index": 2,
+            "value": 1
+          },
+          {
+            "dataref": "sim/flightmodel/engine/ENGN_running",
+            "index": 3,
+            "value": 1
+          }
+        ]
+      },
+      "delay": 5,
+      "spoken": [
+        "after start"
+      ],
+      "steps": [
+        {
+          "action": "APU_OFF"
+        }
+      ],
+      "checklist": [
+        "after_start",
+        "before_taxi"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "name": "Boeing 737 (Zibo / LevelUp)",
+  "inherits": "_generic",
+  "checklists": "b737",
+  "_comment": "Zibo 737-800X, LevelUp 737NG and the default X-Plane 737 share the laminar/B738 names. UNVERIFIED names (from public documentation and memory): the first alternative that exists is used, and Log.txt lists anything this aircraft does not have. Send the Log.txt and these get fixed.",
+  "match": [
+    {
+      "author_contains": [
+        "Zibo",
+        "LevelUp",
+        "Level Up"
+      ]
+    },
+    {
+      "path_contains": [
+        "B737-800X",
+        "Zibo",
+        "LevelUp",
+        "Level Up",
+        "737NG"
+      ]
+    },
+    {
+      "icao": [
+        "B736",
+        "B737",
+        "B738",
+        "B739"
+      ]
+    }
+  ],
+  "vars": {
+    "v1": {
+      "dataref": "laminar/B738/FMS/v1_set|laminar/B738/FMS/v1"
+    },
+    "vr": {
+      "dataref": "laminar/B738/FMS/vr_set|laminar/B738/FMS/vr"
+    },
+    "v2": {
+      "dataref": "laminar/B738/FMS/v2_set|laminar/B738/FMS/v2"
+    }
+  },
+  "go_around_flaps": {
+    "thirty": "fifteen",
+    "forty": "fifteen",
+    "twenty five": "fifteen"
+  },
+  "actions": {
+    "FLAPS": {
+      "_comment": "737 lever: UP 1 2 5 10 15 25 30 40, nine evenly spaced detents. Placard speeds of the -800.",
+      "require": [
+        {
+          "dataref": "sim/flightmodel/position/indicated_airspeed",
+          "op": "<=",
+          "value": {
+            "slot": "flaps",
+            "map": {
+              "zero": 999,
+              "one": 250,
+              "two": 250,
+              "five": 250,
+              "ten": 210,
+              "fifteen": 200,
+              "twenty five": 190,
+              "thirty": 175,
+              "forty": 162
+            }
+          },
+          "fail": "Unable, speed too high for flaps {flaps}"
+        },
+        {
+          "any": [
+            {
+              "dataref": "sim/flightmodel/failures/onground_any",
+              "value": 1
+            },
+            {
+              "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+              "op": "<=",
+              "value": {
+                "slot": "flaps",
+                "map": {
+                  "zero": 0.0,
+                  "one": 0.125,
+                  "two": 0.25,
+                  "five": 0.375,
+                  "ten": 0.5,
+                  "fifteen": 0.625,
+                  "twenty five": 0.75,
+                  "thirty": 0.875,
+                  "forty": 1.0
+                },
+                "add": 0.02
+              }
+            },
+            {
+              "dataref": "sim/flightmodel/position/indicated_airspeed",
+              "op": ">=",
+              "value": {
+                "slot": "flaps",
+                "map": {
+                  "zero": 190,
+                  "one": 170,
+                  "two": 160,
+                  "five": 150,
+                  "ten": 145,
+                  "fifteen": 140,
+                  "twenty five": 0,
+                  "thirty": 0,
+                  "forty": 0
+                }
+              }
+            }
+          ],
+          "fail": "Unable, speed too low to retract to flaps {flaps}"
+        }
+      ],
+      "do": [
+        {
+          "step_to": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+          "target": {
+            "slot": "flaps",
+            "map": {
+              "zero": 0.0,
+              "one": 0.125,
+              "two": 0.25,
+              "five": 0.375,
+              "ten": 0.5,
+              "fifteen": 0.625,
+              "twenty five": 0.75,
+              "thirty": 0.875,
+              "forty": 1.0
+            }
+          },
+          "inc_cmd": "sim/flight_controls/flaps_down",
+          "dec_cmd": "sim/flight_controls/flaps_up",
+          "tolerance": 0.04
+        }
+      ],
+      "verify": {
+        "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+        "op": "==",
+        "tolerance": 0.04,
+        "value": {
+          "slot": "flaps",
+          "map": {
+            "zero": 0.0,
+            "one": 0.125,
+            "two": 0.25,
+            "five": 0.375,
+            "ten": 0.5,
+            "fifteen": 0.625,
+            "twenty five": 0.75,
+            "thirty": 0.875,
+            "forty": 1.0
+          }
+        }
+      },
+      "reply": "Flaps {flaps}",
+      "reply_airborne": "Speed checked, flaps {flaps}"
+    },
+    "SPOILERS_ARM": {
+      "do": [
+        {
+          "try": [
+            {
+              "set": "laminar/B738/flt_ctrls/speedbrake_lever",
+              "value": 0.0889
+            },
+            {
+              "set": "sim/cockpit2/controls/speedbrake_ratio",
+              "value": -0.5
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "any": [
+          {
+            "dataref": "laminar/B738/flt_ctrls/speedbrake_lever",
+            "op": ">",
+            "value": 0.05
+          },
+          {
+            "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+            "op": "<",
+            "value": -0.4
+          }
+        ]
+      },
+      "reply": "Speedbrake armed"
+    },
+    "SPOILERS_DISARM": {
+      "do": [
+        {
+          "try": [
+            {
+              "set": "laminar/B738/flt_ctrls/speedbrake_lever",
+              "value": 0
+            },
+            {
+              "set": "sim/cockpit2/controls/speedbrake_ratio",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "reply": "Speedbrake down"
+    },
+    "AP1_ON": {
+      "do": [
+        {
+          "cmd": "laminar/B738/autopilot/cmd_a_press|sim/autopilot/servos_on"
+        }
+      ],
+      "reply": "Command A"
+    },
+    "AP2_ON": {
+      "do": [
+        {
+          "cmd": "laminar/B738/autopilot/cmd_b_press|sim/autopilot/servos2_on"
+        }
+      ],
+      "reply": "Command B"
+    },
+    "AP_OFF": {
+      "do": [
+        {
+          "cmd": "laminar/B738/autopilot/disconnect_toggle|sim/autopilot/servos_off_any"
+        }
+      ],
+      "reply": "Autopilot disconnected"
+    },
+    "HDG_PULL": {
+      "do": [
+        {
+          "cmd": "laminar/B738/autopilot/hdg_sel_press|sim/autopilot/heading"
+        }
+      ],
+      "reply": "Heading select"
+    },
+    "HDG_PUSH": {
+      "do": [
+        {
+          "cmd": "laminar/B738/autopilot/lnav_press|sim/autopilot/gpss"
+        }
+      ],
+      "reply": "L NAV"
+    },
+    "ALT_PULL": {
+      "do": [
+        {
+          "cmd": "laminar/B738/autopilot/lvl_chg_press|sim/autopilot/level_change"
+        }
+      ],
+      "reply": "Level change"
+    },
+    "ALT_PUSH": {
+      "do": [
+        {
+          "cmd": "laminar/B738/autopilot/vnav_press|sim/autopilot/vnav"
+        }
+      ],
+      "reply": "V NAV"
+    },
+    "SPD_PULL": {
+      "do": [
+        {
+          "cmd": "laminar/B738/autopilot/speed_press|sim/autopilot/autothrottle_on"
+        }
+      ],
+      "reply": "Speed"
+    },
+    "LOC_ARM": {
+      "do": [
+        {
+          "cmd": "laminar/B738/autopilot/vorloc_press|sim/autopilot/NAV"
+        }
+      ],
+      "reply": "VOR LOC"
+    },
+    "APPR_ARM": {
+      "do": [
+        {
+          "cmd": "laminar/B738/autopilot/app_press|sim/autopilot/approach"
+        }
+      ],
+      "reply": "Approach armed"
+    },
+    "ATHR_ON": {
+      "do": [
+        {
+          "cmd": "laminar/B738/autopilot/autothrottle_arm_toggle|sim/autopilot/autothrottle_on"
+        }
+      ],
+      "reply": "Autothrottle"
+    },
+    "SET_HDG": {
+      "do": [
+        {
+          "try": [
+            {
+              "set": "laminar/B738/autopilot/mcp_hdg_dial",
+              "value": "$heading"
+            },
+            {
+              "set": "sim/cockpit2/autopilot/heading_dial_deg_mag_pilot",
+              "value": "$heading"
+            }
+          ]
+        }
+      ],
+      "reply": "Heading {heading:digits}"
+    },
+    "SET_ALT": {
+      "do": [
+        {
+          "try": [
+            {
+              "set": "laminar/B738/autopilot/mcp_alt_dial",
+              "value": "$altitude"
+            },
+            {
+              "set": "sim/cockpit2/autopilot/altitude_dial_ft",
+              "value": "$altitude"
+            }
+          ]
+        }
+      ],
+      "reply": "{altitude:alt} set"
+    },
+    "SET_SPD": {
+      "do": [
+        {
+          "try": [
+            {
+              "set": "laminar/B738/autopilot/mcp_speed_dial_kts_mach",
+              "value": "$speed"
+            },
+            {
+              "set": "sim/cockpit2/autopilot/airspeed_dial_kts_mach",
+              "value": "$speed"
+            }
+          ]
+        }
+      ],
+      "reply": "Speed {speed:digits}"
+    },
+    "AUTOBRAKE": {
+      "_comment": "737 autobrake knob: 0 RTO, 1 OFF, 2..4 = 1..3, 5 MAX",
+      "do": [
+        {
+          "try": [
+            {
+              "set": "laminar/B738/autobrake/autobrake_pos",
+              "value": {
+                "slot": "autobrake",
+                "map": {
+                  "off": 1,
+                  "low": 2,
+                  "medium": 3,
+                  "max": 5
+                }
+              }
+            },
+            {
+              "set": "sim/cockpit2/switches/auto_brake_level",
+              "value": {
+                "slot": "autobrake",
+                "map": {
+                  "off": 1,
+                  "low": 2,
+                  "medium": 3,
+                  "max": 5
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "reply": "Autobrake {autobrake}"
+    }
+  }
+}

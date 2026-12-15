@@ -1,0 +1,598 @@
+{
+  "name": "A320 family normal checklists",
+  "_comment": "Read by the First Officer. Answer by voice ('checked', 'set', or the response words), or press Check in the window. Items with a 'check' are verified in the aircraft: if it disagrees the F/O says 'Check <item>' and waits. 'unknown': false makes a value nobody has set (V1, minimums) count as not set. 'fo' items are answered by the F/O.",
+  "lists": [
+    {
+      "id": "cockpit_prep",
+      "name": "Cockpit preparation",
+      "spoken": [
+        "cockpit preparation",
+        "cockpit prep"
+      ],
+      "items": [
+        {
+          "c": "Gear pins and covers",
+          "r": "Removed"
+        },
+        {
+          "c": "Fuel quantity",
+          "r": "Checked"
+        },
+        {
+          "c": "Seat belts",
+          "r": "On",
+          "check": {
+            "dataref": "AirbusFBW/SeatBeltSignsOn|sim/cockpit2/switches/fasten_seat_belts",
+            "op": ">=",
+            "value": 1
+          },
+          "fix": {
+            "action": "SEATBELTS",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        },
+        {
+          "c": "ADIRS",
+          "r": "Nav",
+          "check": {
+            "dataref": "AirbusFBW/ADIRUSwitchArray",
+            "index": 0,
+            "value": 1
+          },
+          "fix": {
+            "action": "ADIRS",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        },
+        {
+          "c": "Baro reference",
+          "r": "Set"
+        }
+      ]
+    },
+    {
+      "id": "before_start",
+      "name": "Before start",
+      "items": [
+        {
+          "c": "Cockpit preparation",
+          "r": "Completed"
+        },
+        {
+          "c": "Gear pins and covers",
+          "r": "Removed"
+        },
+        {
+          "c": "Signs",
+          "r": "On, auto",
+          "check": {
+            "dataref": "AirbusFBW/SeatBeltSignsOn|sim/cockpit2/switches/fasten_seat_belts",
+            "op": ">=",
+            "value": 1
+          },
+          "fix": {
+            "action": "SEATBELTS",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        },
+        {
+          "c": "ADIRS",
+          "r": "Nav",
+          "check": {
+            "dataref": "AirbusFBW/ADIRUSwitchArray",
+            "index": 0,
+            "value": 1
+          },
+          "fix": {
+            "action": "ADIRS",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        },
+        {
+          "c": "Fuel quantity",
+          "r": "Checked"
+        },
+        {
+          "c": "Takeoff data",
+          "r": "Set",
+          "check": {
+            "var": "v1",
+            "op": ">",
+            "value": 0,
+            "unknown": false
+          },
+          "hint": "V speeds are not entered in the FMS"
+        },
+        {
+          "c": "Baro reference",
+          "r": "Set"
+        },
+        {
+          "c": "Windows and doors",
+          "r": "Closed"
+        },
+        {
+          "c": "Beacon",
+          "r": "On",
+          "check": {
+            "any": [
+              {
+                "dataref": "AirbusFBW/OHPLightSwitches",
+                "index": 0,
+                "value": 1
+              },
+              {
+                "dataref": "sim/cockpit2/switches/beacon_on",
+                "value": 1
+              }
+            ]
+          },
+          "fo": true,
+          "fix": {
+            "action": "BEACON",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        },
+        {
+          "c": "Thrust levers",
+          "r": "Idle"
+        },
+        {
+          "c": "Parking brake",
+          "r": "As required"
+        }
+      ],
+      "_comment": "Airbus FCOM order. Parking brake AS RQRD: released for a pushback."
+    },
+    {
+      "id": "after_start",
+      "name": "After start",
+      "items": [
+        {
+          "c": "Anti ice",
+          "r": "As required"
+        },
+        {
+          "c": "ECAM status",
+          "r": "Checked"
+        },
+        {
+          "c": "Pitch trim",
+          "r": "Set"
+        },
+        {
+          "c": "Rudder trim",
+          "r": "Zero",
+          "check": {
+            "all": [
+              {
+                "dataref": "sim/cockpit2/controls/rudder_trim",
+                "op": ">=",
+                "value": -0.02
+              },
+              {
+                "dataref": "sim/cockpit2/controls/rudder_trim",
+                "op": "<=",
+                "value": 0.02
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "before_takeoff",
+      "name": "Before takeoff",
+      "spoken": [
+        "before takeoff",
+        "before take off"
+      ],
+      "items": [
+        {
+          "c": "Flight controls",
+          "r": "Checked"
+        },
+        {
+          "c": "Flight instruments",
+          "r": "Checked"
+        },
+        {
+          "c": "Briefing",
+          "r": "Confirmed"
+        },
+        {
+          "c": "Flaps setting",
+          "r": "Set",
+          "check": {
+            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+            "op": ">",
+            "value": 0.1
+          }
+        },
+        {
+          "c": "Takeoff speeds and thrust",
+          "r": "Rechecked",
+          "check": {
+            "var": "v1",
+            "op": ">",
+            "value": 0,
+            "unknown": false
+          },
+          "hint": "V speeds are not entered in the FMS"
+        },
+        {
+          "c": "Transponder",
+          "r": "Set"
+        },
+        {
+          "c": "Cabin",
+          "r": "Ready"
+        },
+        {
+          "c": "Takeoff runway",
+          "r": "Confirmed"
+        },
+        {
+          "c": "Ground spoilers",
+          "r": "Armed",
+          "check": {
+            "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+            "op": "<",
+            "value": -0.4
+          },
+          "fo": true,
+          "fix": {
+            "action": "SPOILERS_ARM"
+          }
+        },
+        {
+          "c": "Packs",
+          "r": "As required"
+        }
+      ]
+    },
+    {
+      "id": "after_takeoff",
+      "name": "After takeoff",
+      "spoken": [
+        "after takeoff",
+        "after take off",
+        "climb"
+      ],
+      "items": [
+        {
+          "c": "Landing gear",
+          "r": "Up",
+          "check": {
+            "dataref": "sim/cockpit2/controls/gear_handle_down",
+            "value": 0
+          },
+          "fo": true
+        },
+        {
+          "c": "Flaps",
+          "r": "Retracted",
+          "check": {
+            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+            "op": "<",
+            "value": 0.05
+          },
+          "fo": true
+        },
+        {
+          "c": "Packs",
+          "r": "On"
+        },
+        {
+          "c": "Baro reference",
+          "r": "Set"
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "name": "Approach",
+      "items": [
+        {
+          "c": "Briefing",
+          "r": "Confirmed"
+        },
+        {
+          "c": "ECAM status",
+          "r": "Checked"
+        },
+        {
+          "c": "Seat belts",
+          "r": "On",
+          "check": {
+            "dataref": "AirbusFBW/SeatBeltSignsOn|sim/cockpit2/switches/fasten_seat_belts",
+            "op": ">=",
+            "value": 1
+          },
+          "fix": {
+            "action": "SEATBELTS",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        },
+        {
+          "c": "Baro reference",
+          "r": "Set"
+        },
+        {
+          "c": "Minimums",
+          "r": "Set",
+          "check": {
+            "var": "mins",
+            "op": ">",
+            "value": 0,
+            "unknown": false
+          }
+        },
+        {
+          "c": "Engine mode selector",
+          "r": "As required"
+        }
+      ]
+    },
+    {
+      "id": "landing",
+      "name": "Landing",
+      "items": [
+        {
+          "c": "Cabin",
+          "r": "Ready"
+        },
+        {
+          "c": "Autothrust",
+          "r": "Speed or off"
+        },
+        {
+          "c": "Landing gear",
+          "r": "Down",
+          "check": {
+            "dataref": "sim/cockpit2/controls/gear_handle_down",
+            "value": 1
+          },
+          "fo": true
+        },
+        {
+          "c": "Ground spoilers",
+          "r": "Armed",
+          "check": {
+            "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+            "op": "<",
+            "value": -0.4
+          },
+          "fo": true,
+          "fix": {
+            "action": "SPOILERS_ARM"
+          }
+        },
+        {
+          "c": "Flaps",
+          "r": "Set",
+          "check": {
+            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+            "op": ">=",
+            "value": 0.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "after_landing",
+      "name": "After landing",
+      "items": [
+        {
+          "c": "Flaps",
+          "r": "Retracted",
+          "check": {
+            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+            "op": "<",
+            "value": 0.05
+          },
+          "fo": true
+        },
+        {
+          "c": "Ground spoilers",
+          "r": "Disarmed",
+          "check": {
+            "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+            "op": ">=",
+            "value": 0
+          },
+          "fo": true,
+          "fix": {
+            "action": "SPOILERS_DISARM"
+          }
+        },
+        {
+          "c": "APU",
+          "r": "As required"
+        },
+        {
+          "c": "Radar",
+          "r": "Off"
+        },
+        {
+          "c": "Strobe lights",
+          "r": "Off",
+          "check": {
+            "any": [
+              {
+                "dataref": "AirbusFBW/OHPLightSwitches",
+                "index": 7,
+                "op": "<=",
+                "value": 1
+              },
+              {
+                "dataref": "sim/cockpit2/switches/strobe_lights_on",
+                "value": 0
+              }
+            ]
+          },
+          "fo": true,
+          "fix": {
+            "action": "STROBES",
+            "slots": {
+              "onoff": "off"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "parking",
+      "name": "Parking",
+      "items": [
+        {
+          "c": "APU bleed",
+          "r": "On",
+          "check": {
+            "dataref": "AirbusFBW/APUBleedSwitch|sim/cockpit2/bleedair/actuators/apu_bleed",
+            "value": 1
+          },
+          "fix": {
+            "action": "APU_BLEED",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        },
+        {
+          "c": "Engines",
+          "r": "Off",
+          "check": {
+            "all": [
+              {
+                "dataref": "sim/flightmodel/engine/ENGN_running",
+                "index": 0,
+                "value": 0
+              },
+              {
+                "dataref": "sim/flightmodel/engine/ENGN_running",
+                "index": 1,
+                "value": 0
+              }
+            ]
+          },
+          "fo": true
+        },
+        {
+          "c": "Seat belts",
+          "r": "Off",
+          "check": {
+            "dataref": "AirbusFBW/SeatBeltSignsOn|sim/cockpit2/switches/fasten_seat_belts",
+            "value": 0
+          },
+          "fix": {
+            "action": "SEATBELTS",
+            "slots": {
+              "onoff": "off"
+            }
+          }
+        },
+        {
+          "c": "External lights",
+          "r": "Off"
+        },
+        {
+          "c": "Fuel pumps",
+          "r": "Off"
+        },
+        {
+          "c": "Parking brake",
+          "r": "Set",
+          "check": {
+            "dataref": "AirbusFBW/ParkBrake",
+            "value": 1
+          },
+          "fix": {
+            "action": "PARK_BRAKE_SET"
+          }
+        }
+      ]
+    },
+    {
+      "id": "securing",
+      "name": "Securing the aircraft",
+      "spoken": [
+        "securing",
+        "securing the aircraft",
+        "secure",
+        "secure aircraft",
+        "securing aircraft",
+        "secure the aircraft"
+      ],
+      "items": [
+        {
+          "c": "ADIRS",
+          "r": "Off",
+          "check": {
+            "dataref": "AirbusFBW/ADIRUSwitchArray",
+            "index": 0,
+            "value": 0
+          },
+          "fix": {
+            "action": "ADIRS",
+            "slots": {
+              "onoff": "off"
+            }
+          }
+        },
+        {
+          "c": "Oxygen",
+          "r": "Off"
+        },
+        {
+          "c": "APU bleed",
+          "r": "Off",
+          "check": {
+            "dataref": "AirbusFBW/APUBleedSwitch|sim/cockpit2/bleedair/actuators/apu_bleed",
+            "value": 0
+          },
+          "fix": {
+            "action": "APU_BLEED",
+            "slots": {
+              "onoff": "off"
+            }
+          }
+        },
+        {
+          "c": "Emergency exit lights",
+          "r": "Off"
+        },
+        {
+          "c": "Batteries",
+          "r": "Off",
+          "check": {
+            "all": [
+              {
+                "dataref": "sim/cockpit2/electrical/battery_on",
+                "index": 0,
+                "value": 0
+              },
+              {
+                "dataref": "sim/cockpit2/electrical/battery_on",
+                "index": 1,
+                "value": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
