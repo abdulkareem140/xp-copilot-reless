@@ -6,22 +6,27 @@ The F/O checks limits, carries out the action, verifies it, and reads it back. I
 
 It does the **F/O's own work**: after landing it disarms the spoilers, retracts the flaps, switches the lights and starts the APU, and it offers each checklist at the right moment (*"Before takeoff checklist?"* while you taxi, *"After landing checklist?"* after you vacate). Say *"start the APU"*, *"lined up"* or *"flows off"* any time.
 
+Like a real F/O it **confirms the runway** with you (*"Runway two seven left, confirm?"*), warns you if you line up on the wrong one, and **checks for traffic** on final and on the taxiways. The traffic it sees comes from X-Plane's TCAS, so it includes IVAO, VATSIM and BeyondATC traffic whenever their client shows it in the sim.
+
+Say *"go around"* and it sets the go-around flaps, calls *"Positive climb"* and re-arms its flows. It also tunes the radios (*"com one one two one decimal five"*, *"squawk four two one seven"*, *"q n h one zero one three"*), gives the departure and approach **briefings**, starts **BetterPushback** (*"push back"*) and makes cabin announcements.
+
 It also reads the **checklists** with you (*"before start checklist"*): it reads each item, you answer, and it checks the aircraft. If the parking brake isn't set, it says *"Check parking brake"*.
 
-Everything runs offline, with no subscription.
+Everything runs offline, with no subscription. The F/O speaks with a natural neural voice; four are included (American or British, male or female).
 
 ![Checklists tab](images/checklists.png)
 
 ## Download
 
-**[Latest release →](../../releases/latest)**: download `XPCopilot-<version>-win64.zip`.
+**[Latest release →](../../releases/latest)**: download `XPCopilot-<version>-win64.zip` (about 300 MB: the voices and voice recognition are included).
 
 ## Install (Windows)
 
 1. Unzip and copy the `XPCopilot` folder to `X-Plane 12/Resources/plugins/`.
 2. Voice recognition is built in, with no extra download.
 3. Start X-Plane and open **Plugins > XPCopilot > Settings**. Click **Set key** and press your push-to-talk key, or **Set button** and press a joystick button.
-4. In the same tab, choose the First Officer's voice, speed and volume, a *Headset / radio* or *Clean* sound, and where it plays (*Cockpit*, *Copilot radio* or *Windows sound*). If you hear nothing, click **Test voice** and try another output.
+4. On the **Voice** page, pick one of the four voices, then the speed and volume, a *Headset / interphone* or *Clean* sound, and where it plays. Click **Test voice** to hear it.
+5. On the **Microphone** page, click **Test mic** and say a command to check it hears you. The **Flows & callouts** page turns the F/O's flows, checklist offers and runway and traffic calls on or off.
 
 Open the window from **Plugins > XPCopilot**. You can also type commands there. Settings are saved automatically.
 
@@ -30,8 +35,14 @@ Open the window from **Plugins > XPCopilot**. You can also type commands there. 
 ## Supported aircraft
 
 - ToLiss A319 / A320 / A321 / A330 / A340
+- Zibo 737-800 and LevelUp 737 NG
+- FlightFactor 777
+- Rotate MD-11 / MD-11F
+- Boeing 747-8
+- Diamond DA62
 - Default X-Plane airliners (generic profile)
-- FlightFactor and Zibo 737: planned
+
+If something doesn't work on one of these, please report it (see below).
 
 ## Reporting problems
 
