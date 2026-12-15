@@ -47,6 +47,8 @@ If something doesn't work on one of these, please report it (see below).
 ## Reporting problems
 
 Open an issue and attach the `[XPCopilot]` lines from `X-Plane 12/Log.txt`.
+If X-Plane crashes, also attach `X-Plane 12/Resources/plugins/XPCopilot/crash.txt` if it exists: it says where the crash happened.
+
 
 ## License
 
