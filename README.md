@@ -3,7 +3,9 @@
 XPCopilot is a voice-controlled First Officer plugin for X-Plane 12.
 Hold push-to-talk and give commands: *"gear up"*, *"flaps one"*, *"heading two seven zero"*, *"autopilot one on"*.
 The F/O checks limits, carries out the action, verifies it, and reads it back. It also makes the standard callouts by itself (100 knots, V1, Rotate, Positive climb, 1000 to go, Spoilers, Reverse green, 70 knots).
-A 3D First Officer sits in the right seat and reaches for the controls.
+A realistic 3D First Officer in uniform and headset sits in the right seat and reaches for the controls.
+
+![The 3D First Officer](images/first-officer.png)
 
 Everything runs offline, with no subscription.
 
@@ -14,7 +16,7 @@ Everything runs offline, with no subscription.
 ## Install (Windows)
 
 1. Unzip and copy the `XPCopilot` folder to `X-Plane 12/Resources/plugins/`.
-2. **Speech model:** download `vosk-model-small-en-us-0.15.zip` from https://alphacephei.com/vosk/models and unzip it into `XPCopilot/models/`.
+2. Voice recognition is built in, with no extra download.
 3. Start X-Plane and bind a joystick button to **`XPCopilot/push_to_talk`**.
 4. Optional: install a more natural voice with Piper. See `XPCopilot/piper/README.txt`.
 
