@@ -8,6 +8,8 @@ It does the **F/O's own work**: after landing it disarms the spoilers, retracts 
 
 Like a real F/O it **confirms the runway** with you (*"Runway two seven left, confirm?"*), warns you if you line up on the wrong one, and **checks for traffic** on final and on the taxiways. The traffic it sees comes from X-Plane's TCAS, so it includes IVAO, VATSIM and BeyondATC traffic whenever their client shows it in the sim.
 
+It **monitors like a real Pilot Monitoring**: *"Speed"*, *"Sink rate"*, *"Bank angle"*, *"Localizer"*, *"Glideslope"*, *"One thousand, stabilized"*. It sets STD and QNH at the transition altitude and level, handles a rejected takeoff (*"stop"*), and takes or gives the controls (*"your controls"* / *"my controls"*).
+
 Say *"go around"* and it sets the go-around flaps, calls *"Positive climb"* and re-arms its flows. It also tunes the radios (*"com one one two one decimal five"*, *"squawk four two one seven"*, *"q n h one zero one three"*), gives the departure and approach **briefings**, starts **BetterPushback** (*"push back"*) and makes cabin announcements.
 
 It also reads the **checklists** with you (*"before start checklist"*): it reads each item, you answer, he confirms *"Check"* and checks the aircraft. If the parking brake or the beacon isn't set, he says so and sets it himself.
@@ -27,6 +29,10 @@ Everything runs offline, with no subscription. The F/O speaks with a natural neu
 3. Start X-Plane and open **Plugins > XPCopilot > Settings**. Click **Set key** and press your push-to-talk key, or **Set button** and press a joystick button.
 4. On the **Voice** page, pick one of the four voices, then the speed and volume, a *Headset / interphone* or *Clean* sound, and where it plays. Click **Test voice** to hear it.
 5. On the **Microphone** page, click **Test mic** and say a command to check it hears you. The **Flows & callouts** page turns the F/O's flows, checklist offers and runway and traffic calls on or off.
+
+### Updates with SkunkCrafts Updater
+
+From version 1.5.0, [SkunkCrafts Updater](https://forums.x-plane.org/index.php?/forums/topic/292710-skunkcrafts-updater-standalone-client/) finds XPCopilot by itself (the folder has a `skunkcrafts_updater.cfg`). Install the zip once, and the updater brings each new version. It downloads only the files that changed. It never touches your `config.json`, `settings.json` or `crash.txt`.
 
 Open the window from **Plugins > XPCopilot**. You can also type commands there. Settings are saved automatically.
 
