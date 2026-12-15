@@ -19,7 +19,7 @@ Everything runs offline, with no subscription.
 1. Unzip and copy the `XPCopilot` folder to `X-Plane 12/Resources/plugins/`.
 2. Voice recognition is built in, with no extra download.
 3. Start X-Plane and open **Plugins > XPCopilot > Settings**. Click **Set key** and press your push-to-talk key, or **Set button** and press a joystick button.
-4. In the same tab, choose the First Officer's voice, speed and volume, and a *Headset / radio* or *Clean* sound.
+4. In the same tab, choose the First Officer's voice, speed and volume, a *Headset / radio* or *Clean* sound, and where it plays (*Cockpit*, *Copilot radio* or *Windows sound*). If you hear nothing, click **Test voice** and try another output.
 
 Open the window from **Plugins > XPCopilot**. You can also type commands there. Settings are saved automatically.
 
