@@ -578,9 +578,61 @@
                                   ],
                             "verify": {"dataref": "sim/cockpit2/electrical/APU_starter_switch", "value": 0},
                             "reply": "APU off"
+                          },
+              "TCAS": {
+                        "_comment": "X-Plane 12 transponder mode: 3 = ALT (transponder on, TCAS off), 6 = TA only, 7 = TA/RA.",
+                        "do": [
+                                {
+                                  "set": "sim/cockpit2/radios/actuators/transponder_mode",
+                                  "value": {"slot": "tcas", "map": {"TA RA": 7, "TA only": 6, "standby": 3}}
+                                }
+                              ],
+                        "verify": {
+                                    "dataref": "sim/cockpit2/radios/actuators/transponder_mode",
+                                    "value": {
+                                                "slot": "tcas",
+                                                "map": {"TA RA": 7, "TA only": 6, "standby": 3}
+                                              }
+                                  },
+                        "reply": "TCAS {tcas}"
+                      },
+              "WX_RADAR": {
+                            "do": [
+                                    {
+                                      "set": "sim/cockpit2/EFIS/EFIS_weather_on",
+                                      "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                    }
+                                  ],
+                            "verify": {
+                                        "dataref": "sim/cockpit2/EFIS/EFIS_weather_on",
+                                        "value": {"slot": "onoff", "map": {"on": 1, "off": 0}}
+                                      },
+                            "reply": "Radar {onoff}"
                           }
             },
   "callouts": [
+                {
+                  "id": "thrust_set",
+                  "text": "Thrust set",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "_comment": "PM: takeoff thrust set on both engines (N1 at 70 % or more).",
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/cockpit2/engine/indicators/N1_percent",
+                                      "index": 0,
+                                      "op": ">=",
+                                      "value": 70
+                                    },
+                                    {
+                                      "dataref": "sim/cockpit2/engine/indicators/N1_percent",
+                                      "index": 1,
+                                      "op": ">=",
+                                      "value": 70
+                                    }
+                                  ]
+                          }
+                },
                 {
                   "id": "eighty_knots",
                   "text": "Eighty knots",
@@ -1096,7 +1148,9 @@
               "steps": [
                           {"action": "STROBES", "slots": {"onoff": "on"}},
                           {"action": "LANDING_LIGHTS", "slots": {"onoff": "on"}},
-                          {"action": "TAXI_LIGHT", "slots": {"onoff": "on"}}
+                          {"action": "TAXI_LIGHT", "slots": {"onoff": "on"}},
+                          {"action": "TCAS", "slots": {"tcas": "TA RA"}},
+                          {"action": "WX_RADAR", "slots": {"onoff": "on"}}
                         ]
             },
             {
@@ -1106,7 +1160,9 @@
               "steps": [
                           {"action": "STROBES", "slots": {"onoff": "on"}},
                           {"action": "LANDING_LIGHTS", "slots": {"onoff": "on"}},
-                          {"action": "CHRONO_START", "quiet": true}
+                          {"action": "CHRONO_START", "quiet": true},
+                          {"action": "TCAS", "slots": {"tcas": "TA RA"}},
+                          {"action": "WX_RADAR", "slots": {"onoff": "on"}}
                         ]
             },
             {
@@ -1225,6 +1281,8 @@
                           {"action": "STROBES", "slots": {"onoff": "off"}},
                           {"action": "LANDING_LIGHTS", "slots": {"onoff": "off"}},
                           {"action": "TAXI_LIGHT", "slots": {"onoff": "on"}},
+                          {"action": "WX_RADAR", "slots": {"onoff": "off"}},
+                          {"action": "TCAS", "slots": {"tcas": "standby"}},
                           {"action": "APU_START"}
                         ],
               "checklist": ["after_landing"]

@@ -11,7 +11,7 @@ XPCopilot is a native X-Plane 12 plugin (C++, XPLM SDK 4.x) that acts as your Pi
 - **Everything runs offline.** Speech recognition is Vosk and the voice is Piper (four natural voices included: American and British, male and female) or the system voice. There is no cloud service and no subscription.
 - **New aircraft without recompiling.** Each aircraft is a JSON profile. A profile inherits the generic one and overrides only what differs.
 
-Status: **v1.6.0.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
+Status: **v1.7.0.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
 
 ## Supported aircraft
 
@@ -60,8 +60,8 @@ With **F/O flows** on (Settings, or say *"flows on"* / *"flows off"*), the F/O d
 |---|---|---|
 | Both engines started | APU bleed off, APU off | *After start checklist?* |
 | Taxiing out | Taxi light on | *Before takeoff checklist?* |
-| You say *"lined up"* / *"cleared for takeoff"* | Strobes, landing lights, nose light on | |
-| Takeoff roll | Strobes and landing lights on, if you forgot | |
+| You say *"lined up"* / *"cleared for takeoff"* | Strobes, landing lights, nose light on, TCAS TA/RA, radar on | |
+| Takeoff roll | Strobes, landing lights, TCAS TA/RA and radar on, if you forgot | |
 | Flaps and gear up after takeoff | Taxi light off | *After takeoff checklist?* |
 | Climbing through the transition altitude | *"Transition altitude"*, both altimeters to STD | |
 | Climbing through 10,000 ft | *"Ten thousand"*, landing lights off | |
@@ -69,7 +69,7 @@ With **F/O flows** on (Settings, or say *"flows on"* / *"flows off"*), the F/O d
 | Descending through the transition level | *"Transition level"*, destination QNH set | |
 | Gear down on approach | Landing lights and nose light on (A320: runway turnoff lights too) | |
 | Gear down and landing flaps | | *Landing checklist?* |
-| Vacating the runway (below 30 kt) | Spoilers disarmed, flaps up, strobes and landing lights off, taxi light on, APU start | *After landing checklist?* |
+| Vacating the runway (below 30 kt) | Spoilers disarmed, flaps up, strobes and landing lights off, taxi light on, radar off, TCAS standby, APU start | *After landing checklist?* |
 | Parked, brake set, engines off | Beacon off | *Parking checklist?* |
 
 Answer an offer with *"yes"*, *"go ahead"* or *"read it"* to start the checklist, or *"standby"*, *"not now"* or *"negative"* to decline. You can also run a flow yourself: *"after landing flow"*, *"parking flow"*, *"lined up"*.
@@ -99,6 +99,8 @@ Ask him: *"departure runway two seven left"*, *"landing runway two seven"*, *"co
 
 | When | The F/O says |
 |---|---|
+| Takeoff roll, both engines at takeoff thrust | *"Thrust set"* |
+| You call the takeoff FMA (*"MAN FLEX, SRS, RUNWAY, A/THR blue"*) | *"Checked"*, or what is missing on the A320's FMA: *"Check FMA. No SRS"* |
 | Approach, gear down, below 1500 ft: speed 5 kt below or 10 kt above the target | *"Speed"* |
 | Below 1000 ft, descending faster than 1000 ft/min | *"Sink rate"* |
 | Bank over 35° in flight | *"Bank angle"* |
@@ -174,6 +176,8 @@ The full list is in `phrases.json`. You can edit it to add your own wording.
 | Rejected takeoff | "stop", "reject", "abort takeoff" |
 | Controls | "your controls", "my controls", "i have control" |
 | Transition | "transition altitude five thousand", "transition level six zero", "destination q n h one zero one three" |
+| TCAS and radar | "tcas ta ra", "ta ra", "tcas ta only", "tcas standby", "radar on", "radar off" |
+| Takeoff FMA | "man flex s r s runway a thr blue", "man toga s r s runway a thr blue" |
 | Lights and FMA | "all lights on", "all lights off", "loc star", "glide slope star", "land green", "flare", "s r s" |
 | Radios | "com one one two one decimal five", "com two standby one three two decimal four", "swap com one", "squawk seven zero zero zero", "q n h one zero one three", "altimeter two niner niner two", "standard" |
 | Briefings | "takeoff briefing", "approach briefing" |

@@ -232,7 +232,18 @@
         },
         {
           "c": "Transponder",
-          "r": "Set"
+          "r": "Set",
+          "check": {
+            "dataref": "AirbusFBW/XPDRTCASMode",
+            "value": 2
+          },
+          "fix": {
+            "action": "TCAS",
+            "slots": {
+              "tcas": "TA RA"
+            }
+          },
+          "hint": "TCAS to TA RA"
         },
         {
           "c": "Cabin",
@@ -424,7 +435,17 @@
         },
         {
           "c": "Radar",
-          "r": "Off"
+          "r": "Off",
+          "check": {
+            "dataref": "AirbusFBW/WXPowerSwitch",
+            "value": 1
+          },
+          "fix": {
+            "action": "WX_RADAR",
+            "slots": {
+              "onoff": "off"
+            }
+          }
         },
         {
           "c": "Strobe lights",

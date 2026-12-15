@@ -57,7 +57,8 @@
                 {"id": "sixty_knots", "enabled": false},
                 {"id": "apu_available", "enabled": false},
                 {"id": "speed_low", "enabled": false},
-                {"id": "speed_high", "enabled": false}
+                {"id": "speed_high", "enabled": false},
+                {"id": "thrust_set", "enabled": false}
               ],
   "flows": [
             {"id": "after_start", "enabled": false},
