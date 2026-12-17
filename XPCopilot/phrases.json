@@ -26,6 +26,9 @@
     "flextemp":  {"type": "number", "min": 0, "max": 99},
     "inhg":      {"type": "number", "min": 2780, "max": 3130},
     "brief":     {"type": "enum", "values": {"takeoff": "takeoff", "departure": "takeoff", "approach": "approach", "arrival": "approach", "landing": "approach"}},
+    "engno":     {"type": "enum", "values": {"one": "1", "two": "2", "three": "3", "four": "4", "number one": "1", "number two": "2", "number three": "3", "number four": "4"}},
+    "trimdeg":   {"type": "decimal", "min": 0, "max": 20},
+    "trimdir":   {"type": "enum", "values": {"up": "up", "nose up": "up", "down": "down", "nose down": "down"}},
     "cabin":     {"type": "enum", "values": {"seats for takeoff": "takeoff", "prepare for takeoff": "takeoff", "seats for landing": "landing", "prepare for landing": "landing", "arm doors and cross check": "doors_arm", "arm the doors": "doors_arm", "arm doors": "doors_arm", "disarm doors and cross check": "doors_disarm", "disarm the doors": "doors_disarm", "disarm doors": "doors_disarm", "boarding complete": "boarding"}}
   },
 
@@ -91,6 +94,11 @@
     {"action": "APU_START",        "patterns": ["start apu", "turn on apu", "apu (on|start)", "start up apu"]},
     {"action": "APU_OFF",          "patterns": ["apu off", "(stop|shutdown) apu", "shut down apu", "turn off apu", "apu shut down"]},
     {"action": "APU_MASTER",       "patterns": ["apu master [switch] {onoff}"]},
+    {"action": "ENGINE_START",     "patterns": ["(start|starting) engine {engno}", "engine {engno} (start|starting)", "(start|starting) {engno}", "(start|starting) [the] engine {engno}"]},
+    {"action": "FCTL_CHECK",       "patterns": ["flight (control|controls) (check|checks|checking)", "check [the] flight (control|controls)", "(control|controls) check", "flight (control|controls)"]},
+    {"action": "PITCH_TRIM_CHECK", "patterns": ["(check|confirm|verify) [the] [pitch|takeoff] trim", "[pitch|takeoff] trim (check|set|checked|confirm)", "pitch trim"]},
+    {"action": "PITCH_TRIM_SET",   "patterns": ["[pitch|takeoff] trim [is] [set] [to] {trimdeg} {trimdir}", "[pitch|takeoff] trim [is] [set] [to] {trimdir} {trimdeg}", "[pitch|takeoff] trim [is] [set] [to] {trimdeg}"]},
+    {"action": "TO_SPEEDS",        "patterns": ["(check|confirm|verify) [the] (takeoff|v) speeds", "(check|confirm|verify) [the] take off speeds", "(takeoff|v) speeds [check|checked]", "take off speeds [check|checked]", "speeds check", "(check|confirm) [the] speeds", "(check|confirm|verify) [the] takeoff data", "(check|confirm|verify) [the] take off data"]},
     {"action": "CHRONO_START",     "patterns": ["start [the] (chrono|clock|timer)", "(chrono|clock|timer) (start|run|on)", "start [the] elapsed time", "elapsed time (start|run|on)"]},
     {"action": "CHRONO_STOP",      "patterns": ["stop [the] (chrono|clock|timer)", "(chrono|clock|timer) (stop|off)", "stop [the] elapsed time", "elapsed time (stop|off)"]},
     {"action": "ADIRS",            "patterns": ["(adirs|adiru|adirus|irs) {onoff}", "a d i r s {onoff}", "i r s {onoff}", "(a|the|r|air) (doors|dears|dirs|deers) {onoff}", "(a|r) [the] irs {onoff}", "all (adirs|irs) {onoff}"]},

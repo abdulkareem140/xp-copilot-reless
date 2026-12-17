@@ -5,16 +5,22 @@
   "_comment": "ToLiss Airbus family. Anything not listed here is inherited from _generic. Items marked UNVERIFIED are from memory of the ToLiss dataref/command set and must be confirmed in the sim (the plugin lists every missing dataref/command in Log.txt when the aircraft loads).",
   "match": [{"author_contains": ["ToLiss", "Gliding Kiwi"]}, {"path_contains": ["ToLiss"]}],
   "vars": {
-            "_comment": "UNVERIFIED: V-speeds entered in the MCDU PERF page. If missing, say 'V one one four five' etc.",
+            "_comment": "V speeds and FLEX entered in the MCDU PERF page (names from the ToLiss dataref list). If missing, say 'V one one four five' etc.",
             "v1": {"dataref": "toliss_airbus/performance/V1"},
             "vr": {"dataref": "toliss_airbus/performance/VR"},
             "v2": {"dataref": "toliss_airbus/performance/V2"},
+            "flex": {"dataref": "toliss_airbus/performance/flextemp"},
             "ta": {"dataref": "toliss_airbus/performance/DeptTrans"},
             "tl": {"dataref": "toliss_airbus/performance/DestTrans"},
             "dest_qnh": {"dataref": "toliss_airbus/performance/DestQNH"},
             "target_speed": {"dataref": "toliss_airbus/pfdoutputs/general/ap_speed_value"},
             "_comment2": "UNVERIFIED on the A320 (found in the ToLiss A340 list): transition altitude/level, destination QNH from the MCDU PERF pages; target speed from the PFD."
           },
+  "crew_checks": {
+    "_comment": "Engine start: the start valves as on the ECAM. Pitch trim: the THS in degrees, + = UP (as the MCDU FLAPS/THS, compared like KPCrew does).",
+    "engine_start": {"start_valve": "AirbusFBW/StartValveArray"},
+    "pitch_trim": {"ths_degrees": "AirbusFBW/PitchTrimPosition"}
+  },
   "actions": {
               "FLAPS": {
                           "_comment": "A320 lever 0/1/2/3/FULL = 0,.25,.5,.75,1. Extending: below VFE (A320: 1 230, 2 200, 3 185, FULL 177). Retracting in flight: flaps 0 at S speed, flaps 1 at F speed (ToLiss PFD values).",

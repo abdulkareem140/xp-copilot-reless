@@ -11,7 +11,7 @@ XPCopilot is a native X-Plane 12 plugin (C++, XPLM SDK 4.x) that acts as your Pi
 - **Everything runs offline.** Speech recognition is Vosk and the voice is Piper (four natural voices included: American and British, male and female) or the system voice. There is no cloud service and no subscription.
 - **New aircraft without recompiling.** Each aircraft is a JSON profile. A profile inherits the generic one and overrides only what differs.
 
-Status: **v1.8.2.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
+Status: **v1.9.0.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
 
 ## Supported aircraft
 
@@ -70,7 +70,7 @@ You are the captain: the F/O asks before he touches anything. With **F/O flows**
 | Off the runway after landing, below 30 kt | *After landing items?* | Spoilers disarmed, flaps up, strobes and landing lights off, taxi light on, radar off, TCAS standby, APU start |
 | Parked, brake set, engines off | *Beacon off?* | Beacon off |
 
-The after landing items are never done while the aircraft is still on a runway: the F/O waits until you have vacated it. On the takeoff roll he touches nothing (he starts the chrono); if a light is off he tells you (see [Human factor](#human-factor-captain-this-is-wrong)).
+The after landing items are never done while the aircraft is still on a runway: the F/O waits until you have vacated it. On the takeoff roll he touches nothing (he starts the chrono, also with the flows off); if a light is off he tells you (see [Human factor](#human-factor-captain-this-is-wrong)).
 
 To have him do the flows without asking, as before 1.8, turn off **Ask before flows** in **Settings > Flows & callouts**. You can always run a flow yourself: *"after landing flow"*, *"parking flow"*, *"lined up"*.
 
@@ -119,6 +119,16 @@ The target speed is the autopilot speed (ToLiss: the speed target on the PFD). *
 **Rejected takeoff:** say *"stop"* on the takeoff roll. The F/O makes the roll-out calls, and once stopped says *"Aircraft stopped"*, sets the parking brake and calls *"Attention, crew at stations"*. During a pushback, *"stop"* stops the pushback.
 
 **Controls:** *"your controls"*: *"I have control"*, and in the air he engages the autopilot. *"My controls"* / *"I have control"*: *"You have control"*, and he disconnects it. He only touches the autopilot on aircraft where he can see whether it is engaged.
+
+## On the ground with the captain: engine start, flight controls, trim, speeds
+
+New in 1.9. The F/O monitors these with you, the way a Pilot Monitoring does:
+
+- **Engine start.** Say *"start engine two"* (or just start it): *"Starting engine two"*, then from the engine display *"Start valve open"*, *"N2 rising"*, *"Fuel flow"*, *"Oil pressure rising"*, *"EGT rising"*, *"N1 rising"*, *"Start valve closed"*, *"Engine two stabilized"*. If something goes wrong he tells you: *"Captain, no light off, engine two"* (fuel flowing for 20 s and the EGT not rising), *"Captain, hung start, engine two"* (N2 stuck below idle for 30 s). If the beacon is off when you call the start: *"Captain, beacon off"*. The start valve calls need the aircraft's start valves (ToLiss A320); on other aircraft the rest is said.
+- **Flight control check.** Say *"flight control check"* (*"Go ahead"*), or just move the stick to a stop after engine start. Move the sidestick / yoke full up, full down, full left, full right and back, then the rudder pedals: he calls *"Full up"*, *"Full down"*, *"Neutral"*, *"Full left"*, *"Full right"*, *"Neutral"*, *"Full left rudder"*, *"Full right rudder"*, *"Neutral"*, then *"Flight controls checked"*. No rudder pedals: the stick is enough. Not finished: *"Flight control check not complete, full right"*. The before takeoff checklist's *"Flight controls"* item waits for it, and on the takeoff roll he says *"Captain, flight controls not checked"* if it was never done.
+- **Pitch trim.** *"Check pitch trim"*: on the ToLiss A320 he reads the THS, *"Pitch trim one point two up"*. Give him your takeoff trim from the MCDU (*"trim one point two up"*, *"takeoff trim zero point five nose down"*) and he compares: *"Pitch trim one point two up, checked"*, or *"Captain, pitch trim is zero point eight up, takeoff trim one point two up"*. On other aircraft he checks the trim against the aircraft's takeoff trim: *"Pitch trim set for takeoff"* or *"Captain, pitch trim not set for takeoff"*.
+- **Takeoff speeds.** *"Check takeoff speeds"*: he reads them from the FMS (ToLiss: MCDU PERF), *"V1 one four two, rotate one four five, V2 one four nine, flex sixty. Checked"*. If the speeds you said differ from the FMS, or are out of order, he tells you.
+- **Timer.** On the takeoff roll he starts the chrono (elapsed time) himself, with the flows on or off. *"Start the timer"* / *"stop the timer"* work at any time.
 
 ## Human factor: "Captain, this is wrong"
 
@@ -216,6 +226,7 @@ The full list is in `phrases.json`. You can edit it to add your own wording.
 | Brakes | "set parking brake", "parking brake off", "autobrake medium" |
 | Boeing / MD / GA flaps | "flaps five", "flaps fifteen", "flaps twenty five", "flaps thirty", "flaps approach", "flaps landing" |
 | Briefing | "v one one four five", "v r one four eight", "v two one five two", "minimums two hundred" |
+| Ground checks | "start engine two", "flight control check", "check pitch trim", "trim one point two up", "check takeoff speeds", "start the timer" |
 | Checklists | "before start checklist", "checked", "set", "skip", "next item", "stop checklist", "yes" / "standby" to an offer |
 | APU and flows | "start the APU", "APU off", "APU bleed off", "lined up", "after landing flow", "flows off" |
 | Runway and traffic | "departure runway two seven left", "landing runway zero niner", "confirm runway", "check traffic", "check final", "clear left", "check right" |
@@ -276,6 +287,7 @@ Each action follows the same sequence: **require → do → verify → reply**.
 - **Reply formats:** `{heading:digits}` → "two seven zero", `{altitude:alt}` → "five thousand" or "flight level three five zero", `{vs:words}` → "minus one thousand", `{freq:freq}` → "one two one decimal five", `{squawk:code}` → "zero two zero zero".
 - **Go-around flaps:** `"go_around_flaps": {"thirty": "fifteen"}` (current setting → go-around setting). Without it the flaps go one step up.
 - **Callouts:** `{"id", "text", "phases": [...], "when": cond, "rearm": cond, "requires_var", "edge"}`. A child profile disables an inherited callout with `{"id": "...", "enabled": false}`.
+- **Ground checks:** `"crew_checks": {"engine_start": {"start_valve": "...", "n2": "...", "egt": "...", "fuel_flow": "...", "stable_n2": 50, "egt_limit": 0}, "flight_controls": {"pitch": "...", "roll": "...", "yaw": "...", "enabled": true}, "pitch_trim": {"ths_degrees": "..."}}`. Each key is optional; without one the X-Plane dataref is used (`sim/joystick/yoke_*_ratio` for the controls, the takeoff trim for the trim).
 - **Flight phases:** `PARKED TAXI TAKEOFF_ROLL TAKEOFF CLIMB CRUISE DESCENT APPROACH LANDING`. They are worked out from standard datarefs, so they work on every aircraft.
 - **Alternative names:** write `"name1|name2"` for a dataref or command whose name differs between versions. The first one that exists is used, and `Log.txt` says which (`using command …`).
 - **Matching:** `"match": [{"author_contains": [...]}, {"path_contains": [...]}, {"icao": [...]}]`. The most specific match wins. With no match, `_generic` is used.
@@ -320,6 +332,7 @@ X-Plane ──XPLM──▶ main.cpp ─▶ Copilot (orchestrator, flight loop, 
                                ├─ core/PhraseParser  text → intent {action, slots}   (phrases.json)
                                ├─ aircraft/ActionRunner  require → do → verify → reply (profile JSON)
                                ├─ aircraft/FlightPhase + Callouts  automatic calls
+                               ├─ core/CrewChecks  engine start, flight control check, pitch trim
                                ├─ voice/Voice  text → WAV (clip / Piper / SAPI) → XPLMPlayPCMOnBus
                                └─ ui/CopilotWindow  conversation, status, typed commands
 ```

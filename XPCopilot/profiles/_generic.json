@@ -1509,13 +1509,6 @@
                         ]
             },
             {
-              "id": "takeoff_lights",
-              "group": "departure",
-              "phases": ["TAKEOFF_ROLL"],
-              "steps": [{"action": "CHRONO_START", "quiet": true}],
-              "_comment": "Only the chrono: the lights are the captain's; a missing one is a \"Captain, ...\" call."
-            },
-            {
               "id": "after_takeoff",
               "group": "enroute",
               "phases": ["TAKEOFF", "CLIMB"],

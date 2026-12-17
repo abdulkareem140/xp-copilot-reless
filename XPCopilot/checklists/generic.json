@@ -68,7 +68,9 @@
         },
         {
           "c": "Flight controls",
-          "r": "Checked"
+          "r": "Checked",
+          "check": {"var": "fctl", "value": 1, "unknown": false},
+          "hint": "Flight control check not done yet: say flight control check, then move the stick and the rudder to the stops"
         },
         {
           "c": "Trim",
