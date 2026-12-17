@@ -14,9 +14,21 @@ It **monitors like a real Pilot Monitoring**: *"Speed"*, *"Sink rate"*, *"Bank a
 
 Say *"go around"* and it sets the go-around flaps, calls *"Positive climb"* and re-arms its flows. It also tunes the radios (*"com one one two one decimal five"*, *"squawk four two one seven"*, *"q n h one zero one three"*), gives the departure and approach **briefings**, starts **BetterPushback** (*"push back"*) and makes cabin announcements.
 
+On the ground it works with you like a real Pilot Monitoring: it **watches the engine start** (*"Start valve open"*, *"N2 rising"* ... *"Engine two stabilized"*, or *"Captain, hung start"*), calls each stop of the **flight control check** (*"Full up"*, *"Full left rudder"* ... *"Flight controls checked"*), **reads the pitch trim** and compares it with yours, **checks the takeoff speeds** against the FMS (*"V1 one four two, rotate one four five, V2 one four nine, flex sixty. Checked"*) and starts the chrono on the takeoff roll.
+
 It also reads the **checklists** with you (*"before start checklist"*): it reads each item, you answer, he confirms *"Check"* and checks the aircraft. If the parking brake or the beacon isn't set, he says so and sets it himself.
 
 Everything runs offline, with no subscription. The F/O speaks with a natural neural voice; four are included (American or British, male or female).
+
+![Crew tab](images/crew.png)
+
+## The window
+
+The **Crew** tab shows the flight profile with your aircraft on it (gate, taxi, takeoff, climb, cruise, descent, approach, landing), the key numbers (groundspeed, QNH, V1/VR/V2, trim; altitude and vertical speed in the air), **what the F/O is doing now** (the checklist item he is reading, the check he is waiting for), the ground checks with a tick when done, and the conversation. Type a command or use **Hold to talk**.
+
+The **Checklists** tab shows your progress through all the normal checklists and the one being read. The header has **pop out** (for a second screen), **minimize** and **close**. Minimized, it becomes a small strip with the flight profile, the F/O's state and the elapsed time:
+
+![Minimized](images/mini.png)
 
 ![Checklists tab](images/checklists.png)
 
