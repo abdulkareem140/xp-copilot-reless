@@ -1512,6 +1512,8 @@
               "id": "after_takeoff",
               "group": "enroute",
               "phases": ["TAKEOFF", "CLIMB"],
+              "_comment_go_around": "Not again on a missed approach: the crew flies the next approach, no after takeoff items or checklist.",
+              "after_go_around": false,
               "delay": 3,
               "when": {
                         "all": [
