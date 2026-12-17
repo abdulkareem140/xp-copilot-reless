@@ -20,7 +20,7 @@ It also reads the **checklists** with you (*"before start checklist"*): it reads
 
 Everything runs offline, with no subscription. The F/O speaks with a natural neural voice; four are included (American or British, male or female).
 
-![Crew tab](images/crew.png)
+![Crew tab](images/crew-1.10.png)
 
 ## The window
 
@@ -28,9 +28,9 @@ The **Crew** tab shows the flight profile with your aircraft on it (gate, taxi, 
 
 The **Checklists** tab shows your progress through all the normal checklists and the one being read. The header has **pop out** (for a second screen), **minimize** and **close**. Minimized, it becomes a small strip with the flight profile, the F/O's state and the elapsed time:
 
-![Minimized](images/mini.png)
+![Minimized](images/mini-1.10.png)
 
-![Checklists tab](images/checklists.png)
+![Checklists tab](images/checklists-1.10.png)
 
 ## Download
 
@@ -50,7 +50,7 @@ From version 1.6.0, [SkunkCrafts Updater](https://forums.x-plane.org/index.php?/
 
 Open the window from **Plugins > XPCopilot**. You can also type commands there. Settings are saved automatically.
 
-![Settings tab](images/settings.png)
+![Settings tab](images/settings-1.10.png)
 
 ## Supported aircraft
 
