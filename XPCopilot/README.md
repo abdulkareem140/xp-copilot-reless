@@ -11,7 +11,7 @@ XPCopilot is a native X-Plane 12 plugin (C++, XPLM SDK 4.x) that acts as your Pi
 - **Everything runs offline.** Speech recognition is Vosk and the voice is Piper (four natural voices included: American and British, male and female) or the system voice. There is no cloud service and no subscription.
 - **New aircraft without recompiling.** Each aircraft is a JSON profile. A profile inherits the generic one and overrides only what differs.
 
-Status: **v1.8.0.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
+Status: **v1.8.1.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
 
 ## Supported aircraft
 
@@ -223,7 +223,7 @@ The full list is in `phrases.json`. You can edit it to add your own wording.
 | Rejected takeoff | "stop", "reject", "abort takeoff" |
 | Controls | "your controls", "my controls", "i have control" |
 | Transition | "transition altitude five thousand", "transition level six zero", "destination q n h one zero one three" |
-| TCAS and radar | "tcas ta ra", "ta ra", "tcas ta slash ra", "tcas ta only", "tcas standby", "radar on", "radar off" (TCAS is hard for the speech model: anything it hears as "...cas..." is taken as a TCAS mode) |
+| TCAS and radar | "tcas ta ra", "ta ra", "tcas ta only", "tcas standby", "radar on", "radar off" (TCAS is hard for the speech model: anything it hears as "...cas..." is taken as a TCAS mode) |
 | Emergencies | "mayday", "declare emergency", "nearest airport", "ECAM actions", "engine fire checklist" |
 | Takeoff FMA | "man flex s r s runway a thr blue", "man toga s r s runway a thr blue" |
 | Lights and FMA | "all lights on", "all lights off", "loc star", "glide slope star", "land green", "flare", "s r s" |

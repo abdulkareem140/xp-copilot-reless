@@ -75,7 +75,7 @@
     {"action": "ECAM_ACTIONS",     "patterns": ["ecam actions", "e cam actions", "ecam action", "read [the] ecam"]},
     {"action": "WX_RADAR",         "patterns": ["[weather] radar {onoff}", "w x radar {onoff}", "wx radar {onoff}"]},
     {"action": "FMA_CHECK",        "patterns": ["(loc|lock|localizer) [star|blue|capture|captured]", "g s [star|blue|capture|captured]", "glide slope [star|blue|capture|captured]", "glide [star]", "land [green]", "flare", "roll out", "nav", "take off [mode]", "takeoff [mode]", "s r s", "runway mode", "alt [star]", "alt c s t", "open descent mode", "f m a checked"]},
-    {"action": "NAV_LIGHTS",       "patterns": ["(nav|navigation) (light|lights) {onoff}"]},
+    {"action": "NAV_LIGHTS",       "patterns": ["(nav|navigation) [light|lights] {onoff}"]},
     {"action": "SEATBELTS",        "patterns": ["(seatbelt|seatbelts|seat) [belt|belts] [sign|signs] {onoff}"]},
 
     {"action": "PARK_BRAKE_SET",   "patterns": ["[set] parking brake [set|on]", "set [the] parking brake"]},
@@ -93,7 +93,7 @@
     {"action": "APU_MASTER",       "patterns": ["apu master [switch] {onoff}"]},
     {"action": "CHRONO_START",     "patterns": ["start [the] (chrono|clock|timer)", "(chrono|clock|timer) (start|run|on)", "start [the] elapsed time", "elapsed time (start|run|on)"]},
     {"action": "CHRONO_STOP",      "patterns": ["stop [the] (chrono|clock|timer)", "(chrono|clock|timer) (stop|off)", "stop [the] elapsed time", "elapsed time (stop|off)"]},
-    {"action": "ADIRS",            "patterns": ["(adirs|adiru|adirus|irs) {onoff}", "a d i r s {onoff}", "i r s {onoff}"]},
+    {"action": "ADIRS",            "patterns": ["(adirs|adiru|adirus|irs) {onoff}", "a d i r s {onoff}", "i r s {onoff}", "(a|the|r|air) (doors|dears|dirs|deers) {onoff}", "(a|r) [the] irs {onoff}", "all (adirs|irs) {onoff}"]},
     {"action": "APU_BLEED",        "patterns": ["apu bleed {onoff}", "(turn|switch) apu bleed {onoff}"]},
 
     {"action": "RUN_FLOW",         "patterns": ["[do] [your] {flow} (flow|items)", "(line|lined|lining) up [items]", "cleared [for] takeoff", "below [the] line"]},
