@@ -11,7 +11,7 @@ XPCopilot is a native X-Plane 12 plugin (C++, XPLM SDK 4.x) that acts as your Pi
 - **Everything runs offline.** Speech recognition is Vosk and the voice is Piper (four natural voices included: American and British, male and female) or the system voice. There is no cloud service and no subscription.
 - **New aircraft without recompiling.** Each aircraft is a JSON profile. A profile inherits the generic one and overrides only what differs.
 
-Status: **v1.9.0.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
+Status: **v1.10.0.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
 
 ## Supported aircraft
 
@@ -40,10 +40,19 @@ From 1.6.0 the plugin folder has a `skunkcrafts_updater.cfg`, so [SkunkCrafts Up
 
 ## The window
 
-Open it from **Plugins > XPCopilot > Show / hide window**. It has three tabs:
+Open it from **Plugins > XPCopilot > Show / hide window**. Its header shows the aircraft's registration and type, and three buttons: **pop out** (its own window, for a second screen; click again to bring it back), **minimize** and **close**. Drag the header to move the window, and its edges to resize it.
 
-- **Crew:** the conversation with the F/O. Click the box at the bottom and **type** a command (for example `gear up`, then Enter), which is useful without a microphone. **Hold to talk** is a push-to-talk button for the mouse.
-- **Checklists:** the aircraft's normal checklists. Done items get a tick, the current item is highlighted, and **Start**, **Check**, **Skip**, **Repeat** and **Stop** run the checklist without speaking.
+Minimized, it becomes a small strip: the flight profile with the aircraft on it, what the F/O is doing (*F/O READY*, *F/O WAITING*, *LISTENING*), the phase and level, and the elapsed time from the takeoff roll (*ET 01:42*). Drag it anywhere; click it to open the window again.
+
+It has three tabs:
+
+- **Crew:**
+  - The flight profile: gate, taxi, takeoff, climb, cruise (with the highest level flown), descent, approach and landing, with the departure airport and runway on the left and the arrival on the right. The flown part turns green and the current phase is lit.
+  - A data row: on the ground, groundspeed, QNH, V1/VR/V2 and the pitch trim (green once the F/O has checked them); in the air, groundspeed, altitude, vertical speed and QNH.
+  - **F/O NOW:** what the F/O is doing or waiting for: the checklist item he is reading (with the list and the item number), a checklist or flow he offered, the flight control check, an engine start he is watching, or a reminder such as *FLIGHT CONTROLS ... CHECK* while you taxi.
+  - Before departure, the ground checks: engines started, flight controls, pitch trim and takeoff speeds.
+  - **Interphone:** the conversation with the F/O. His warnings (*"Captain, ..."*) are amber. Click the box at the bottom and **type** a command (for example `gear up`, then Enter), which is useful without a microphone. **Hold to talk** is a push-to-talk button for the mouse.
+- **Checklists:** a progress bar of the aircraft's normal checklists (*B/START*, *A/START*, *B/TO* ...): green when done, amber while being read. Click one, or use the arrows beside its name, to look at it. Done items get a tick and the current item is amber. **Start**, **Check**, **Skip**, **Repeat** and **Stop** run the checklist without speaking.
 - **Settings:** status chips at the top (microphone, voice, push-to-talk key, flight phase), four pages on the left, and a help line at the bottom that explains whatever is under the mouse.
   - **Push to talk:** a keyboard key (with Ctrl/Alt/Shift if you like), a joystick button, and *Hold to talk* or *Press on / press off*. For a joystick button, leave the button unassigned in X-Plane's joystick settings.
   - **Voice:** *American male (Joe)*, *American female (Kristin)*, *British male (Northern English)*, *British female (Cori)*, or your system's voice. Then speed, volume, **Test voice**, the sound (*Headset / interphone* or *Clean*), and where it plays: *Cockpit* (X-Plane's cockpit sound, the default), *Copilot radio* (follows the radio volume and the aircraft's audio panel) or, on Windows, *Windows sound* (straight to your speakers, outside X-Plane). If the F/O is silent, try another output; problems are also shown in the Crew tab.
@@ -334,7 +343,7 @@ X-Plane ──XPLM──▶ main.cpp ─▶ Copilot (orchestrator, flight loop, 
                                ├─ aircraft/FlightPhase + Callouts  automatic calls
                                ├─ core/CrewChecks  engine start, flight control check, pitch trim
                                ├─ voice/Voice  text → WAV (clip / Piper / SAPI) → XPLMPlayPCMOnBus
-                               └─ ui/CopilotWindow  conversation, status, typed commands
+                               └─ ui/CopilotWindow  header, flight profile, F/O now, checklists, settings, mini strip
 ```
 
 All X-Plane calls happen on the main thread. Recognition and speech synthesis run on worker threads.
