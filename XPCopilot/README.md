@@ -11,7 +11,7 @@ XPCopilot is a native X-Plane 12 plugin (C++, XPLM SDK 4.x) that acts as your Pi
 - **Everything runs offline.** Speech recognition is Vosk and the voice is Piper (four natural voices included: American and British, male and female) or the system voice. There is no cloud service and no subscription.
 - **New aircraft without recompiling.** Each aircraft is a JSON profile. A profile inherits the generic one and overrides only what differs.
 
-Status: **v1.10.1.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
+Status: **v1.10.2.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
 
 ## Supported aircraft
 
@@ -55,7 +55,7 @@ It has three tabs:
 - **Checklists:** a progress bar of the aircraft's normal checklists (*B/START*, *A/START*, *B/TO* ...): green when done, amber while being read. Click one, or use the arrows beside its name, to look at it. Done items get a tick and the current item is amber. **Start**, **Check**, **Skip**, **Repeat** and **Stop** run the checklist without speaking.
 - **Settings:** status chips at the top (microphone, voice, push-to-talk key, flight phase), four pages on the left, and a help line at the bottom that explains whatever is under the mouse.
   - **Push to talk:** a keyboard key (with Ctrl/Alt/Shift if you like), a joystick button, and *Hold to talk* or *Press on / press off*. For a joystick button, leave the button unassigned in X-Plane's joystick settings.
-  - **Voice:** *American male (Joe)*, *American female (Kristin)*, *British male (Northern English)*, *British female (Cori)*, or your system's voice. Then speed, volume, **Test voice**, the sound (*Headset / interphone* or *Clean*), and where it plays: *Cockpit* (X-Plane's cockpit sound, the default), *Copilot radio* (follows the radio volume and the aircraft's audio panel) or, on Windows, *Windows sound* (straight to your speakers, outside X-Plane). If the F/O is silent, try another output; problems are also shown in the Crew tab.
+  - **Voice:** *American male (Joe)*, *American female (Kristin)*, *British male (Northern English)*, *British female (Cori)*, or your system's voice. Then speed, volume, **Test voice**, and where it plays: *Cockpit* (X-Plane's cockpit sound, the default), *Copilot radio* (follows the radio volume and the aircraft's audio panel) or, on Windows, *Windows sound* (straight to your speakers, outside X-Plane). If the F/O is silent, try another output; problems are also shown in the Crew tab.
   - **Microphone:** the input device, a live level meter, and **Test mic**, which listens for four seconds and shows what it understood without acting on it.
   - **Flows & callouts:** switches for the callouts, the F/O's flows, the checklist offers, the runway and traffic calls, and whether the window opens when X-Plane starts.
 
@@ -356,4 +356,4 @@ All X-Plane calls happen on the main thread. Recognition and speech synthesis ru
 
 ## Licenses
 
-XPCopilot is released under the [MIT License](LICENSE). Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+XPCopilot is © 2026 abdulkareem140, released under the [MIT License](LICENSE). Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

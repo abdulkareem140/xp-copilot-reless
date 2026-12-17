@@ -763,18 +763,88 @@
                   "id": "speedbrakes_up",
                   "text": "Spoilers",
                   "phases": ["LANDING"],
-                  "when": {"dataref": "sim/flightmodel2/controls/speedbrake_ratio", "op": ">=", "value": 0.8}
+                  "when": {
+                    "any": [
+                      {"dataref": "sim/flightmodel2/controls/speedbrake_ratio", "op": ">=", "value": 0.8},
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 0,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 1,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 2,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 3,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 4,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 5,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 6,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 7,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {"dataref": "AirbusFBW/SDSpoilerArray", "index": 1, "op": ">=", "value": 0.8},
+                      {"dataref": "AirbusFBW/SDSpoilerArray", "index": 2, "op": ">=", "value": 0.8},
+                      {"dataref": "AirbusFBW/SDSpoilerArray", "index": 3, "op": ">=", "value": 0.8}
+                    ],
+                    "unknown": false,
+                    "_comment": "Ground spoilers out: X-Plane's speedbrake ratio, the surfaces, or the ECAM spoiler display"
+                  }
                 },
                 {
                   "id": "reverse_green",
                   "text": "Reverse green",
                   "phases": ["LANDING"],
                   "when": {
-                            "dataref": "sim/flightmodel2/engines/thrust_reverser_deploy_ratio",
-                            "index": 0,
-                            "op": ">=",
-                            "value": 0.9
-                          }
+                    "any": [
+                      {
+                        "dataref": "sim/flightmodel2/engines/thrust_reverser_deploy_ratio",
+                        "index": 0,
+                        "op": ">=",
+                        "value": 0.9
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/engines/thrust_reverser_deploy_ratio",
+                        "index": 1,
+                        "op": ">=",
+                        "value": 0.9
+                      },
+                      {"dataref": "sim/cockpit2/annunciators/reverser_deployed", "op": ">=", "value": 1}
+                    ],
+                    "unknown": false,
+                    "_comment": "Either reverser deployed"
+                  }
                 },
                 {"id": "sixty_knots", "enabled": false},
                 {
@@ -788,28 +858,40 @@
                   "text": "Decel",
                   "phases": ["LANDING"],
                   "when": {
-                            "all": [
-                                    {
-                                      "any": [
-                                                {
-                                                  "dataref": "sim/flightmodel/forces/g_axil",
-                                                  "op": ">",
-                                                  "value": 0.15
-                                                },
-                                                {
-                                                  "dataref": "sim/flightmodel/forces/g_axil",
-                                                  "op": "<",
-                                                  "value": -0.15
-                                                }
-                                              ]
-                                    },
-                                    {
-                                      "dataref": "sim/flightmodel/position/groundspeed",
-                                      "op": ">",
-                                      "value": 15
-                                    }
-                                  ]
-                          }
+                    "any": [
+                      {
+                        "all": [
+                          {"dataref": "AirbusFBW/AutoBrkLo", "op": ">=", "value": 2},
+                          {"dataref": "sim/flightmodel/position/groundspeed", "op": ">", "value": 15}
+                        ]
+                      },
+                      {
+                        "all": [
+                          {"dataref": "AirbusFBW/AutoBrkMed", "op": ">=", "value": 2},
+                          {"dataref": "sim/flightmodel/position/groundspeed", "op": ">", "value": 15}
+                        ]
+                      },
+                      {
+                        "all": [
+                          {"dataref": "AirbusFBW/AutoBrkMax", "op": ">=", "value": 2},
+                          {"dataref": "sim/flightmodel/position/groundspeed", "op": ">", "value": 15}
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "any": [
+                              {"dataref": "sim/flightmodel/forces/g_axil", "op": ">", "value": 0.12},
+                              {"dataref": "sim/flightmodel/forces/g_axil", "op": "<", "value": -0.12}
+                            ]
+                          },
+                          {"dataref": "sim/flightmodel/position/groundspeed", "op": ">", "value": 15}
+                        ]
+                      }
+                    ],
+                    "unknown": false,
+                    "_comment": "The autobrake DECEL light (AutoBrk* = 2), or a deceleration of 0.12 g with manual braking"
+                  }
                 },
                 {
                   "id": "rto_speedbrakes",
@@ -817,7 +899,64 @@
                   "phases": ["TAKEOFF_ROLL"],
                   "requires_var": "rto",
                   "edge": true,
-                  "when": {"dataref": "sim/flightmodel2/controls/speedbrake_ratio", "op": ">=", "value": 0.8}
+                  "when": {
+                    "any": [
+                      {"dataref": "sim/flightmodel2/controls/speedbrake_ratio", "op": ">=", "value": 0.8},
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 0,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 1,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 2,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 3,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 4,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 5,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 6,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/wing/speedbrake1_deg",
+                        "index": 7,
+                        "op": ">=",
+                        "value": 25
+                      },
+                      {"dataref": "AirbusFBW/SDSpoilerArray", "index": 1, "op": ">=", "value": 0.8},
+                      {"dataref": "AirbusFBW/SDSpoilerArray", "index": 2, "op": ">=", "value": 0.8},
+                      {"dataref": "AirbusFBW/SDSpoilerArray", "index": 3, "op": ">=", "value": 0.8}
+                    ],
+                    "unknown": false,
+                    "_comment": "Ground spoilers out: X-Plane's speedbrake ratio, the surfaces, or the ECAM spoiler display"
+                  }
                 },
                 {
                   "id": "rto_reverse",
@@ -826,11 +965,24 @@
                   "requires_var": "rto",
                   "edge": true,
                   "when": {
-                            "dataref": "sim/flightmodel2/engines/thrust_reverser_deploy_ratio",
-                            "index": 0,
-                            "op": ">=",
-                            "value": 0.9
-                          }
+                    "any": [
+                      {
+                        "dataref": "sim/flightmodel2/engines/thrust_reverser_deploy_ratio",
+                        "index": 0,
+                        "op": ">=",
+                        "value": 0.9
+                      },
+                      {
+                        "dataref": "sim/flightmodel2/engines/thrust_reverser_deploy_ratio",
+                        "index": 1,
+                        "op": ">=",
+                        "value": 0.9
+                      },
+                      {"dataref": "sim/cockpit2/annunciators/reverser_deployed", "op": ">=", "value": 1}
+                    ],
+                    "unknown": false,
+                    "_comment": "Either reverser deployed"
+                  }
                 },
                 {
                   "id": "rto_decel",
@@ -839,28 +991,40 @@
                   "requires_var": "rto",
                   "edge": true,
                   "when": {
-                            "all": [
-                                    {
-                                      "any": [
-                                                {
-                                                  "dataref": "sim/flightmodel/forces/g_axil",
-                                                  "op": ">",
-                                                  "value": 0.15
-                                                },
-                                                {
-                                                  "dataref": "sim/flightmodel/forces/g_axil",
-                                                  "op": "<",
-                                                  "value": -0.15
-                                                }
-                                              ]
-                                    },
-                                    {
-                                      "dataref": "sim/flightmodel/position/groundspeed",
-                                      "op": ">",
-                                      "value": 15
-                                    }
-                                  ]
-                          }
+                    "any": [
+                      {
+                        "all": [
+                          {"dataref": "AirbusFBW/AutoBrkLo", "op": ">=", "value": 2},
+                          {"dataref": "sim/flightmodel/position/groundspeed", "op": ">", "value": 15}
+                        ]
+                      },
+                      {
+                        "all": [
+                          {"dataref": "AirbusFBW/AutoBrkMed", "op": ">=", "value": 2},
+                          {"dataref": "sim/flightmodel/position/groundspeed", "op": ">", "value": 15}
+                        ]
+                      },
+                      {
+                        "all": [
+                          {"dataref": "AirbusFBW/AutoBrkMax", "op": ">=", "value": 2},
+                          {"dataref": "sim/flightmodel/position/groundspeed", "op": ">", "value": 15}
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "any": [
+                              {"dataref": "sim/flightmodel/forces/g_axil", "op": ">", "value": 0.12},
+                              {"dataref": "sim/flightmodel/forces/g_axil", "op": "<", "value": -0.12}
+                            ]
+                          },
+                          {"dataref": "sim/flightmodel/position/groundspeed", "op": ">", "value": 15}
+                        ]
+                      }
+                    ],
+                    "unknown": false,
+                    "_comment": "The autobrake DECEL light (AutoBrk* = 2), or a deceleration of 0.12 g with manual braking"
+                  }
                 },
                 {"id": "rto_sixty", "enabled": false},
                 {
