@@ -11,7 +11,7 @@ XPCopilot is a native X-Plane 12 plugin (C++, XPLM SDK 4.x) that acts as your Pi
 - **Everything runs offline.** Speech recognition is Vosk and the voice is Piper (four natural voices included: American and British, male and female) or the system voice. There is no cloud service and no subscription.
 - **New aircraft without recompiling.** Each aircraft is a JSON profile. A profile inherits the generic one and overrides only what differs.
 
-Status: **v1.7.1.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
+Status: **v1.8.0.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
 
 ## Supported aircraft
 
@@ -54,27 +54,31 @@ Settings are saved automatically in `XPCopilot/settings.json`, which takes prior
 
 ## The F/O's flows
 
-With **F/O flows** on (Settings, or say *"flows on"* / *"flows off"*), the F/O does these himself. Anything already in place is skipped silently, and each checklist is offered only if it hasn't been done:
+You are the captain: the F/O asks before he touches anything. With **F/O flows** on (Settings, or say *"flows on"* / *"flows off"*), at each point of the flight he asks a short question; answer *"yes"* and he does the items, *"no"* / *"standby"* and he leaves them. Anything already in place is skipped, and if nothing is left to do he doesn't ask.
 
-| When | The F/O does | Then asks |
+| When | The F/O asks | On *"yes"* he does |
 |---|---|---|
-| Both engines started | APU bleed off, APU off | *After start checklist?* |
-| Taxiing out | Taxi light on | *Before takeoff checklist?* |
-| You say *"lined up"* / *"cleared for takeoff"* | Strobes, landing lights, nose light on, TCAS TA/RA, radar on | |
-| Takeoff roll | Strobes, landing lights, TCAS TA/RA and radar on, if you forgot | |
-| Flaps and gear up after takeoff | Taxi light off | *After takeoff checklist?* |
-| Climbing through the transition altitude | *"Transition altitude"*, both altimeters to STD | |
-| Climbing through 10,000 ft | *"Ten thousand"*, landing lights off | |
-| Descending through 10,000 ft | *"Ten thousand"*, landing lights on, cabin call | *Approach checklist?* |
-| Descending through the transition level | *"Transition level"*, destination QNH set | |
-| Gear down on approach | Landing lights and nose light on (A320: runway turnoff lights too) | |
-| Gear down and landing flaps | | *Landing checklist?* |
-| Vacating the runway (below 30 kt) | Spoilers disarmed, flaps up, strobes and landing lights off, taxi light on, radar off, TCAS standby, APU start | *After landing checklist?* |
-| Parked, brake set, engines off | Beacon off | *Parking checklist?* |
+| Both engines started | *APU off?* | APU bleed off, APU off |
+| Taxiing out | *Taxi light on?* | Taxi light on |
+| You say *"lined up"* / *"cleared for takeoff"* | (your call: no question) | Strobes, landing lights, nose light on, TCAS TA/RA, radar on |
+| Flaps and gear up after takeoff | *After takeoff items?* | Taxi light off |
+| Climbing through the transition altitude | *"Transition altitude." Set standard?* | Both altimeters to STD |
+| Climbing through 10,000 ft | *"Ten thousand." Landing lights off?* | Landing lights off |
+| Descending through 10,000 ft | *"Ten thousand." Landing lights on?* | Landing lights on (the cabin call is made at once) |
+| Descending through the transition level | *"Transition level." Set QNH?* | Destination QNH |
+| Gear down on approach | *Landing lights on?* | Landing lights and nose light on (A320: runway turnoff lights too) |
+| Off the runway after landing, below 30 kt | *After landing items?* | Spoilers disarmed, flaps up, strobes and landing lights off, taxi light on, radar off, TCAS standby, APU start |
+| Parked, brake set, engines off | *Beacon off?* | Beacon off |
 
-Answer an offer with *"yes"*, *"go ahead"* or *"read it"* to start the checklist, or *"standby"*, *"not now"* or *"negative"* to decline. You can also run a flow yourself: *"after landing flow"*, *"parking flow"*, *"lined up"*.
+The after landing items are never done while the aircraft is still on a runway: the F/O waits until you have vacated it. On the takeoff roll he touches nothing (he starts the chrono); if a light is off he tells you (see [Human factor](#human-factor-captain-this-is-wrong)).
 
-Flows are defined in the profiles (`"flows"` in `_generic.json`, inherited by every aircraft); see `src/aircraft/Flows.h` for the format.
+To have him do the flows without asking, as before 1.8, turn off **Ask before flows** in **Settings > Flows & callouts**. You can always run a flow yourself: *"after landing flow"*, *"parking flow"*, *"lined up"*.
+
+**Checklists are yours to call.** The F/O does not start or offer the normal checklists any more: say *"before takeoff checklist"* when you want it. To have him offer them again (*"Before takeoff checklist?"*), turn on **Checklist offers** in the same settings page. Only a clear answer counts: *"yes"*, *"go ahead"*, *"read it"*; *"no"*, *"standby"*, *"not now"*, *"negative"*. The emergency checklists are always offered (see [Emergencies](#emergencies)).
+
+When you say *"check"* or *"checked"* outside a checklist (as the SOPs have you acknowledge a call), the F/O takes it without a word.
+
+Flows are defined in the profiles (`"flows"` in `_generic.json`, inherited by every aircraft); see `src/aircraft/Flows.h` for the format (`ask_text`, `off_runway`).
 
 ## Runway and traffic
 
@@ -116,6 +120,49 @@ The target speed is the autopilot speed (ToLiss: the speed target on the PFD). *
 
 **Controls:** *"your controls"*: *"I have control"*, and in the air he engages the autopilot. *"My controls"* / *"I have control"*: *"You have control"*, and he disconnects it. He only touches the autopilot on aircraft where he can see whether it is engaged.
 
+## Human factor: "Captain, this is wrong"
+
+A good First Officer speaks up. When something is not as it should be, he tells you, once:
+
+| When | The F/O says |
+|---|---|
+| Takeoff roll and the before takeoff checklist wasn't done | *"Captain, before takeoff checklist not done"* |
+| Takeoff roll without takeoff flaps | *"Captain, flaps not set"* |
+| Takeoff roll with the parking brake set | *"Captain, parking brake set"* |
+| Takeoff roll with the speedbrakes out | *"Captain, speedbrakes extended"* |
+| Takeoff roll with the landing lights off | *"Captain, landing lights off"* |
+| Takeoff roll with TCAS not in TA/RA (A320) | *"Captain, TCAS not in TA RA"* |
+| Below 1000 ft on approach with the gear up | *"Captain, gear not down"* |
+| Below 800 ft, gear down, spoilers not armed | *"Captain, spoilers not armed"* (not on the ToLiss: its arming can't be read yet) |
+| Faster than 260 kt below 10,000 ft | *"Captain, speed, two fifty below ten thousand"* |
+| Taxiing faster than 30 kt | *"Captain, taxi speed"* |
+| Taxiing with the engines running and the beacon off | *"Captain, beacon off"* |
+
+They are callouts in the profiles (`hf_…` in `_generic.json`); *"callouts off"* turns them off with the others.
+
+## Emergencies
+
+The F/O watches for failures in every phase, calls them, and offers the checklist. The emergency checklists are offered even with **Checklist offers** off.
+
+| When | The F/O says | Then asks |
+|---|---|---|
+| Engine fire | *"Engine fire, engine one"* | *Engine fire checklist?* |
+| An engine stops in flight | *"Engine failure, engine two"* | *Engine failure checklist?* |
+| An engine stops on the takeoff roll | *"Engine failure, engine one"* (stop or go is your decision) | |
+| Cabin altitude above 10,000 ft | *"Cabin altitude"* | *Emergency descent checklist?* |
+| Low fuel warning | *"Low fuel"* | *Low fuel checklist?* |
+| Stall warning | *"Stall"* | |
+| Master warning / caution in flight | *"Master warning"* (A320: with the ECAM title, *"Master warning. Engine 1 fire"*) | A320: *ECAM actions?* |
+
+Answer *"yes"* (or *"ECAM actions"*) and he reads it like any checklist. A normal checklist in progress gives way to it.
+
+- **ECAM actions (ToLiss A320):** he reads the blue action lines on the E/WD as a checklist: *"Thrust lever 1"* - *"idle"*. Say *"ECAM actions"* at any time.
+- **"Mayday"** / *"declare emergency"*: *"Mayday, squawk seven seven zero zero"*; he sets 7700 and calls the purser.
+- **"Nearest airport"**: the nearest airport with a runway of at least 1800 m (set `"min_runway"` in a profile's `vars` to change it), with bearing and distance: *"Nearest suitable airport Echo Delta Delta Foxtrot, bearing zero niner zero, forty two miles"*.
+- You can start them yourself: *"engine fire checklist"*, *"engine failure checklist"*, *"emergency descent checklist"*, *"smoke checklist"*, *"low fuel checklist"*, *"unreliable speed checklist"*.
+
+These checklists (`checklists/emergency.json`) are short memory aids, the same for every aircraft. **Always follow your aircraft's own QRH and ECAM**: XPCopilot is a training aid, not a procedure.
+
 ## Radios, briefings, pushback and cabin
 
 - **Radios:** *"com one one two one decimal five"* (sets the standby and swaps it in, then reads it back), *"com two standby one three five decimal seven seven five"*, *"swap com one"*, *"squawk four six two one"*, *"Q N H one zero one three"*, *"altimeter two niner niner two"*, *"standard"*.
@@ -140,7 +187,7 @@ Say *"before start checklist"* (or *"start the before start checklist"*), or pic
 - The F/O reads each item. Answer with the response (*"set"*, *"closed"*) or any of *"check"*, *"checked"*, *"set"*, *"confirmed"*, *"completed"*, *"yes"*.
 - Items with a check are verified against the aircraft: parking brake, beacon, flaps, gear, spoilers, rudder trim, seat belt signs, strobes, APU bleed, engines and batteries, and that V1 and the minimums have been given (say *"V one one four five"*, *"minimums two hundred"*). If one doesn't match, the F/O says *"Check …"*. For switches he can reach (beacon, seat belts, parking brake, strobes, landing lights, spoilers, APU bleed) he puts it right himself (*"Check parking brake, I'll do it … Set"*). Otherwise fix it, by hand or by voice (*"beacon on"*): he notices and carries on. If you answer *"checked"* a second time, your word stands. Say *"skip"* to leave an item. Turn off the F/O's *"Check"* after your answers in **Settings > Flows & callouts**.
 - Some items are the F/O's (for example the beacon); it looks and answers them itself.
-- *"Say again"* repeats the item, *"stop checklist"* interrupts it. The command `XPCopilot/checklist_check` answers the current item from a key or button.
+- *"Say again"* repeats the item, *"stop checklist"* interrupts it. The F/O starts a checklist only when you call it (or say yes to his offer, if offers are on). The command `XPCopilot/checklist_check` answers the current item from a key or button.
 
 ToLiss A320-family aircraft use `checklists/a320.json`; everything else uses `checklists/generic.json`. A profile chooses its file with `"checklists": "a320"`. The format:
 
@@ -176,7 +223,8 @@ The full list is in `phrases.json`. You can edit it to add your own wording.
 | Rejected takeoff | "stop", "reject", "abort takeoff" |
 | Controls | "your controls", "my controls", "i have control" |
 | Transition | "transition altitude five thousand", "transition level six zero", "destination q n h one zero one three" |
-| TCAS and radar | "tcas ta ra", "ta ra", "tcas ta only", "tcas standby", "radar on", "radar off" |
+| TCAS and radar | "tcas ta ra", "ta ra", "tcas ta slash ra", "tcas ta only", "tcas standby", "radar on", "radar off" (TCAS is hard for the speech model: anything it hears as "...cas..." is taken as a TCAS mode) |
+| Emergencies | "mayday", "declare emergency", "nearest airport", "ECAM actions", "engine fire checklist" |
 | Takeoff FMA | "man flex s r s runway a thr blue", "man toga s r s runway a thr blue" |
 | Lights and FMA | "all lights on", "all lights off", "loc star", "glide slope star", "land green", "flare", "s r s" |
 | Radios | "com one one two one decimal five", "com two standby one three two decimal four", "swap com one", "squawk seven zero zero zero", "q n h one zero one three", "altimeter two niner niner two", "standard" |
@@ -197,6 +245,8 @@ Numbers can be spoken digit by digit ("two five zero") or as words ("two hundred
   },
   "voice": { "backend": "auto", "piper_voice": "en_US-joe-medium", "volume": 1.0 },   // auto | piper | system | none
   "callouts": true,
+  "flows_ask": true,              // the F/O asks before his flows
+  "fo_offers_checklists": false,  // the F/O offers the normal checklists (emergency ones: always)
   "runway_calls": true,
   "cabin_commands": {},     // see "Radios, briefings, pushback and cabin"
   "transition_altitude": 18000

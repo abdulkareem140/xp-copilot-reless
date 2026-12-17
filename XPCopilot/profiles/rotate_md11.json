@@ -111,6 +111,7 @@
   "flows": [
     {
       "id": "after_start",
+      "ask_text": "APU off?",
       "group": "departure",
       "phases": [
         "PARKED",

@@ -1,0 +1,322 @@
+{
+  "name": "Emergency procedures (memory aid)",
+  "_comment": "Short generic memory aids, added to every aircraft's checklists. The aircraft's own QRH / ECAM always wins. The F/O offers them when he sees the failure; say \"engine fire checklist\" etc. to start one yourself.",
+  "lists": [
+    {
+      "id": "eng_fire",
+      "name": "Engine fire",
+      "emergency": true,
+      "spoken": [
+        "engine fire"
+      ],
+      "items": [
+        {
+          "c": "Thrust lever, affected engine",
+          "r": "Idle, confirm"
+        },
+        {
+          "c": "Engine master, affected engine",
+          "r": "Off, confirm"
+        },
+        {
+          "c": "Fire push button",
+          "r": "Push, confirm"
+        },
+        {
+          "c": "Agent one",
+          "r": "Discharge"
+        },
+        {
+          "c": "ATC",
+          "r": "Notified, mayday"
+        },
+        {
+          "c": "Squawk",
+          "r": "Seven seven zero zero",
+          "check": {
+            "dataref": "sim/cockpit2/radios/actuators/transponder_code",
+            "value": 7700
+          },
+          "fix": {
+            "action": "SQUAWK",
+            "slots": {
+              "squawk": "7700"
+            }
+          }
+        },
+        {
+          "c": "If the fire is still on after 30 seconds, agent two",
+          "r": "Discharge"
+        },
+        {
+          "c": "Nearest suitable airport",
+          "r": "Divert and land"
+        }
+      ]
+    },
+    {
+      "id": "eng_fail",
+      "name": "Engine failure",
+      "emergency": true,
+      "spoken": [
+        "engine failure",
+        "engine out",
+        "engine shutdown"
+      ],
+      "items": [
+        {
+          "c": "Engine mode selector",
+          "r": "Ignition"
+        },
+        {
+          "c": "Thrust lever, affected engine",
+          "r": "Idle, confirm"
+        },
+        {
+          "c": "Engine master, affected engine",
+          "r": "Off, confirm"
+        },
+        {
+          "c": "If damaged, fire push button",
+          "r": "Push"
+        },
+        {
+          "c": "Speed",
+          "r": "Green dot, or engine out speed"
+        },
+        {
+          "c": "ATC",
+          "r": "Notified, mayday"
+        },
+        {
+          "c": "Squawk",
+          "r": "Seven seven zero zero",
+          "check": {
+            "dataref": "sim/cockpit2/radios/actuators/transponder_code",
+            "value": 7700
+          },
+          "fix": {
+            "action": "SQUAWK",
+            "slots": {
+              "squawk": "7700"
+            }
+          }
+        },
+        {
+          "c": "Nearest suitable airport",
+          "r": "Divert and land"
+        }
+      ]
+    },
+    {
+      "id": "emer_descent",
+      "name": "Emergency descent",
+      "emergency": true,
+      "spoken": [
+        "emergency descent",
+        "cabin altitude",
+        "depressurization"
+      ],
+      "items": [
+        {
+          "c": "Crew oxygen masks",
+          "r": "On, one hundred percent"
+        },
+        {
+          "c": "Seat belt signs",
+          "r": "On",
+          "check": {
+            "dataref": "sim/cockpit2/switches/fasten_seat_belts",
+            "op": ">=",
+            "value": 1
+          },
+          "fix": {
+            "action": "SEATBELTS",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        },
+        {
+          "c": "Altitude",
+          "r": "Ten thousand, or minimum safe altitude, set"
+        },
+        {
+          "c": "Heading",
+          "r": "Turn off the airway"
+        },
+        {
+          "c": "Thrust levers",
+          "r": "Idle"
+        },
+        {
+          "c": "Speed brakes",
+          "r": "Full"
+        },
+        {
+          "c": "ATC",
+          "r": "Notified, mayday"
+        },
+        {
+          "c": "Squawk",
+          "r": "Seven seven zero zero",
+          "check": {
+            "dataref": "sim/cockpit2/radios/actuators/transponder_code",
+            "value": 7700
+          },
+          "fix": {
+            "action": "SQUAWK",
+            "slots": {
+              "squawk": "7700"
+            }
+          }
+        },
+        {
+          "c": "Cabin crew",
+          "r": "Advised"
+        }
+      ]
+    },
+    {
+      "id": "smoke",
+      "name": "Smoke",
+      "emergency": true,
+      "spoken": [
+        "smoke",
+        "fire in the cabin",
+        "cabin smoke"
+      ],
+      "items": [
+        {
+          "c": "Crew oxygen masks",
+          "r": "On, one hundred percent"
+        },
+        {
+          "c": "Crew communication",
+          "r": "Established"
+        },
+        {
+          "c": "Seat belt signs",
+          "r": "On",
+          "check": {
+            "dataref": "sim/cockpit2/switches/fasten_seat_belts",
+            "op": ">=",
+            "value": 1
+          },
+          "fix": {
+            "action": "SEATBELTS",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        },
+        {
+          "c": "ATC",
+          "r": "Notified, mayday"
+        },
+        {
+          "c": "Squawk",
+          "r": "Seven seven zero zero",
+          "check": {
+            "dataref": "sim/cockpit2/radios/actuators/transponder_code",
+            "value": 7700
+          },
+          "fix": {
+            "action": "SQUAWK",
+            "slots": {
+              "squawk": "7700"
+            }
+          }
+        },
+        {
+          "c": "Cabin crew",
+          "r": "Advised"
+        },
+        {
+          "c": "Nearest suitable airport",
+          "r": "Divert and land"
+        }
+      ]
+    },
+    {
+      "id": "low_fuel",
+      "name": "Low fuel",
+      "emergency": true,
+      "spoken": [
+        "low fuel",
+        "fuel emergency"
+      ],
+      "items": [
+        {
+          "c": "Fuel quantity",
+          "r": "Checked"
+        },
+        {
+          "c": "Fuel leak",
+          "r": "Checked"
+        },
+        {
+          "c": "ATC",
+          "r": "Mayday fuel"
+        },
+        {
+          "c": "Squawk",
+          "r": "Seven seven zero zero",
+          "check": {
+            "dataref": "sim/cockpit2/radios/actuators/transponder_code",
+            "value": 7700
+          },
+          "fix": {
+            "action": "SQUAWK",
+            "slots": {
+              "squawk": "7700"
+            }
+          }
+        },
+        {
+          "c": "Nearest suitable airport",
+          "r": "Divert and land"
+        }
+      ]
+    },
+    {
+      "id": "unreliable_speed",
+      "name": "Unreliable speed",
+      "emergency": true,
+      "spoken": [
+        "unreliable speed",
+        "unreliable airspeed"
+      ],
+      "items": [
+        {
+          "c": "Autopilot",
+          "r": "Off"
+        },
+        {
+          "c": "Autothrust",
+          "r": "Off"
+        },
+        {
+          "c": "Flight directors",
+          "r": "Off"
+        },
+        {
+          "c": "Pitch and thrust",
+          "r": "Below thrust reduction: fifteen degrees, TOGA. Above: ten degrees, climb"
+        },
+        {
+          "c": "Flaps and speed brakes",
+          "r": "Keep as they are, retract speed brakes"
+        },
+        {
+          "c": "Gear",
+          "r": "Up when safely airborne"
+        },
+        {
+          "c": "ATC",
+          "r": "Notified, mayday"
+        }
+      ]
+    }
+  ]
+}

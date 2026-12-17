@@ -1104,6 +1104,359 @@
                   "text": "APU available",
                   "when": {"dataref": "AirbusFBW/APUAvail|sim/cockpit2/electrical/APU_running", "value": 1},
                   "rearm": {"dataref": "AirbusFBW/APUAvail|sim/cockpit2/electrical/APU_running", "value": 0}
+                },
+                {
+                  "id": "hf_flaps_takeoff",
+                  "text": "Captain, flaps not set",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "_comment": "Human factor: the F/O speaks up when the captain does something wrong. Takeoff roll, no takeoff flaps.",
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/flightmodel/position/indicated_airspeed",
+                                      "op": ">=",
+                                      "value": 30
+                                    },
+                                    {
+                                      "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+                                      "op": "<",
+                                      "value": 0.05
+                                    },
+                                    {"not": {"var": "rto", "op": ">", "value": 0, "unknown": false}}
+                                  ]
+                          }
+                },
+                {
+                  "id": "hf_park_brake",
+                  "text": "Captain, parking brake set",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/flightmodel/position/groundspeed",
+                                      "op": ">=",
+                                      "value": 3
+                                    },
+                                    {
+                                      "dataref": "AirbusFBW/ParkBrake|sim/cockpit2/controls/parking_brake_ratio",
+                                      "op": ">=",
+                                      "value": 0.5
+                                    }
+                                  ]
+                          }
+                },
+                {
+                  "id": "hf_speedbrake_roll",
+                  "text": "Captain, speedbrakes extended",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/flightmodel/position/indicated_airspeed",
+                                      "op": ">=",
+                                      "value": 30
+                                    },
+                                    {
+                                      "dataref": "sim/flightmodel2/controls/speedbrake_ratio",
+                                      "op": ">",
+                                      "value": 0.1
+                                    },
+                                    {"not": {"var": "rto", "op": ">", "value": 0, "unknown": false}}
+                                  ]
+                          }
+                },
+                {
+                  "id": "hf_landing_lights_roll",
+                  "text": "Captain, landing lights off",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/flightmodel/position/indicated_airspeed",
+                                      "op": ">=",
+                                      "value": 40
+                                    },
+                                    {"dataref": "sim/cockpit2/switches/landing_lights_on", "value": 0},
+                                    {"not": {"var": "rto", "op": ">", "value": 0, "unknown": false}}
+                                  ]
+                          }
+                },
+                {
+                  "id": "hf_gear_not_down",
+                  "text": "Captain, gear not down",
+                  "phases": ["APPROACH", "DESCENT"],
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": "<=",
+                                      "value": 1000
+                                    },
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": ">",
+                                      "value": 50
+                                    },
+                                    {
+                                      "dataref": "sim/flightmodel/position/vh_ind_fpm",
+                                      "op": "<",
+                                      "value": -200
+                                    },
+                                    {"dataref": "sim/cockpit2/controls/gear_handle_down", "value": 0}
+                                  ]
+                          },
+                  "edge": true
+                },
+                {
+                  "id": "hf_spoilers_not_armed",
+                  "text": "Captain, spoilers not armed",
+                  "phases": ["APPROACH"],
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": "<=",
+                                      "value": 800
+                                    },
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot",
+                                      "op": ">",
+                                      "value": 50
+                                    },
+                                    {"dataref": "sim/cockpit2/controls/gear_handle_down", "value": 1},
+                                    {
+                                      "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+                                      "op": ">",
+                                      "value": -0.25
+                                    }
+                                  ]
+                          }
+                },
+                {
+                  "id": "hf_speed_10000",
+                  "text": "Captain, speed, two fifty below ten thousand",
+                  "phases": ["TAKEOFF", "CLIMB", "DESCENT", "APPROACH"],
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
+                                      "op": "<",
+                                      "value": 9800
+                                    },
+                                    {
+                                      "dataref": "sim/flightmodel/position/indicated_airspeed",
+                                      "op": ">",
+                                      "value": 260
+                                    }
+                                  ]
+                          },
+                  "rearm": {"dataref": "sim/flightmodel/position/indicated_airspeed", "op": "<", "value": 250},
+                  "edge": true
+                },
+                {
+                  "id": "hf_taxi_speed",
+                  "text": "Captain, taxi speed",
+                  "phases": ["TAXI"],
+                  "_comment": "More than 30 kt on the ground (groundspeed in m/s) with taxi thrust (not a takeoff run).",
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/flightmodel/position/groundspeed",
+                                      "op": ">",
+                                      "value": 15.4
+                                    },
+                                    {
+                                      "dataref": "sim/cockpit2/engine/indicators/N1_percent",
+                                      "index": 0,
+                                      "op": "<",
+                                      "value": 60
+                                    }
+                                  ]
+                          },
+                  "rearm": {"dataref": "sim/flightmodel/position/groundspeed", "op": "<", "value": 10}
+                },
+                {
+                  "id": "hf_beacon",
+                  "text": "Captain, beacon off",
+                  "phases": ["PUSHBACK", "TAXI"],
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/flightmodel/engine/ENGN_running",
+                                      "index": 0,
+                                      "value": 1
+                                    },
+                                    {"dataref": "sim/cockpit2/switches/beacon_on", "value": 0}
+                                  ]
+                          },
+                  "edge": true
+                },
+                {
+                  "id": "eng_fire_1",
+                  "text": "Engine fire, engine one",
+                  "offer": "eng_fire",
+                  "_comment": "Emergency: the F/O calls the failure and offers the memory-aid checklist (data/checklists/emergency.json), even with the checklist offers off. Follow the aircraft's own QRH / ECAM.",
+                  "when": {"dataref": "sim/cockpit2/annunciators/engine_fires", "index": 0, "value": 1},
+                  "rearm": {"dataref": "sim/cockpit2/annunciators/engine_fires", "index": 0, "value": 0}
+                },
+                {
+                  "id": "eng_fire_2",
+                  "text": "Engine fire, engine two",
+                  "offer": "eng_fire",
+                  "when": {"dataref": "sim/cockpit2/annunciators/engine_fires", "index": 1, "value": 1},
+                  "rearm": {"dataref": "sim/cockpit2/annunciators/engine_fires", "index": 1, "value": 0}
+                },
+                {
+                  "id": "eng_fire_3",
+                  "text": "Engine fire, engine three",
+                  "offer": "eng_fire",
+                  "when": {"dataref": "sim/cockpit2/annunciators/engine_fires", "index": 2, "value": 1},
+                  "rearm": {"dataref": "sim/cockpit2/annunciators/engine_fires", "index": 2, "value": 0}
+                },
+                {
+                  "id": "eng_fire_4",
+                  "text": "Engine fire, engine four",
+                  "offer": "eng_fire",
+                  "when": {"dataref": "sim/cockpit2/annunciators/engine_fires", "index": 3, "value": 1},
+                  "rearm": {"dataref": "sim/cockpit2/annunciators/engine_fires", "index": 3, "value": 0}
+                },
+                {
+                  "id": "eng_fail_1",
+                  "text": "Engine failure, engine one",
+                  "offer": "eng_fail",
+                  "phases": ["TAKEOFF_ROLL", "TAKEOFF", "CLIMB", "CRUISE", "DESCENT", "APPROACH"],
+                  "edge": true,
+                  "_comment": "An engine of this aircraft stops (on the takeoff roll only the call: stop or go is the captain's).",
+                  "when": {
+                            "all": [
+                                    {"dataref": "sim/aircraft/engine/acf_num_engines", "op": ">", "value": 0},
+                                    {
+                                      "dataref": "sim/flightmodel/engine/ENGN_running",
+                                      "index": 0,
+                                      "value": 0
+                                    }
+                                  ]
+                          },
+                  "rearm": {"dataref": "sim/flightmodel/engine/ENGN_running", "index": 0, "value": 1}
+                },
+                {
+                  "id": "eng_fail_2",
+                  "text": "Engine failure, engine two",
+                  "offer": "eng_fail",
+                  "phases": ["TAKEOFF_ROLL", "TAKEOFF", "CLIMB", "CRUISE", "DESCENT", "APPROACH"],
+                  "edge": true,
+                  "when": {
+                            "all": [
+                                    {"dataref": "sim/aircraft/engine/acf_num_engines", "op": ">", "value": 1},
+                                    {
+                                      "dataref": "sim/flightmodel/engine/ENGN_running",
+                                      "index": 1,
+                                      "value": 0
+                                    }
+                                  ]
+                          },
+                  "rearm": {"dataref": "sim/flightmodel/engine/ENGN_running", "index": 1, "value": 1}
+                },
+                {
+                  "id": "eng_fail_3",
+                  "text": "Engine failure, engine three",
+                  "offer": "eng_fail",
+                  "phases": ["TAKEOFF_ROLL", "TAKEOFF", "CLIMB", "CRUISE", "DESCENT", "APPROACH"],
+                  "edge": true,
+                  "when": {
+                            "all": [
+                                    {"dataref": "sim/aircraft/engine/acf_num_engines", "op": ">", "value": 2},
+                                    {
+                                      "dataref": "sim/flightmodel/engine/ENGN_running",
+                                      "index": 2,
+                                      "value": 0
+                                    }
+                                  ]
+                          },
+                  "rearm": {"dataref": "sim/flightmodel/engine/ENGN_running", "index": 2, "value": 1}
+                },
+                {
+                  "id": "eng_fail_4",
+                  "text": "Engine failure, engine four",
+                  "offer": "eng_fail",
+                  "phases": ["TAKEOFF_ROLL", "TAKEOFF", "CLIMB", "CRUISE", "DESCENT", "APPROACH"],
+                  "edge": true,
+                  "when": {
+                            "all": [
+                                    {"dataref": "sim/aircraft/engine/acf_num_engines", "op": ">", "value": 3},
+                                    {
+                                      "dataref": "sim/flightmodel/engine/ENGN_running",
+                                      "index": 3,
+                                      "value": 0
+                                    }
+                                  ]
+                          },
+                  "rearm": {"dataref": "sim/flightmodel/engine/ENGN_running", "index": 3, "value": 1}
+                },
+                {
+                  "id": "cabin_altitude",
+                  "text": "Cabin altitude",
+                  "offer": "emer_descent",
+                  "phases": ["TAKEOFF", "CLIMB", "CRUISE", "DESCENT", "APPROACH"],
+                  "when": {
+                            "dataref": "AirbusFBW/CabinAlt|sim/cockpit2/pressurization/indicators/cabin_altitude_ft",
+                            "op": ">",
+                            "value": 10000
+                          },
+                  "rearm": {
+                            "dataref": "AirbusFBW/CabinAlt|sim/cockpit2/pressurization/indicators/cabin_altitude_ft",
+                            "op": "<",
+                            "value": 9000
+                          },
+                  "edge": true
+                },
+                {
+                  "id": "stall_warning",
+                  "text": "Stall",
+                  "phases": ["TAKEOFF", "CLIMB", "CRUISE", "DESCENT", "APPROACH"],
+                  "when": {"dataref": "sim/cockpit2/annunciators/stall_warning", "value": 1},
+                  "rearm": {"dataref": "sim/cockpit2/annunciators/stall_warning", "value": 0},
+                  "edge": true
+                },
+                {
+                  "id": "low_fuel",
+                  "text": "Low fuel",
+                  "offer": "low_fuel",
+                  "phases": ["TAKEOFF", "CLIMB", "CRUISE", "DESCENT", "APPROACH"],
+                  "when": {"dataref": "sim/cockpit2/annunciators/fuel_quantity", "value": 1},
+                  "rearm": {"dataref": "sim/cockpit2/annunciators/fuel_quantity", "value": 0},
+                  "edge": true
+                },
+                {
+                  "id": "master_warning",
+                  "text": "Master warning",
+                  "ecam": true,
+                  "phases": ["TAKEOFF", "CLIMB", "CRUISE", "DESCENT", "APPROACH"],
+                  "_comment": "On aircraft that show the ECAM title (ToLiss) the F/O reads it: \"Master warning. ENG 1 FIRE\".",
+                  "when": {
+                            "dataref": "AirbusFBW/MasterWarn|sim/cockpit2/annunciators/master_warning",
+                            "value": 1
+                          },
+                  "rearm": {
+                            "dataref": "AirbusFBW/MasterWarn|sim/cockpit2/annunciators/master_warning",
+                            "value": 0
+                          },
+                  "edge": true
+                },
+                {
+                  "id": "master_caution",
+                  "text": "Master caution",
+                  "ecam": true,
+                  "phases": ["TAKEOFF", "CLIMB", "CRUISE", "DESCENT", "APPROACH"],
+                  "when": {
+                            "dataref": "AirbusFBW/MasterCaut|sim/cockpit2/annunciators/master_caution",
+                            "value": 1
+                          },
+                  "rearm": {
+                            "dataref": "AirbusFBW/MasterCaut|sim/cockpit2/annunciators/master_caution",
+                            "value": 0
+                          },
+                  "edge": true
                 }
               ],
   "_flows": "The F/O's own tasks: see src/aircraft/Flows.h. Steps already done are skipped.",
@@ -1122,7 +1475,8 @@
               "delay": 5,
               "spoken": ["after start"],
               "steps": [{"action": "APU_OFF"}],
-              "checklist": ["after_start", "before_taxi"]
+              "checklist": ["after_start", "before_taxi"],
+              "ask_text": "APU off?"
             },
             {
               "id": "pushback",
@@ -1138,7 +1492,8 @@
               "delay": 8,
               "cabin": "takeoff",
               "steps": [{"action": "TAXI_LIGHT", "slots": {"onoff": "on"}}],
-              "checklist": ["before_takeoff"]
+              "checklist": ["before_takeoff"],
+              "ask_text": "Taxi light on?"
             },
             {
               "id": "lineup",
@@ -1157,13 +1512,8 @@
               "id": "takeoff_lights",
               "group": "departure",
               "phases": ["TAKEOFF_ROLL"],
-              "steps": [
-                          {"action": "STROBES", "slots": {"onoff": "on"}},
-                          {"action": "LANDING_LIGHTS", "slots": {"onoff": "on"}},
-                          {"action": "CHRONO_START", "quiet": true},
-                          {"action": "TCAS", "slots": {"tcas": "TA RA"}},
-                          {"action": "WX_RADAR", "slots": {"onoff": "on"}}
-                        ]
+              "steps": [{"action": "CHRONO_START", "quiet": true}],
+              "_comment": "Only the chrono: the lights are the captain's; a missing one is a \"Captain, ...\" call."
             },
             {
               "id": "after_takeoff",
@@ -1181,7 +1531,8 @@
                                 ]
                       },
               "steps": [{"action": "TAXI_LIGHT", "slots": {"onoff": "off"}}],
-              "checklist": ["after_takeoff"]
+              "checklist": ["after_takeoff"],
+              "ask_text": "After takeoff items?"
             },
             {
               "id": "transition_climb",
@@ -1196,7 +1547,8 @@
               "say": "Transition altitude",
               "say_if_steps": true,
               "steps": [{"action": "BARO_STD"}],
-              "after_go_around": false
+              "after_go_around": false,
+              "ask_text": "Set standard?"
             },
             {
               "id": "climb_10000",
@@ -1209,7 +1561,8 @@
                       },
               "say": "Ten thousand",
               "steps": [{"action": "LANDING_LIGHTS", "slots": {"onoff": "off"}}],
-              "after_go_around": false
+              "after_go_around": false,
+              "ask_text": "Landing lights off?"
             },
             {
               "id": "gear_down",
@@ -1220,7 +1573,8 @@
               "steps": [
                           {"action": "LANDING_LIGHTS", "slots": {"onoff": "on"}},
                           {"action": "TAXI_LIGHT", "slots": {"onoff": "on"}}
-                        ]
+                        ],
+              "ask_text": "Landing lights on?"
             },
             {
               "id": "transition_descent",
@@ -1234,7 +1588,8 @@
                       },
               "say": "Transition level",
               "say_if_steps": true,
-              "steps": [{"action": "QNH", "slots": {"qnh": {"var": "dest_qnh"}}}]
+              "steps": [{"action": "QNH", "slots": {"qnh": {"var": "dest_qnh"}}}],
+              "ask_text": "Set QNH?"
             },
             {
               "id": "descent_10000",
@@ -1250,7 +1605,8 @@
               "say": "Ten thousand",
               "steps": [{"action": "LANDING_LIGHTS", "slots": {"onoff": "on"}}],
               "checklist": ["approach"],
-              "after_go_around": false
+              "after_go_around": false,
+              "ask_text": "Landing lights on?"
             },
             {
               "id": "landing_offer",
@@ -1285,7 +1641,9 @@
                           {"action": "TCAS", "slots": {"tcas": "standby"}},
                           {"action": "APU_START"}
                         ],
-              "checklist": ["after_landing"]
+              "checklist": ["after_landing"],
+              "ask_text": "After landing items?",
+              "off_runway": true
             },
             {
               "id": "parking",
@@ -1326,7 +1684,8 @@
                           {"action": "BEACON", "slots": {"onoff": "off"}},
                           {"action": "CHRONO_STOP", "quiet": true}
                         ],
-              "checklist": ["parking", "shutdown"]
+              "checklist": ["parking", "shutdown"],
+              "ask_text": "Beacon off?"
             }
           ]
 }

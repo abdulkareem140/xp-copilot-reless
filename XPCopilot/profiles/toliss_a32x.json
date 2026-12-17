@@ -864,12 +864,69 @@
                   "requires_var": "rto",
                   "edge": true,
                   "when": {"dataref": "sim/flightmodel/position/indicated_airspeed", "op": "<=", "value": 70}
+                },
+                {
+                  "id": "hf_landing_lights_roll",
+                  "text": "Captain, landing lights off",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/flightmodel/position/indicated_airspeed",
+                                      "op": ">=",
+                                      "value": 40
+                                    },
+                                    {
+                                      "dataref": "AirbusFBW/OHPLightSwitches",
+                                      "index": 4,
+                                      "op": "<",
+                                      "value": 1.5
+                                    },
+                                    {"not": {"var": "rto", "op": ">", "value": 0, "unknown": false}}
+                                  ]
+                          }
+                },
+                {
+                  "id": "hf_tcas_roll",
+                  "text": "Captain, TCAS not in TA RA",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/flightmodel/position/indicated_airspeed",
+                                      "op": ">=",
+                                      "value": 40
+                                    },
+                                    {"dataref": "AirbusFBW/XPDRTCASMode", "op": "<", "value": 2},
+                                    {"not": {"var": "rto", "op": ">", "value": 0, "unknown": false}}
+                                  ]
+                          }
+                },
+                {
+                  "id": "hf_spoilers_not_armed",
+                  "enabled": false,
+                  "_comment": "ToLiss: its spoiler arming is not known to show on the sim's speedbrake ratio."
+                },
+                {
+                  "id": "hf_park_brake",
+                  "text": "Captain, parking brake set",
+                  "phases": ["TAKEOFF_ROLL"],
+                  "when": {
+                            "all": [
+                                    {
+                                      "dataref": "sim/flightmodel/position/groundspeed",
+                                      "op": ">=",
+                                      "value": 3
+                                    },
+                                    {"dataref": "AirbusFBW/ParkBrake", "value": 1}
+                                  ]
+                          }
                 }
               ],
   "flows": [
             {
               "id": "gear_down",
-              "group": "arrival",
+              "group": "enroute",
               "phases": ["DESCENT", "APPROACH"],
               "edge": true,
               "when": {"dataref": "sim/cockpit2/controls/gear_handle_down", "value": 1},
@@ -877,7 +934,8 @@
                           {"action": "LANDING_LIGHTS", "slots": {"onoff": "on"}},
                           {"action": "RWY_TURNOFF", "slots": {"onoff": "on"}},
                           {"action": "TAXI_LIGHT", "slots": {"onoff": "on"}}
-                        ]
+                        ],
+              "ask_text": "Landing lights on?"
             }
           ]
 }

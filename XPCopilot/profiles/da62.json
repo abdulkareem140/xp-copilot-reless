@@ -58,7 +58,15 @@
                 {"id": "apu_available", "enabled": false},
                 {"id": "speed_low", "enabled": false},
                 {"id": "speed_high", "enabled": false},
-                {"id": "thrust_set", "enabled": false}
+                {"id": "thrust_set", "enabled": false},
+                {"id": "hf_flaps_takeoff", "enabled": false},
+                {"id": "hf_speedbrake_roll", "enabled": false},
+                {"id": "hf_spoilers_not_armed", "enabled": false},
+                {"id": "hf_speed_10000", "enabled": false},
+                {"id": "hf_taxi_speed", "enabled": false},
+                {"id": "master_warning", "enabled": false},
+                {"id": "master_caution", "enabled": false},
+                {"id": "cabin_altitude", "enabled": false}
               ],
   "flows": [
             {"id": "after_start", "enabled": false},
@@ -74,7 +82,9 @@
                           {"action": "LANDING_LIGHTS", "slots": {"onoff": "off"}},
                           {"action": "TAXI_LIGHT", "slots": {"onoff": "on"}}
                         ],
-              "checklist": ["after_landing"]
+              "checklist": ["after_landing"],
+              "ask_text": "After landing items?",
+              "off_runway": true
             }
           ]
 }
