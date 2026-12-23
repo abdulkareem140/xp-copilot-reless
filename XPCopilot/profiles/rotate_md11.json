@@ -94,18 +94,326 @@
       "reply_airborne": "Speed checked, flaps {flaps}"
     },
     "SPOILERS_ARM": {
+      "_comment": "MD-11: the speedbrake handle is pulled up to arm the auto ground spoilers.",
       "do": [
         {
-          "set": "sim/cockpit2/controls/speedbrake_ratio",
-          "value": -0.5
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls_c/auto_spoiler_up"
+            },
+            {
+              "set": "Rotate/aircraft/controls/speed_brake",
+              "value": -0.5
+            },
+            {
+              "set": "sim/cockpit2/controls/speedbrake_ratio",
+              "value": -0.5
+            }
+          ]
         }
       ],
       "verify": {
-        "dataref": "sim/cockpit2/controls/speedbrake_ratio",
-        "op": "<",
-        "value": -0.4
+        "any": [
+          {
+            "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+            "op": "<",
+            "value": -0.4
+          },
+          {
+            "dataref": "Rotate/aircraft/controls/speed_brake",
+            "op": "<",
+            "value": -0.1
+          }
+        ],
+        "unknown": false
       },
+      "timeout": 5,
       "reply": "Spoilers armed"
+    },
+    "PARK_BRAKE_SET": {
+      "do": [
+        {
+          "try": [
+            {
+              "set": "Rotate/aircraft/controls/park_brake",
+              "value": 1
+            },
+            {
+              "set": "sim/cockpit2/controls/parking_brake_ratio",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "any": [
+          {
+            "dataref": "Rotate/aircraft/controls/park_brake",
+            "op": ">=",
+            "value": 0.9
+          },
+          {
+            "dataref": "sim/cockpit2/controls/parking_brake_ratio",
+            "op": ">=",
+            "value": 0.9
+          }
+        ]
+      },
+      "timeout": 5,
+      "reply": "Parking brake set"
+    },
+    "PARK_BRAKE_REL": {
+      "do": [
+        {
+          "try": [
+            {
+              "set": "Rotate/aircraft/controls/park_brake",
+              "value": 0
+            },
+            {
+              "set": "sim/cockpit2/controls/parking_brake_ratio",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "any": [
+          {
+            "dataref": "Rotate/aircraft/controls/park_brake",
+            "op": "<=",
+            "value": 0.1
+          },
+          {
+            "dataref": "sim/cockpit2/controls/parking_brake_ratio",
+            "op": "<=",
+            "value": 0.1
+          }
+        ]
+      },
+      "timeout": 5,
+      "reply": "Parking brake released"
+    },
+    "SPOILERS_DISARM": {
+      "do": [
+        {
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls_c/auto_spoiler_dn"
+            },
+            {
+              "set": "Rotate/aircraft/controls/speed_brake",
+              "value": 0
+            },
+            {
+              "set": "sim/cockpit2/controls/speedbrake_ratio",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "any": [
+          {
+            "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+            "op": "==",
+            "value": 0,
+            "tolerance": 0.05
+          },
+          {
+            "dataref": "Rotate/aircraft/controls/speed_brake",
+            "op": "==",
+            "value": 0,
+            "tolerance": 0.05
+          }
+        ],
+        "unknown": false
+      },
+      "timeout": 5,
+      "reply": "Spoilers disarmed"
+    },
+    "BARO_STD": {
+      "do": [
+        {
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls/baro_std_set_l"
+            },
+            {
+              "set": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+              "value": 29.92
+            }
+          ]
+        },
+        {
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls/baro_std_set_r"
+            },
+            {
+              "set": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_copilot",
+              "value": 29.92
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "dataref": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+        "value": 29.92,
+        "tolerance": 0.005
+      },
+      "timeout": 5,
+      "reply": "Standard set"
+    },
+    "APU_OFF": {
+      "_comment": "MD-11 APU START/STOP button. The APU runs on for its cool-down, so only the switch is confirmed.",
+      "do": [
+        {
+          "if": {
+            "dataref": "sim/cockpit2/electrical/APU_running",
+            "value": 1
+          },
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls_c/apu_start"
+            },
+            {
+              "cmd": "sim/electrical/APU_off"
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "any": [
+          {
+            "dataref": "sim/cockpit2/electrical/APU_starter_switch",
+            "value": 0
+          },
+          {
+            "dataref": "sim/cockpit2/electrical/APU_running",
+            "value": 0
+          }
+        ]
+      },
+      "timeout": 8,
+      "reply": "APU off"
+    },
+    "BEACON": {
+      "do": [
+        {
+          "if": {
+            "slot": "onoff",
+            "map": {
+              "on": 1,
+              "off": 0
+            },
+            "value": 1
+          },
+          "cmd": "sim/lights/beacon_lights_on"
+        },
+        {
+          "if": {
+            "slot": "onoff",
+            "map": {
+              "on": 1,
+              "off": 0
+            },
+            "value": 0
+          },
+          "cmd": "sim/lights/beacon_lights_off"
+        }
+      ],
+      "verify": {
+        "dataref": "sim/cockpit2/switches/beacon_on",
+        "value": {
+          "slot": "onoff",
+          "map": {
+            "on": 1,
+            "off": 0
+          }
+        }
+      },
+      "reply": "Beacon {onoff}",
+      "timeout": 8,
+      "_comment": "The Rotate's switches can take a few seconds to follow: wait longer."
+    },
+    "STROBES": {
+      "do": [
+        {
+          "if": {
+            "slot": "onoff",
+            "map": {
+              "on": 1,
+              "off": 0
+            },
+            "value": 1
+          },
+          "cmd": "sim/lights/strobe_lights_on"
+        },
+        {
+          "if": {
+            "slot": "onoff",
+            "map": {
+              "on": 1,
+              "off": 0
+            },
+            "value": 0
+          },
+          "cmd": "sim/lights/strobe_lights_off"
+        }
+      ],
+      "verify": {
+        "dataref": "sim/cockpit2/switches/strobe_lights_on",
+        "value": {
+          "slot": "onoff",
+          "map": {
+            "on": 1,
+            "off": 0
+          }
+        }
+      },
+      "reply": "Strobes {onoff}",
+      "timeout": 8,
+      "_comment": "The Rotate's switches can take a few seconds to follow: wait longer."
+    },
+    "LANDING_LIGHTS": {
+      "do": [
+        {
+          "if": {
+            "slot": "onoff",
+            "map": {
+              "on": 1,
+              "off": 0
+            },
+            "value": 1
+          },
+          "cmd": "sim/lights/landing_lights_on"
+        },
+        {
+          "if": {
+            "slot": "onoff",
+            "map": {
+              "on": 1,
+              "off": 0
+            },
+            "value": 0
+          },
+          "cmd": "sim/lights/landing_lights_off"
+        }
+      ],
+      "verify": {
+        "dataref": "sim/cockpit2/switches/landing_lights_on",
+        "value": {
+          "slot": "onoff",
+          "map": {
+            "on": 1,
+            "off": 0
+          }
+        }
+      },
+      "reply": "Landing lights {onoff}",
+      "timeout": 8,
+      "_comment": "The Rotate's switches can take a few seconds to follow: wait longer."
     }
   },
   "flows": [
@@ -152,5 +460,6 @@
         "before_taxi"
       ]
     }
-  ]
+  ],
+  "_comment_rotate": "Rotate switches from a public SmartCopilot config for the Rotate MD-11 (UNVERIFIED in this plugin). The Rotate drives the default parking brake and speedbrake datarefs from its own handles, so those are set here. If one fails, Log.txt shows '<ACTION> not confirmed: ...' with the values the aircraft showed."
 }
