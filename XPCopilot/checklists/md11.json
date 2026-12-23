@@ -1,52 +1,64 @@
 {
   "name": "MD-11 checklists",
-  "_comment": "Read by the First Officer. Answer by voice ('checked', 'set', or the response), or press Check. Items with a 'check' are verified in the aircraft. 'fo' items are answered by the F/O. Three engines.",
+  "_comment": "Rotate MD-11 / MD-11F normal checklists, in the order of Rotate's checklist document. Answer by voice ('checked', 'set', or the response), or press Check. Items with a 'check' are verified in the aircraft. 'fo' items are the F/O's (PM / F items, mostly the 'accomplish silently' ones). The items for systems in manual (Hyd Manual, Fuel Manual) are left out. Three engines.",
   "lists": [
     {
       "id": "before_start",
       "name": "Before start",
+      "_comment": "Rotate MD-11 normal checklist. 'Parking brake: set / released': set, or released for a pushback.",
       "items": [
         {
-          "c": "Flight deck door",
-          "r": "Closed and locked"
+          "c": "Aircraft log",
+          "r": "Reviewed"
         },
         {
-          "c": "Seat belt sign",
-          "r": "On",
-          "check": {
-            "dataref": "sim/cockpit2/switches/fasten_seat_belts",
-            "op": ">=",
-            "value": 1
-          },
-          "fix": {
-            "action": "SEATBELTS",
-            "slots": {
-              "onoff": "on"
-            }
-          }
+          "c": "Fuel quantity",
+          "r": "Checked"
         },
         {
-          "c": "FMS",
-          "r": "Set and checked"
+          "c": "Oxygen",
+          "r": "Checked"
         },
         {
-          "c": "Takeoff speeds",
-          "r": "Set",
-          "check": {
-            "var": "v1",
-            "op": ">",
-            "value": 0,
-            "unknown": false
-          },
-          "hint": "V speeds are not entered in the FMS"
+          "c": "IRS",
+          "r": "Nav"
         },
         {
-          "c": "Takeoff data",
+          "c": "Altimeters",
           "r": "Set"
         },
         {
-          "c": "Briefing",
-          "r": "Completed"
+          "c": "Status page",
+          "r": "Checked"
+        },
+        {
+          "c": "Takeoff warning",
+          "r": "Checked"
+        },
+        {
+          "c": "Radar",
+          "r": "Checked"
+        },
+        {
+          "c": "Custom forms",
+          "r": "On board",
+          "fo": true
+        },
+        {
+          "c": "Aux pump",
+          "r": "On"
+        },
+        {
+          "c": "Parking brake",
+          "r": "Set or released"
+        },
+        {
+          "c": "Windows",
+          "r": "Closed and locked"
+        },
+        {
+          "c": "Doors",
+          "r": "Closed"
         },
         {
           "c": "Beacon",
@@ -55,7 +67,6 @@
             "dataref": "sim/cockpit2/switches/beacon_on",
             "value": 1
           },
-          "fo": true,
           "fix": {
             "action": "BEACON",
             "slots": {
@@ -64,16 +75,8 @@
           }
         },
         {
-          "c": "Parking brake",
-          "r": "Set",
-          "check": {
-            "dataref": "sim/cockpit2/controls/parking_brake_ratio",
-            "op": ">=",
-            "value": 0.9
-          },
-          "fix": {
-            "action": "PARK_BRAKE_SET"
-          }
+          "c": "Ignition",
+          "r": "A or B"
         }
       ]
     },
@@ -82,131 +85,45 @@
       "name": "After start",
       "items": [
         {
-          "c": "APU",
-          "r": "As required"
-        },
-        {
           "c": "Anti ice",
           "r": "As required"
         },
         {
-          "c": "Ground equipment",
-          "r": "Clear"
-        },
-        {
-          "c": "Flight controls",
-          "r": "Checked"
+          "c": "APU and APU air",
+          "r": "Off",
+          "fo": true,
+          "check": {
+            "dataref": "sim/cockpit2/electrical/APU_running",
+            "value": 0
+          },
+          "fix": {
+            "action": "APU_OFF"
+          }
         }
-      ],
-      "spoken": [
-        "after start"
       ]
     },
     {
       "id": "before_takeoff",
       "name": "Before takeoff",
-      "items": [
-        {
-          "c": "Flaps and slats",
-          "r": "Set",
-          "check": {
-            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
-            "op": ">",
-            "value": 0.05
-          },
-          "fo": true
-        },
-        {
-          "c": "Stabilizer trim",
-          "r": "Set"
-        },
-        {
-          "c": "Spoilers",
-          "r": "Armed"
-        },
-        {
-          "c": "Takeoff runway",
-          "r": "Confirmed"
-        }
-      ],
       "spoken": [
         "before takeoff",
         "before take off"
-      ]
-    },
-    {
-      "id": "after_takeoff",
-      "name": "After takeoff",
+      ],
       "items": [
         {
-          "c": "Landing gear",
-          "r": "Up",
-          "check": {
-            "dataref": "sim/cockpit2/controls/gear_handle_down",
-            "value": 0
-          },
-          "fo": true
-        },
-        {
-          "c": "Flaps and slats",
-          "r": "Retracted",
+          "c": "Flaps",
+          "r": "Set",
+          "fo": true,
           "check": {
             "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
-            "op": "<",
-            "value": 0.05
-          },
-          "fo": true
-        },
-        {
-          "c": "Altimeters",
-          "r": "Set"
-        }
-      ],
-      "spoken": [
-        "after takeoff",
-        "after take off",
-        "climb"
-      ]
-    },
-    {
-      "id": "approach",
-      "name": "Approach",
-      "items": [
-        {
-          "c": "Approach briefing",
-          "r": "Completed"
-        },
-        {
-          "c": "Landing data",
-          "r": "Set",
-          "check": {
-            "var": "mins",
             "op": ">",
-            "value": 0,
-            "unknown": false
+            "value": 0.05
           }
         },
         {
-          "c": "Altimeters",
-          "r": "Set"
-        },
-        {
-          "c": "Autobrake",
-          "r": "Set"
-        }
-      ],
-      "spoken": [
-        "descent",
-        "approach"
-      ]
-    },
-    {
-      "id": "landing",
-      "name": "Landing",
-      "items": [
-        {
           "c": "Spoilers",
           "r": "Armed",
+          "fo": true,
           "check": {
             "any": [
               {
@@ -221,29 +138,271 @@
               }
             ]
           },
-          "fo": true,
           "fix": {
             "action": "SPOILERS_ARM"
           }
         },
         {
-          "c": "Landing gear",
-          "r": "Down, three green",
+          "c": "Flight controls",
+          "r": "Checked",
           "check": {
-            "dataref": "sim/cockpit2/controls/gear_handle_down",
+            "var": "fctl",
+            "value": 1,
+            "unknown": false
+          },
+          "hint": "Flight control check not done yet: say flight control check, then move the stick and the rudder to the stops"
+        },
+        {
+          "c": "Trim",
+          "r": "Zero, zero, set"
+        },
+        {
+          "c": "Briefing",
+          "r": "Complete"
+        },
+        {
+          "c": "Seat belts",
+          "r": "Fastened"
+        },
+        {
+          "c": "V speeds",
+          "r": "Checked",
+          "check": {
+            "var": "v1",
+            "op": ">",
+            "value": 0,
+            "unknown": false
+          },
+          "hint": "V speeds are not entered in the FMS"
+        },
+        {
+          "c": "Radar",
+          "r": "As required"
+        },
+        {
+          "c": "EAD",
+          "r": "Checked"
+        },
+        {
+          "c": "FCP",
+          "r": "Set"
+        },
+        {
+          "c": "Lights",
+          "r": "On",
+          "fo": true,
+          "check": {
+            "dataref": "sim/cockpit2/switches/landing_lights_on",
             "value": 1
           },
-          "fo": true
+          "fix": {
+            "action": "LANDING_LIGHTS",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "after_takeoff",
+      "name": "After takeoff",
+      "spoken": [
+        "after takeoff",
+        "after take off",
+        "climb"
+      ],
+      "items": [
+        {
+          "c": "Gear",
+          "r": "Up and lights out",
+          "fo": true,
+          "check": {
+            "dataref": "sim/cockpit2/controls/gear_handle_down",
+            "value": 0
+          }
         },
         {
           "c": "Flaps and slats",
+          "r": "Up and retracted",
+          "fo": true,
+          "check": {
+            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+            "op": "<",
+            "value": 0.05
+          }
+        },
+        {
+          "c": "Spoilers",
+          "r": "Disarmed",
+          "fo": true,
+          "check": {
+            "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+            "op": ">=",
+            "value": 0
+          },
+          "fix": {
+            "action": "SPOILERS_DISARM"
+          }
+        },
+        {
+          "c": "Auto brakes",
+          "r": "Off",
+          "fo": true
+        },
+        {
+          "c": "Flap takeoff select",
+          "r": "Stop",
+          "fo": true
+        },
+        {
+          "c": "EAD",
+          "r": "Checked",
+          "fo": true
+        },
+        {
+          "c": "Altimeters",
+          "r": "Set"
+        }
+      ]
+    },
+    {
+      "id": "in_range",
+      "name": "In range",
+      "spoken": [
+        "in range",
+        "descent"
+      ],
+      "_comment": "Offered at ten thousand feet on the descent.",
+      "items": [
+        {
+          "c": "Altimeters",
+          "r": "Set"
+        },
+        {
+          "c": "Windshield anti ice",
+          "r": "On",
+          "fo": true
+        },
+        {
+          "c": "Seat belt sign",
+          "r": "On",
+          "fo": true,
+          "check": {
+            "dataref": "sim/cockpit2/switches/fasten_seat_belts",
+            "op": ">=",
+            "value": 1
+          },
+          "fix": {
+            "action": "SEATBELTS",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        },
+        {
+          "c": "Wing and runway lights",
+          "r": "On",
+          "fo": true
+        },
+        {
+          "c": "Status page",
+          "r": "Checked",
+          "fo": true
+        },
+        {
+          "c": "Seat belts",
+          "r": "Fastened"
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "name": "Approach",
+      "items": [
+        {
+          "c": "Briefing",
+          "r": "Complete"
+        },
+        {
+          "c": "Altimeters",
+          "r": "Set"
+        },
+        {
+          "c": "Minimums",
           "r": "Set",
+          "check": {
+            "var": "mins",
+            "op": ">",
+            "value": 0,
+            "unknown": false
+          }
+        },
+        {
+          "c": "Navaids",
+          "r": "Checked",
+          "fo": true
+        }
+      ]
+    },
+    {
+      "id": "landing",
+      "name": "Before landing",
+      "spoken": [
+        "before landing",
+        "landing"
+      ],
+      "items": [
+        {
+          "c": "Lights",
+          "r": "As required",
+          "fo": true
+        },
+        {
+          "c": "Spoilers",
+          "r": "Armed",
+          "fo": true,
+          "check": {
+            "any": [
+              {
+                "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+                "op": "<",
+                "value": -0.4
+              },
+              {
+                "dataref": "laminar/B738/flt_ctrls/speedbrake_lever",
+                "op": ">",
+                "value": 0.05
+              }
+            ]
+          },
+          "fix": {
+            "action": "SPOILERS_ARM"
+          }
+        },
+        {
+          "c": "Autobrakes",
+          "r": "Set",
+          "fo": true
+        },
+        {
+          "c": "Gear",
+          "r": "Down, in, three green",
+          "fo": true,
+          "check": {
+            "dataref": "sim/cockpit2/controls/gear_handle_down",
+            "value": 1
+          }
+        },
+        {
+          "c": "Flaps",
+          "r": "Set",
+          "fo": true,
           "check": {
             "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
             "op": ">",
             "value": 0.05
-          },
-          "fo": true
+          }
         }
       ]
     },
@@ -252,57 +411,129 @@
       "name": "After landing",
       "items": [
         {
-          "c": "Spoilers",
-          "r": "Retracted"
+          "c": "APU",
+          "r": "As required",
+          "fo": true
+        },
+        {
+          "c": "Lights",
+          "r": "As required",
+          "fo": true
+        },
+        {
+          "c": "Stab trim",
+          "r": "Set",
+          "fo": true
         },
         {
           "c": "Flaps and slats",
-          "r": "Retracted",
+          "r": "Up and retracted",
+          "fo": true,
           "check": {
             "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
             "op": "<",
             "value": 0.05
-          },
+          }
+        },
+        {
+          "c": "Autobrakes",
+          "r": "Off",
           "fo": true
         },
         {
-          "c": "Strobe lights",
-          "r": "Off",
+          "c": "Spoilers",
+          "r": "Retracted",
+          "fo": true,
           "check": {
-            "dataref": "sim/cockpit2/switches/strobe_lights_on",
+            "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+            "op": ">=",
             "value": 0
           },
+          "fix": {
+            "action": "SPOILERS_DISARM"
+          }
+        },
+        {
+          "c": "Radar",
+          "r": "Off",
           "fo": true,
           "fix": {
-            "action": "STROBES",
+            "action": "WX_RADAR",
             "slots": {
               "onoff": "off"
             }
           }
         },
         {
-          "c": "APU",
-          "r": "As required"
+          "c": "Oxygen",
+          "r": "Checked",
+          "fo": true
         }
-      ],
-      "spoken": [
-        "after landing"
       ]
     },
     {
-      "id": "parking",
-      "name": "Parking",
+      "id": "shutdown",
+      "name": "Shutdown",
+      "spoken": [
+        "shutdown",
+        "shut down",
+        "parking"
+      ],
       "items": [
         {
-          "c": "Parking brake",
-          "r": "Set",
+          "c": "IRS",
+          "r": "Off"
+        },
+        {
+          "c": "Emergency power",
+          "r": "Off"
+        },
+        {
+          "c": "Anti ice",
+          "r": "Off"
+        },
+        {
+          "c": "Windshield anti ice",
+          "r": "Off"
+        },
+        {
+          "c": "Defog",
+          "r": "Off"
+        },
+        {
+          "c": "Ignition override",
+          "r": "Off"
+        },
+        {
+          "c": "Emergency lights",
+          "r": "Off"
+        },
+        {
+          "c": "Seat belt sign",
+          "r": "Off",
           "check": {
-            "dataref": "sim/cockpit2/controls/parking_brake_ratio",
-            "op": ">=",
-            "value": 0.9
+            "dataref": "sim/cockpit2/switches/fasten_seat_belts",
+            "value": 0
           },
           "fix": {
-            "action": "PARK_BRAKE_SET"
+            "action": "SEATBELTS",
+            "slots": {
+              "onoff": "off"
+            }
+          }
+        },
+        {
+          "c": "Beacon",
+          "r": "Off",
+          "check": {
+            "dataref": "sim/cockpit2/switches/beacon_on",
+            "value": 0
+          },
+          "fix": {
+            "action": "BEACON",
+            "slots": {
+              "onoff": "off"
+            }
           }
         },
         {
@@ -329,29 +560,13 @@
           }
         },
         {
-          "c": "Seat belt sign",
+          "c": "Status page",
           "r": "Off"
         },
         {
-          "c": "Beacon",
-          "r": "Off",
-          "check": {
-            "dataref": "sim/cockpit2/switches/beacon_on",
-            "value": 0
-          },
-          "fo": true,
-          "fix": {
-            "action": "BEACON",
-            "slots": {
-              "onoff": "off"
-            }
-          }
+          "c": "Debrief",
+          "r": "Complete"
         }
-      ],
-      "spoken": [
-        "parking",
-        "shutdown",
-        "shut down"
       ]
     }
   ]

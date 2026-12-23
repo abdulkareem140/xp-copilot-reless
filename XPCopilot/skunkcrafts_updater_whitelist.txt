@@ -1,5 +1,5 @@
 LICENSE|896953970
-README.md|1867711631
+README.md|1040339753
 THIRD_PARTY_NOTICES.md|399643782
 phrases.json|3642615347
 checklists/a320.json|146827395
@@ -9,7 +9,7 @@ checklists/b777.json|3988312356
 checklists/da62.json|843987473
 checklists/emergency.json|3527056401
 checklists/generic.json|2843413402
-checklists/md11.json|4246754199
+checklists/md11.json|4229340639
 models/README.txt|423301830
 models/vosk-model-small-en-us-0.15/README|469753142
 models/vosk-model-small-en-us-0.15/am/final.mdl|2735472623
@@ -400,7 +400,7 @@ piper/voices/en_US-kristin-medium.MODEL_CARD.txt|740126018
 piper/voices/en_US-kristin-medium.onnx|1532016571
 piper/voices/en_US-kristin-medium.onnx.json|3535757914
 piper/voices/voices.json|4154897651
-profiles/_generic.json|4108158353
+profiles/_generic.json|938964338
 profiles/b747_8.json|542485216
 profiles/da62.json|3000935490
 profiles/ff_777.json|4212670172
@@ -408,7 +408,7 @@ profiles/rotate_md11.json|3122350224
 profiles/toliss_a32x.json|3234867493
 profiles/zibo_737.json|2404188155
 sounds/README.txt|2065824628
-win_x64/XPCopilot.xpl|1751546108
+win_x64/XPCopilot.xpl|55826311
 win_x64/libgcc_s_seh-1.dll|4262413580
 win_x64/libstdc++-6.dll|2858287396
 win_x64/libvosk.dll|1864734012

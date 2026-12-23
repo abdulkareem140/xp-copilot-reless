@@ -1599,7 +1599,7 @@
                       },
               "say": "Ten thousand",
               "steps": [{"action": "LANDING_LIGHTS", "slots": {"onoff": "on"}}],
-              "checklist": ["approach"],
+              "checklist": ["in_range", "approach"],
               "after_go_around": false,
               "ask_text": "Landing lights on?"
             },
