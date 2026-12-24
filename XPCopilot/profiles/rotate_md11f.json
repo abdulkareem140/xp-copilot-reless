@@ -1,0 +1,21 @@
+{
+  "name": "Rotate MD-11F freighter",
+  "inherits": "rotate_md11",
+  "_comment": "The MD-11F: everything from rotate_md11, but no cabin crew (no cabin calls).",
+  "cabin_crew": false,
+  "match": [
+    {
+      "path_contains": [
+        "MD-11F"
+      ],
+      "icao": [
+        "MD11"
+      ]
+    },
+    {
+      "path_contains": [
+        "Rotate-MD-11F"
+      ]
+    }
+  ]
+}

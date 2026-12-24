@@ -1,0 +1,114 @@
+{
+  "name": "FlightFactor Boeing 757",
+  "inherits": "_generic",
+  "checklists": "b757",
+  "_comment": "FlightFactor 757 v2 (PW and RR). Most controls answer X-Plane's own commands; the checklist checks read the 757's own switches. UNVERIFIED in this plugin: Log.txt lists anything this aircraft does not have.",
+  "match": [
+    {
+      "author_contains": [
+        "FlightFactor",
+        "VMAX",
+        "VMax",
+        "Flight Factor"
+      ],
+      "path_contains": [
+        "757"
+      ]
+    },
+    {
+      "path_contains": [
+        "FF757",
+        "757v2",
+        "757 v2",
+        "Boeing 757 FlightFactor"
+      ]
+    },
+    {
+      "icao": [
+        "B752",
+        "B753"
+      ]
+    }
+  ],
+  "go_around_flaps": {
+    "thirty": "twenty",
+    "twenty five": "twenty"
+  },
+  "actions": {
+    "FLAPS": {
+      "_comment": "757 lever: UP 1 5 15 20 25 30, seven detents (UNVERIFIED spacing, assumed even). 757-200 placard speeds.",
+      "require": [
+        {
+          "dataref": "sim/flightmodel/position/indicated_airspeed",
+          "op": "<=",
+          "value": {
+            "slot": "flaps",
+            "map": {
+              "zero": 999,
+              "one": 250,
+              "five": 230,
+              "fifteen": 210,
+              "twenty": 195,
+              "twenty five": 190,
+              "thirty": 162
+            }
+          },
+          "fail": "Unable, speed too high for flaps {flaps}"
+        }
+      ],
+      "do": [
+        {
+          "step_to": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+          "target": {
+            "slot": "flaps",
+            "map": {
+              "zero": 0.0,
+              "one": 0.1667,
+              "five": 0.3333,
+              "fifteen": 0.5,
+              "twenty": 0.6667,
+              "twenty five": 0.8333,
+              "thirty": 1.0
+            }
+          },
+          "inc_cmd": "sim/flight_controls/flaps_down",
+          "dec_cmd": "sim/flight_controls/flaps_up",
+          "tolerance": 0.04
+        }
+      ],
+      "verify": {
+        "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+        "op": "==",
+        "tolerance": 0.04,
+        "value": {
+          "slot": "flaps",
+          "map": {
+            "zero": 0.0,
+            "one": 0.1667,
+            "five": 0.3333,
+            "fifteen": 0.5,
+            "twenty": 0.6667,
+            "twenty five": 0.8333,
+            "thirty": 1.0
+          }
+        }
+      },
+      "reply": "Flaps {flaps}",
+      "reply_airborne": "Speed checked, flaps {flaps}"
+    },
+    "SPOILERS_ARM": {
+      "do": [
+        {
+          "set": "sim/cockpit2/controls/speedbrake_ratio",
+          "value": -0.5
+        }
+      ],
+      "verify": {
+        "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+        "op": "<",
+        "value": -0.4
+      },
+      "reply": "Speedbrake armed"
+    }
+  }
+}

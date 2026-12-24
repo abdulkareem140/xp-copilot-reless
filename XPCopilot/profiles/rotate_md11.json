@@ -91,7 +91,8 @@
         }
       },
       "reply": "Flaps {flaps}",
-      "reply_airborne": "Speed checked, flaps {flaps}"
+      "reply_airborne": "Speed checked, flaps {flaps}",
+      "fail_reply": "Unable. MD-11 flaps are fifteen, twenty, twenty five, twenty eight, thirty five and fifty"
     },
     "SPOILERS_ARM": {
       "_comment": "MD-11: the speedbrake handle is pulled up to arm the auto ground spoilers.",
@@ -377,6 +378,7 @@
       "_comment": "The Rotate's switches can take a few seconds to follow: wait longer."
     },
     "LANDING_LIGHTS": {
+      "_comment": "MD-11 landing light switches L and R: RETRACT, OFF (extended), ON. X-Plane's landing light commands do not move them, so the Rotate's own switch commands are used: two clicks up for on, two down (retract) for off. UNVERIFIED direction: if it fails, Log.txt says 'LANDING_LIGHTS not confirmed'.",
       "do": [
         {
           "if": {
@@ -387,7 +389,74 @@
             },
             "value": 1
           },
-          "cmd": "sim/lights/landing_lights_on"
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls_c/ldg_l_lts_up"
+            },
+            {
+              "cmd": "sim/lights/landing_lights_on"
+            }
+          ]
+        },
+        {
+          "if": {
+            "slot": "onoff",
+            "map": {
+              "on": 1,
+              "off": 0
+            },
+            "value": 1
+          },
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls_c/ldg_r_lts_up"
+            },
+            {
+              "cmd": "sim/lights/landing_lights_on"
+            }
+          ]
+        },
+        {
+          "wait": 0.4
+        },
+        {
+          "if": {
+            "slot": "onoff",
+            "map": {
+              "on": 1,
+              "off": 0
+            },
+            "value": 1
+          },
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls_c/ldg_l_lts_up"
+            },
+            {
+              "cmd": "sim/lights/landing_lights_on"
+            }
+          ]
+        },
+        {
+          "if": {
+            "slot": "onoff",
+            "map": {
+              "on": 1,
+              "off": 0
+            },
+            "value": 1
+          },
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls_c/ldg_r_lts_up"
+            },
+            {
+              "cmd": "sim/lights/landing_lights_on"
+            }
+          ]
+        },
+        {
+          "wait": 0.4
         },
         {
           "if": {
@@ -398,7 +467,74 @@
             },
             "value": 0
           },
-          "cmd": "sim/lights/landing_lights_off"
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls_c/ldg_l_lts_dn"
+            },
+            {
+              "cmd": "sim/lights/landing_lights_off"
+            }
+          ]
+        },
+        {
+          "if": {
+            "slot": "onoff",
+            "map": {
+              "on": 1,
+              "off": 0
+            },
+            "value": 0
+          },
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls_c/ldg_r_lts_dn"
+            },
+            {
+              "cmd": "sim/lights/landing_lights_off"
+            }
+          ]
+        },
+        {
+          "wait": 0.4
+        },
+        {
+          "if": {
+            "slot": "onoff",
+            "map": {
+              "on": 1,
+              "off": 0
+            },
+            "value": 0
+          },
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls_c/ldg_l_lts_dn"
+            },
+            {
+              "cmd": "sim/lights/landing_lights_off"
+            }
+          ]
+        },
+        {
+          "if": {
+            "slot": "onoff",
+            "map": {
+              "on": 1,
+              "off": 0
+            },
+            "value": 0
+          },
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls_c/ldg_r_lts_dn"
+            },
+            {
+              "cmd": "sim/lights/landing_lights_off"
+            }
+          ]
+        },
+        {
+          "wait": 0.4
         }
       ],
       "verify": {
@@ -411,9 +547,82 @@
           }
         }
       },
-      "reply": "Landing lights {onoff}",
       "timeout": 8,
-      "_comment": "The Rotate's switches can take a few seconds to follow: wait longer."
+      "reply": "Landing lights {onoff}"
+    },
+    "TAXI_LIGHT": {
+      "_comment": "MD-11 nose light switch: OFF, TAXI, T.O. X-Plane's taxi light command does not move it: one click up for taxi, two down for off. UNVERIFIED direction.",
+      "do": [
+        {
+          "if": {
+            "slot": "onoff",
+            "map": {
+              "on": 1,
+              "off": 0
+            },
+            "value": 1
+          },
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls_c/nose_lts_up"
+            },
+            {
+              "cmd": "sim/lights/taxi_lights_on"
+            }
+          ]
+        },
+        {
+          "if": {
+            "slot": "onoff",
+            "map": {
+              "on": 1,
+              "off": 0
+            },
+            "value": 0
+          },
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls_c/nose_lts_dn"
+            },
+            {
+              "cmd": "sim/lights/taxi_lights_off"
+            }
+          ]
+        },
+        {
+          "wait": 0.4
+        },
+        {
+          "if": {
+            "slot": "onoff",
+            "map": {
+              "on": 1,
+              "off": 0
+            },
+            "value": 0
+          },
+          "try": [
+            {
+              "cmd": "Rotate/aircraft/controls_c/nose_lts_dn"
+            },
+            {
+              "cmd": "sim/lights/taxi_lights_off"
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "dataref": "sim/cockpit2/switches/taxi_light_on",
+        "value": {
+          "slot": "onoff",
+          "map": {
+            "on": 1,
+            "off": 0
+          }
+        }
+      },
+      "timeout": 8,
+      "reply": "Taxi light {onoff}"
     }
   },
   "flows": [

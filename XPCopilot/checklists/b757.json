@@ -1,0 +1,622 @@
+{
+  "name": "Boeing 757 checklists",
+  "_comment": "FlightFactor 757 (PW and RR, passenger and freighter): Boeing 757 normal checklist. The aircraft checks use the 757's own switch names from its checklist files, given by the owner; X-Plane's default names where it uses them. Answer by voice or press Check. 'fo' items are the F/O's.",
+  "lists": [
+    {
+      "id": "preflight",
+      "name": "Preflight",
+      "spoken": [
+        "preflight",
+        "pre flight"
+      ],
+      "items": [
+        {
+          "c": "Oxygen",
+          "r": "Tested, one hundred percent"
+        },
+        {
+          "c": "Pressurization mode selector",
+          "r": "Auto",
+          "check": {
+            "dataref": "1-sim/press/modeSelector",
+            "op": "<",
+            "value": 2
+          }
+        },
+        {
+          "c": "Flight instruments",
+          "r": "Heading, altimeter"
+        },
+        {
+          "c": "Parking brake",
+          "r": "Set",
+          "check": {
+            "dataref": "sim/cockpit2/controls/parking_brake_ratio",
+            "op": ">=",
+            "value": 0.9
+          },
+          "fix": {
+            "action": "PARK_BRAKE_SET"
+          }
+        },
+        {
+          "c": "Fuel control switches",
+          "r": "Cutoff",
+          "check": {
+            "all": [
+              {
+                "dataref": "1-sim/fuel/fuelCutOffLeft",
+                "value": 0
+              },
+              {
+                "dataref": "1-sim/fuel/fuelCutOffRight",
+                "value": 0
+              }
+            ]
+          }
+        },
+        {
+          "c": "Gear pins",
+          "r": "Removed"
+        }
+      ]
+    },
+    {
+      "id": "before_start",
+      "name": "Before start",
+      "items": [
+        {
+          "c": "Fuel",
+          "r": "Checked"
+        },
+        {
+          "c": "Passenger signs",
+          "r": "Set",
+          "check": {
+            "dataref": "sim/cockpit2/switches/fasten_seat_belts",
+            "op": ">=",
+            "value": 1
+          },
+          "fix": {
+            "action": "SEATBELTS",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        },
+        {
+          "c": "Windows",
+          "r": "Locked"
+        },
+        {
+          "c": "MCP",
+          "r": "V2, heading, altitude set"
+        },
+        {
+          "c": "Takeoff thrust",
+          "r": "Checked"
+        },
+        {
+          "c": "Takeoff speeds",
+          "r": "V1, VR, V2 set",
+          "check": {
+            "var": "v1",
+            "op": ">",
+            "value": 0,
+            "unknown": false
+          },
+          "hint": "V speeds are not entered in the FMS"
+        },
+        {
+          "c": "CDU preflight",
+          "r": "Completed",
+          "check": {
+            "dataref": "757Avionics/fmc_preflight_done",
+            "value": 1
+          }
+        },
+        {
+          "c": "Rudder and aileron trim",
+          "r": "Zero",
+          "check": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "dataref": "sim/flightmodel2/controls/rudder_trim",
+                    "op": ">=",
+                    "value": -0.02
+                  },
+                  {
+                    "dataref": "sim/flightmodel2/controls/rudder_trim",
+                    "op": "<=",
+                    "value": 0.02
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "dataref": "sim/flightmodel2/controls/aileron_trim",
+                    "op": ">=",
+                    "value": -0.02
+                  },
+                  {
+                    "dataref": "sim/flightmodel2/controls/aileron_trim",
+                    "op": "<=",
+                    "value": 0.02
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "c": "Taxi and takeoff briefing",
+          "r": "Completed"
+        },
+        {
+          "c": "Flight deck door",
+          "r": "Closed and locked",
+          "check": {
+            "dataref": "1-sim/cockpitDoor/switch",
+            "value": 1
+          }
+        },
+        {
+          "c": "Anti collision light",
+          "r": "On",
+          "fo": true,
+          "check": {
+            "any": [
+              {
+                "dataref": "anim/44/button",
+                "value": 1
+              },
+              {
+                "dataref": "sim/cockpit2/switches/beacon_on",
+                "value": 1
+              }
+            ]
+          },
+          "fix": {
+            "action": "BEACON",
+            "slots": {
+              "onoff": "on"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "before_taxi",
+      "name": "Before taxi",
+      "spoken": [
+        "before taxi"
+      ],
+      "items": [
+        {
+          "c": "Anti ice",
+          "r": "As required"
+        },
+        {
+          "c": "Isolation switch",
+          "r": "Off",
+          "check": {
+            "dataref": "anim/59/button",
+            "value": 0
+          }
+        },
+        {
+          "c": "Recall",
+          "r": "Checked"
+        },
+        {
+          "c": "Autobrake",
+          "r": "RTO",
+          "check": {
+            "dataref": "anim/rhotery/25",
+            "value": -1
+          }
+        },
+        {
+          "c": "Ground equipment",
+          "r": "Clear"
+        },
+        {
+          "c": "Runway turnoff lights",
+          "r": "On",
+          "fo": true,
+          "check": {
+            "all": [
+              {
+                "dataref": "1-sim/lights/runwayL/switch",
+                "value": 1
+              },
+              {
+                "dataref": "1-sim/lights/runwayR/switch",
+                "value": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "before_takeoff",
+      "name": "Before takeoff",
+      "spoken": [
+        "before takeoff",
+        "before take off"
+      ],
+      "items": [
+        {
+          "c": "Takeoff briefing",
+          "r": "Reviewed"
+        },
+        {
+          "c": "Packs",
+          "r": "Set",
+          "check": {
+            "all": [
+              {
+                "dataref": "1-sim/cond/leftPackSelector",
+                "op": "<",
+                "value": 2
+              },
+              {
+                "dataref": "1-sim/cond/rightPackSelector",
+                "op": "<",
+                "value": 2
+              }
+            ]
+          }
+        },
+        {
+          "c": "Flaps",
+          "r": "Set",
+          "fo": true,
+          "check": {
+            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+            "op": ">",
+            "value": 0.05
+          }
+        },
+        {
+          "c": "Stabilizer trim",
+          "r": "Set"
+        },
+        {
+          "c": "Flight controls",
+          "r": "Checked",
+          "check": {
+            "var": "fctl",
+            "value": 1,
+            "unknown": false
+          },
+          "hint": "Flight control check not done yet: say flight control check, then move the yoke and the rudder to the stops"
+        },
+        {
+          "c": "Cabin",
+          "r": "Secured"
+        },
+        {
+          "c": "Runway turnoff lights",
+          "r": "Off",
+          "fo": true,
+          "check": {
+            "all": [
+              {
+                "dataref": "1-sim/lights/runwayL/switch",
+                "value": 0
+              },
+              {
+                "dataref": "1-sim/lights/runwayR/switch",
+                "value": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "after_takeoff",
+      "name": "After takeoff",
+      "spoken": [
+        "after takeoff",
+        "after take off"
+      ],
+      "items": [
+        {
+          "c": "Packs",
+          "r": "Auto",
+          "fo": true,
+          "check": {
+            "all": [
+              {
+                "dataref": "1-sim/cond/leftPackSelector",
+                "value": 1
+              },
+              {
+                "dataref": "1-sim/cond/rightPackSelector",
+                "value": 1
+              }
+            ]
+          }
+        },
+        {
+          "c": "Landing gear",
+          "r": "Up and off",
+          "fo": true,
+          "check": {
+            "dataref": "sim/cockpit2/controls/gear_handle_down",
+            "value": 0
+          }
+        },
+        {
+          "c": "Flaps",
+          "r": "Up, no lights",
+          "fo": true,
+          "check": {
+            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+            "op": "<",
+            "value": 0.05
+          }
+        },
+        {
+          "c": "Altimeters",
+          "r": "Set"
+        }
+      ]
+    },
+    {
+      "id": "descent",
+      "name": "Descent",
+      "spoken": [
+        "descent"
+      ],
+      "items": [
+        {
+          "c": "Pressurization",
+          "r": "Landing altitude set"
+        },
+        {
+          "c": "Recall",
+          "r": "Checked"
+        },
+        {
+          "c": "Autobrake",
+          "r": "Set"
+        },
+        {
+          "c": "Landing data",
+          "r": "VREF and minimums set",
+          "check": {
+            "var": "mins",
+            "op": ">",
+            "value": 0,
+            "unknown": false
+          }
+        },
+        {
+          "c": "Approach briefing",
+          "r": "Completed"
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "name": "Approach",
+      "items": [
+        {
+          "c": "Altimeters",
+          "r": "Set"
+        },
+        {
+          "c": "Nav aids",
+          "r": "Set",
+          "fo": true
+        }
+      ]
+    },
+    {
+      "id": "landing",
+      "name": "Landing",
+      "items": [
+        {
+          "c": "Cabin",
+          "r": "Secured"
+        },
+        {
+          "c": "Speedbrake",
+          "r": "Armed",
+          "fo": true,
+          "check": {
+            "dataref": "sim/cockpit2/controls/speedbrake_ratio",
+            "op": "<",
+            "value": -0.1
+          },
+          "fix": {
+            "action": "SPOILERS_ARM"
+          }
+        },
+        {
+          "c": "Landing gear",
+          "r": "Down",
+          "fo": true,
+          "check": {
+            "dataref": "sim/cockpit2/controls/gear_handle_down",
+            "value": 1
+          }
+        },
+        {
+          "c": "Flaps",
+          "r": "Set, green light",
+          "fo": true,
+          "check": {
+            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+            "op": ">",
+            "value": 0.05
+          }
+        }
+      ]
+    },
+    {
+      "id": "shutdown",
+      "name": "Shutdown",
+      "spoken": [
+        "shutdown",
+        "shut down"
+      ],
+      "items": [
+        {
+          "c": "Hydraulic panel",
+          "r": "Set"
+        },
+        {
+          "c": "Fuel pumps",
+          "r": "Off"
+        },
+        {
+          "c": "Flaps",
+          "r": "Up",
+          "fo": true,
+          "check": {
+            "dataref": "sim/cockpit2/controls/flap_handle_request_ratio|sim/cockpit2/controls/flap_ratio",
+            "op": "<",
+            "value": 0.05
+          }
+        },
+        {
+          "c": "Parking brake",
+          "r": "Set",
+          "check": {
+            "dataref": "sim/cockpit2/controls/parking_brake_ratio",
+            "op": ">=",
+            "value": 0.9
+          },
+          "fix": {
+            "action": "PARK_BRAKE_SET"
+          }
+        },
+        {
+          "c": "Fuel control switches",
+          "r": "Cutoff",
+          "check": {
+            "all": [
+              {
+                "dataref": "1-sim/fuel/fuelCutOffLeft",
+                "value": 0
+              },
+              {
+                "dataref": "1-sim/fuel/fuelCutOffRight",
+                "value": 0
+              }
+            ]
+          }
+        },
+        {
+          "c": "Weather radar",
+          "r": "Off",
+          "fo": true
+        }
+      ]
+    },
+    {
+      "id": "secure",
+      "name": "Secure",
+      "spoken": [
+        "secure",
+        "secure the aircraft",
+        "securing"
+      ],
+      "items": [
+        {
+          "c": "IRSs",
+          "r": "Off"
+        },
+        {
+          "c": "Emergency lights",
+          "r": "Off",
+          "check": {
+            "dataref": "1-sim/emer/lights",
+            "value": 0
+          }
+        },
+        {
+          "c": "Window heat",
+          "r": "Off",
+          "check": {
+            "all": [
+              {
+                "dataref": "anim/47/button",
+                "value": 0
+              },
+              {
+                "dataref": "anim/48/button",
+                "value": 0
+              },
+              {
+                "dataref": "anim/49/button",
+                "value": 0
+              },
+              {
+                "dataref": "anim/50/button",
+                "value": 0
+              }
+            ]
+          }
+        },
+        {
+          "c": "Packs",
+          "r": "Off",
+          "check": {
+            "all": [
+              {
+                "dataref": "1-sim/cond/leftPackSelector",
+                "value": 0
+              },
+              {
+                "dataref": "1-sim/cond/rightPackSelector",
+                "value": 0
+              }
+            ]
+          }
+        },
+        {
+          "c": "External power",
+          "r": "As required"
+        },
+        {
+          "c": "APU",
+          "r": "Off",
+          "check": {
+            "dataref": "sim/cockpit/engine/APU_N1",
+            "op": "<",
+            "value": 5
+          }
+        },
+        {
+          "c": "Standby power selector",
+          "r": "Off",
+          "check": {
+            "dataref": "1-sim/electrical/stbyPowerSelector",
+            "value": 0
+          }
+        },
+        {
+          "c": "Battery",
+          "r": "Off",
+          "check": {
+            "dataref": "anim/14/button",
+            "value": 0
+          }
+        },
+        {
+          "c": "Ground service bus",
+          "r": "Checked"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "FlightFactor Boeing 757 freighter",
+  "inherits": "ff_757",
+  "_comment": "The 757 freighter: everything from ff_757, no cabin crew. UNVERIFIED folder names.",
+  "cabin_crew": false,
+  "match": [
+    {
+      "author_contains": [
+        "FlightFactor",
+        "VMAX",
+        "VMax",
+        "Flight Factor"
+      ],
+      "path_contains": [
+        "757F",
+        "757-200F",
+        "757PF",
+        "757-200PF",
+        "Freighter",
+        "freighter"
+      ],
+      "icao": [
+        "B752"
+      ]
+    },
+    {
+      "path_contains": [
+        "757-200F",
+        "757-200PF",
+        "757PF"
+      ],
+      "icao": [
+        "B752"
+      ]
+    }
+  ]
+}
