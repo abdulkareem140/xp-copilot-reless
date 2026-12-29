@@ -3,6 +3,8 @@
 
   "fillers": ["please", "uh", "um", "and", "the", "copilot"],
 
+  "heard_as": {"_comment": "What the speech model often hears in place of a phrase (found by testing with recorded voices). Applied word by word, after the filler words are removed, before the patterns.", "four start": "before start", "four takeoff": "before takeoff", "four take off": "before take off", "four taxi": "before taxi", "four landing": "before landing", "crew no": "chrono", "crew now": "chrono", "a d r s": "a d i r s", "your s": "irs", "a r s": "irs", "t c a actions": "ecam actions", "e c a m": "ecam", "flex full": "flaps full", "flex level": "flight level", "a t h r": "athr", "localize arm": "loc arm", "localize are arm": "loc arm", "localize r arm": "loc arm", "below c": "loc", "a low c": "loc", "l c star": "loc star", "flow c star": "loc star", "ils c": "loc", "auto off": "autopilot off", "altitude fastened": "altitude five thousand", "speed brakes armed": "speed brakes arm", "spoilers armed": "spoilers arm", "ground spoilers armed": "ground spoilers arm", "speed man s": "speed minus"},
+
   "slots": {
     "flaps":     {"type": "enum", "values": {"up": "zero", "zero": "zero", "one": "one", "two": "two", "three": "three", "full": "full",
                                              "five": "five", "ten": "ten", "fifteen": "fifteen", "twenty": "twenty", "twenty five": "twenty five",
@@ -21,7 +23,7 @@
     "freq":      {"type": "frequency"},
     "squawk":    {"type": "code"},
     "qnh":       {"type": "number", "min": 940, "max": 1060},
-    "tcas":      {"type": "enum", "values": {"t a r a": "TA RA", "ta ra": "TA RA", "ta slash ra": "TA RA", "t a slash r a": "TA RA", "t a r a mode": "TA RA", "tara": "TA RA", "on": "TA RA", "t a": "TA only", "ta": "TA only", "t a only": "TA only", "ta only": "TA only", "standby": "standby", "stand by": "standby", "off": "standby"}},
+    "tcas":      {"type": "enum", "values": {"t a r": "TA RA", "t a r": "TA RA", "t a r a": "TA RA", "ta ra": "TA RA", "ta slash ra": "TA RA", "t a slash r a": "TA RA", "t a r a mode": "TA RA", "tara": "TA RA", "on": "TA RA", "t a": "TA only", "ta": "TA only", "t a only": "TA only", "ta only": "TA only", "standby": "standby", "stand by": "standby", "off": "standby"}},
     "thrust":    {"type": "enum", "values": {"flex": "flex", "flx": "flex", "toga": "toga", "toga lock": "toga"}},
     "flextemp":  {"type": "number", "min": 0, "max": 99},
     "inhg":      {"type": "number", "min": 2780, "max": 3130},
@@ -91,9 +93,9 @@
     {"action": "SET_V2",           "patterns": ["v two {speed}", "v two is {speed}"]},
     {"action": "SET_MINS",         "patterns": ["minimums {minimums}", "set minimums {minimums}", "decision (height|altitude) {minimums}"]},
 
-    {"action": "APU_START",        "patterns": ["start apu", "turn on apu", "apu (on|start)", "start up apu"]},
-    {"action": "APU_OFF",          "patterns": ["apu off", "(stop|shutdown) apu", "shut down apu", "turn off apu", "apu shut down"]},
-    {"action": "APU_MASTER",       "patterns": ["apu master [switch] {onoff}"]},
+    {"action": "APU_START",        "patterns": ["start apu", "turn on apu", "apu (on|start)", "start up apu", "start [a] p u", "turn on [a] p u", "[a] p u (on|start)", "start up [a] p u"]},
+    {"action": "APU_OFF",          "patterns": ["apu off", "(stop|shutdown) apu", "shut down apu", "turn off apu", "apu shut down", "[a] p u off", "(stop|shutdown) [a] p u", "shut down [a] p u", "turn off [a] p u", "[a] p u shut down"]},
+    {"action": "APU_MASTER",       "patterns": ["apu master [switch] {onoff}", "[a] p u master [switch] {onoff}"]},
     {"action": "ENGINE_START",     "patterns": ["(start|starting) engine {engno}", "engine {engno} (start|starting)", "(start|starting) {engno}", "(start|starting) [the] engine {engno}"]},
     {"action": "FCTL_CHECK",       "patterns": ["flight (control|controls) (check|checks|checking)", "check [the] flight (control|controls)", "(control|controls) check", "flight (control|controls)"]},
     {"action": "PITCH_TRIM_CHECK", "patterns": ["(check|confirm|verify) [the] [pitch|takeoff] trim", "[pitch|takeoff] trim (check|set|checked|confirm)", "pitch trim"]},
@@ -102,7 +104,7 @@
     {"action": "CHRONO_START",     "patterns": ["start [the] (chrono|clock|timer)", "(chrono|clock|timer) (start|run|on)", "start [the] elapsed time", "elapsed time (start|run|on)"]},
     {"action": "CHRONO_STOP",      "patterns": ["stop [the] (chrono|clock|timer)", "(chrono|clock|timer) (stop|off)", "stop [the] elapsed time", "elapsed time (stop|off)"]},
     {"action": "ADIRS",            "patterns": ["(adirs|adiru|adirus|irs) {onoff}", "a d i r s {onoff}", "i r s {onoff}", "(a|the|r|air) (doors|dears|dirs|deers) {onoff}", "(a|r) [the] irs {onoff}", "all (adirs|irs) {onoff}"]},
-    {"action": "APU_BLEED",        "patterns": ["apu bleed {onoff}", "(turn|switch) apu bleed {onoff}"]},
+    {"action": "APU_BLEED",        "patterns": ["apu bleed {onoff}", "(turn|switch) apu bleed {onoff}", "[a] p u bleed {onoff}", "(turn|switch) [a] p u bleed {onoff}"]},
 
     {"action": "RUN_FLOW",         "patterns": ["[do] [your] {flow} (flow|items)", "(line|lined|lining) up [items]", "cleared [for] takeoff", "below [the] line"]},
     {"action": "FLOWS",            "patterns": ["flows {onoff}", "your flows {onoff}"]},

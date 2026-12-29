@@ -11,7 +11,7 @@ XPCopilot is a native X-Plane 12 plugin (C++, XPLM SDK 4.x) that acts as your Pi
 - **Everything runs offline.** Speech recognition is Vosk and the voice is Piper (four natural voices included: American and British, male and female) or the system voice. There is no cloud service and no subscription.
 - **New aircraft without recompiling.** Each aircraft is a JSON profile. A profile inherits the generic one and overrides only what differs.
 
-Status: **v1.10.5.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
+Status: **v1.10.6.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
 
 ## Supported aircraft
 
@@ -60,6 +60,10 @@ It has three tabs:
   - **Flows & callouts:** switches for the callouts, the F/O's flows, the checklist offers, the runway and traffic calls, and whether the window opens when X-Plane starts.
 
 Settings are saved automatically in `XPCopilot/settings.json`, which takes priority over `config.json` and is kept when you update the plugin.
+
+**"Say again":** when the F/O doesn't understand you, what he heard goes into `XPCopilot/misheard.txt`. Type what you meant in the window (within a minute) and he learns it for next time, in `XPCopilot/learned.json`. Delete a line there to make him forget it.
+
+**Updates:** once per start XPCopilot checks the version file SkunkCrafts Updater uses on GitHub. When a newer version is out, the window says so and the header shows **UPDATE x.y.z AVAILABLE**. Turn it off in Settings (*Tell me about updates*).
 
 ## The F/O's flows
 

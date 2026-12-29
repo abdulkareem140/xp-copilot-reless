@@ -1,7 +1,7 @@
 LICENSE|896953970
-README.md|43295932
+README.md|1361178791
 THIRD_PARTY_NOTICES.md|399643782
-phrases.json|3642615347
+phrases.json|2321033349
 checklists/a320.json|146827395
 checklists/b737.json|1644110025
 checklists/b747.json|4106577085
@@ -412,7 +412,7 @@ profiles/rotate_md11f.json|873539241
 profiles/toliss_a32x.json|3234867493
 profiles/zibo_737.json|2404188155
 sounds/README.txt|2065824628
-win_x64/XPCopilot.xpl|2619496985
+win_x64/XPCopilot.xpl|12199472
 win_x64/libgcc_s_seh-1.dll|4262413580
 win_x64/libstdc++-6.dll|2858287396
 win_x64/libvosk.dll|1864734012
