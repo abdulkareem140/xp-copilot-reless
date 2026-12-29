@@ -1503,7 +1503,7 @@
               "steps": [
                           {"action": "STROBES", "slots": {"onoff": "on"}},
                           {"action": "LANDING_LIGHTS", "slots": {"onoff": "on"}},
-                          {"action": "TAXI_LIGHT", "slots": {"onoff": "on"}},
+                          {"action": "TAXI_LIGHT_TO"},
                           {"action": "TCAS", "slots": {"tcas": "TA RA"}},
                           {"action": "WX_RADAR", "slots": {"onoff": "on"}}
                         ]
@@ -1567,7 +1567,7 @@
               "when": {"dataref": "sim/cockpit2/controls/gear_handle_down", "value": 1},
               "steps": [
                           {"action": "LANDING_LIGHTS", "slots": {"onoff": "on"}},
-                          {"action": "TAXI_LIGHT", "slots": {"onoff": "on"}}
+                          {"action": "TAXI_LIGHT_TO"}
                         ],
               "ask_text": "Landing lights on?"
             },

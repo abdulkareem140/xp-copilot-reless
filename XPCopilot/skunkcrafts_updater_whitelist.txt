@@ -1,8 +1,8 @@
 LICENSE|896953970
-README.md|1361178791
+README.md|2102678328
 THIRD_PARTY_NOTICES.md|399643782
-phrases.json|2321033349
-checklists/a320.json|146827395
+phrases.json|1787082860
+checklists/a320.json|10557338
 checklists/b737.json|1644110025
 checklists/b747.json|4106577085
 checklists/b757.json|2331519305
@@ -401,7 +401,7 @@ piper/voices/en_US-kristin-medium.MODEL_CARD.txt|740126018
 piper/voices/en_US-kristin-medium.onnx|1532016571
 piper/voices/en_US-kristin-medium.onnx.json|3535757914
 piper/voices/voices.json|4154897651
-profiles/_generic.json|938964338
+profiles/_generic.json|249451799
 profiles/b747_8.json|542485216
 profiles/da62.json|3000935490
 profiles/ff_757.json|808362419
@@ -409,10 +409,11 @@ profiles/ff_757f.json|1956763071
 profiles/ff_777.json|4212670172
 profiles/rotate_md11.json|281818450
 profiles/rotate_md11f.json|873539241
-profiles/toliss_a32x.json|3234867493
+profiles/toliss_a32x.json|1519111819
+profiles/toliss_a33x.json|2234059762
 profiles/zibo_737.json|2404188155
 sounds/README.txt|2065824628
-win_x64/XPCopilot.xpl|12199472
+win_x64/XPCopilot.xpl|3137613019
 win_x64/libgcc_s_seh-1.dll|4262413580
 win_x64/libstdc++-6.dll|2858287396
 win_x64/libvosk.dll|1864734012

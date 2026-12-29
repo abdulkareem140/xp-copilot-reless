@@ -259,6 +259,23 @@
                                         },
                               "reply": "Taxi light {onoff}"
                             },
+              "TAXI_LIGHT_TO": {
+                              "_comment": "Nose light to T.O. (OHPLightSwitches[3] = 2): line up and approach. \"Taxi light on\" is TAXI (1).",
+                              "do": [
+                                      {
+                                        "step_to": "AirbusFBW/OHPLightSwitches",
+                                        "index": 3,
+                                        "target": 2,
+                                        "inc_cmd": "toliss_airbus/lightcommands/NoseLightUp",
+                                        "dec_cmd": "toliss_airbus/lightcommands/NoseLightDown",
+                                        "tolerance": 0.1,
+                                        "max_steps": 3,
+                                        "interval": 0.3
+                                      }
+                                    ],
+                              "verify": {"dataref": "AirbusFBW/OHPLightSwitches", "index": 3, "value": 2, "tolerance": 0.1},
+                              "reply": "Nose light T O"
+                            },
               "STROBES": {
                             "_comment": "OHPLightSwitches[7] = strobe: 0 off, 1 auto, 2 on.",
                             "do": [
@@ -699,20 +716,18 @@
                         "reply": "QNH {qnh:digits} set"
                       },
               "TCAS": {
-                        "_comment": "ToLiss TCAS mode selector, UNVERIFIED values: 0 STBY, 1 TA, 2 TA/RA. The transponder itself (XPDR STBY/AUTO/ON) is left alone.",
+                        "_comment": "A319/A320/A321: the TCAS knob is AirbusFBW/XPDRPower: 0 STBY, 1 XPDR (TCAS off, transponder on), 2 (ALT RPTG), 3 TA, 4 TA/RA. 'TCAS standby' = XPDR: ATC still sees us. AirbusFBW/XPDRTCASMode is the XPDR AUTO/ON switch there (A330/A340: see toliss_a33x).",
                         "do": [
                                 {
-                                  "set": "AirbusFBW/XPDRTCASMode",
-                                  "value": {"slot": "tcas", "map": {"TA RA": 2, "TA only": 1, "standby": 0}}
+                                  "set": "AirbusFBW/XPDRPower",
+                                  "value": {"slot": "tcas", "map": {"TA RA": 4, "TA only": 3, "standby": 1}}
                                 }
                               ],
                         "verify": {
-                                    "dataref": "AirbusFBW/XPDRTCASMode",
-                                    "value": {
-                                                "slot": "tcas",
-                                                "map": {"TA RA": 2, "TA only": 1, "standby": 0}
-                                              }
+                                    "dataref": "AirbusFBW/XPDRPower",
+                                    "value": {"slot": "tcas", "map": {"TA RA": 4, "TA only": 3, "standby": 1}}
                                   },
+                        "timeout": 3,
                         "reply": "TCAS {tcas}"
                       },
               "WX_RADAR": {
@@ -1067,6 +1082,7 @@
                                       "op": ">=",
                                       "value": 40
                                     },
+                                    {"dataref": "AirbusFBW/XPDRPower", "op": "<", "value": 4},
                                     {"dataref": "AirbusFBW/XPDRTCASMode", "op": "<", "value": 2},
                                     {"not": {"var": "rto", "op": ">", "value": 0, "unknown": false}}
                                   ]
@@ -1103,7 +1119,7 @@
               "steps": [
                           {"action": "LANDING_LIGHTS", "slots": {"onoff": "on"}},
                           {"action": "RWY_TURNOFF", "slots": {"onoff": "on"}},
-                          {"action": "TAXI_LIGHT", "slots": {"onoff": "on"}}
+                          {"action": "TAXI_LIGHT_TO"}
                         ],
               "ask_text": "Landing lights on?"
             }

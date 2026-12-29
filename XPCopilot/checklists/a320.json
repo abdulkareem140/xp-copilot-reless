@@ -236,8 +236,11 @@
           "c": "Transponder",
           "r": "Set",
           "check": {
-            "dataref": "AirbusFBW/XPDRTCASMode",
-            "value": 2
+            "_comment": "TA/RA: XPDRPower 4 on the A320 family, XPDRTCASMode 2 on the A330/A340",
+            "any": [
+              {"dataref": "AirbusFBW/XPDRPower", "value": 4},
+              {"dataref": "AirbusFBW/XPDRTCASMode", "value": 2}
+            ]
           },
           "fix": {
             "action": "TCAS",

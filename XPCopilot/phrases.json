@@ -23,7 +23,7 @@
     "freq":      {"type": "frequency"},
     "squawk":    {"type": "code"},
     "qnh":       {"type": "number", "min": 940, "max": 1060},
-    "tcas":      {"type": "enum", "values": {"t a r": "TA RA", "t a r": "TA RA", "t a r a": "TA RA", "ta ra": "TA RA", "ta slash ra": "TA RA", "t a slash r a": "TA RA", "t a r a mode": "TA RA", "tara": "TA RA", "on": "TA RA", "t a": "TA only", "ta": "TA only", "t a only": "TA only", "ta only": "TA only", "standby": "standby", "stand by": "standby", "off": "standby"}},
+    "tcas":      {"type": "enum", "values": {"t a r": "TA RA", "t a r a": "TA RA", "ta ra": "TA RA", "ta slash ra": "TA RA", "t a slash r a": "TA RA", "t a r a mode": "TA RA", "tara": "TA RA", "on": "TA RA", "t a": "TA only", "ta": "TA only", "t a only": "TA only", "ta only": "TA only", "standby": "standby", "stand by": "standby", "off": "standby"}},
     "thrust":    {"type": "enum", "values": {"flex": "flex", "flx": "flex", "toga": "toga", "toga lock": "toga"}},
     "flextemp":  {"type": "number", "min": 0, "max": 99},
     "inhg":      {"type": "number", "min": 2780, "max": 3130},
@@ -67,6 +67,7 @@
 
     {"action": "LANDING_LIGHTS",   "patterns": ["landing (light|lights) {onoff}"]},
     {"action": "TAXI_LIGHT",       "patterns": ["(taxi|nose) (light|lights) {onoff}"]},
+    {"action": "TAXI_LIGHT_TO",    "patterns": ["(taxi|nose) (light|lights) takeoff", "(taxi|nose) (light|lights) take off", "(taxi|nose) (light|lights) t o", "takeoff (light|lights) on"]},
     {"action": "STROBES",          "patterns": ["(strobe|strobes) [light|lights] {onoff}"]},
     {"action": "BEACON",           "patterns": ["beacon [light|lights] {onoff}", "anti collision [light|lights] {onoff}"]},
     {"action": "WING_LIGHTS",      "patterns": ["wing (light|lights) {onoff}"]},
