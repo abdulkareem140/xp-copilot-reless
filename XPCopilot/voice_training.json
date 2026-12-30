@@ -1,0 +1,14 @@
+{
+  "_comment": "Voice training: the F/O asks for each phrase in turn. What the speech model hears for it is learned (learned.json). Add or remove phrases freely.",
+  "phrases": [
+    "flaps one", "flaps two", "flaps three", "flaps full", "gear up", "gear down",
+    "a p u start", "a p u bleed on", "e cam actions", "t cas t a r a",
+    "landing lights on", "taxi light on", "strobes on", "beacon on", "seat belt signs on",
+    "autopilot one on", "auto thrust off", "loc arm", "approach arm",
+    "set heading two seven zero", "speed two five zero", "climb flight level three five zero",
+    "descend and maintain five thousand", "squawk four six two one", "q n h one zero one three",
+    "com one one two four decimal three five", "before start checklist", "after takeoff checklist",
+    "landing checklist", "alt star", "g s blue", "minimums two hundred", "go around flaps",
+    "positive climb", "start engine two", "clear left"
+  ]
+}

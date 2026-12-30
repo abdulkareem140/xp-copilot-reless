@@ -23,6 +23,11 @@
     "engine_start": {"start_valve": "AirbusFBW/StartValveArray"},
     "pitch_trim": {"ths_degrees": "AirbusFBW/PitchTrimPosition"}
   },
+  "fma": {
+          "_comment": "ToLiss FMA text, one string per row and colour: row 1 green = active modes, row 2 blue / magenta = armed.",
+          "active": ["AirbusFBW/FMA1g"],
+          "armed": ["AirbusFBW/FMA2b", "AirbusFBW/FMA2m"]
+        },
   "actions": {
               "FLAPS": {
                           "_comment": "A320 lever 0/1/2/3/FULL = 0,.25,.5,.75,1. Extending: below VFE (A320: 1 230, 2 200, 3 185, FULL 177). Retracting in flight: flaps 0 at S speed, flaps 1 at F speed (ToLiss PFD values).",

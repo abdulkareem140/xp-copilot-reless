@@ -11,7 +11,7 @@ XPCopilot is a native X-Plane 12 plugin (C++, XPLM SDK 4.x) that acts as your Pi
 - **Everything runs offline.** Speech recognition is Vosk and the voice is Piper (four natural voices included: American and British, male and female) or the system voice. There is no cloud service and no subscription.
 - **New aircraft without recompiling.** Each aircraft is a JSON profile. A profile inherits the generic one and overrides only what differs.
 
-Status: **v1.10.8.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
+Status: **v1.11.0.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
 
 ## Supported aircraft
 
@@ -118,6 +118,9 @@ Ask him: *"departure runway two seven left"*, *"landing runway two seven"*, *"co
 |---|---|
 | Takeoff roll, both engines at takeoff thrust | *"Thrust set"* |
 | You call the takeoff FMA (*"MAN FLEX, SRS, RUNWAY, A/THR blue"*) | *"Checked"*, or what is missing on the A320's FMA: *"Check FMA. No SRS"* |
+| A320 in flight: you call an FMA change (*"ALT star"*, *"G S blue"*, *"LOC star"*) | *"Checked"*, or what the FMA shows: *"Captain, F M A shows speed, alt, heading, loc blue"* |
+| A320 in flight: an FMA change nobody called in 4 s (1 s when he flies) | He calls it: *"Alt star"*, *"Thrust climb, climb"*, *"G S blue"* |
+| Through the minimums | Waits for *"continue"* / *"landing"* or *"go around"*; nothing said in 4 s: *"Minimums. Continue or go around?"* |
 | Approach, gear down, below 1500 ft: speed 5 kt below or 10 kt above the target | *"Speed"* |
 | Below 1000 ft, descending faster than 1000 ft/min | *"Sink rate"* |
 | Bank over 35° in flight | *"Bank angle"* |
@@ -131,7 +134,7 @@ The target speed is the autopilot speed (ToLiss: the speed target on the PFD). *
 
 **Rejected takeoff:** say *"stop"* on the takeoff roll. The F/O makes the roll-out calls, and once stopped says *"Aircraft stopped"*, sets the parking brake and calls *"Attention, crew at stations"*. During a pushback, *"stop"* stops the pushback.
 
-**Controls:** *"your controls"*: *"I have control"*, and in the air he engages the autopilot. *"My controls"* / *"I have control"*: *"You have control"*, and he disconnects it. He only touches the autopilot on aircraft where he can see whether it is engaged.
+**Controls:** *"your controls"*: *"I have control"*, and in the air he engages the autopilot. *"My controls"* / *"I have control"*: *"You have control"*; the autopilot stays as it is. He only touches the autopilot on aircraft where he can see whether it is engaged.
 
 ## On the ground with the captain: engine start, flight controls, trim, speeds
 
@@ -189,6 +192,8 @@ These checklists (`checklists/emergency.json`) are short memory aids, the same f
 ## Radios, briefings, pushback and cabin
 
 - **Radios:** *"com one one two one decimal five"* (sets the standby and swaps it in, then reads it back), *"com two standby one three five decimal seven seven five"*, *"swap com one"*, *"squawk four six two one"*, *"Q N H one zero one three"*, *"altimeter two niner niner two"*, *"standard"*.
+- **ATC clearances:** say the whole instruction as you read it back: *"cleared Jeddah, climb four thousand, squawk two three four five, departure frequency one one niner decimal seven"*. He sets each part (altitude, squawk, frequency on standby, heading, speed, QNH) and reads it back once: *"Climb four thousand, squawk two three four five, one one nine decimal seven on standby, com one"*.
+- **Taxi:** *"taxi to runway two seven via alpha bravo one, hold short runway two five"*: *"Taxi to runway two seven via alpha, bravo one, hold short runway two five"*. Approaching runway 25: *"Approaching runway two five, hold short"*; onto it: *"Captain, hold short runway two five!"*. *"Cross runway two five"* clears it.
 - **Briefings:** *"takeoff briefing"* reads the runway, flaps, V-speeds, initial climb and squawk, plus the engine failure brief. *"Approach briefing"* reads the runway, minimums, QNH and the go-around.
 - **Pushback:** *"request push back"* / *"stop push back"* run BetterPushback (`BetterPushback/start`, `BetterPushback/stop`).
 - **Cabin:** *"cabin crew, seats for takeoff"*, *"… prepare for landing"*, *"… arm doors and cross check"*, *"… disarm doors and cross check"*, *"boarding complete"*. The F/O makes the PA. To have a cabin-announcement plugin play it instead, put that plugin's command names in `config.json`:
@@ -254,7 +259,10 @@ The full list is in `phrases.json`. You can edit it to add your own wording.
 | Radios | "com one one two one decimal five", "com two standby one three two decimal four", "swap com one", "squawk seven zero zero zero", "q n h one zero one three", "altimeter two niner niner two", "standard" |
 | Briefings | "takeoff briefing", "approach briefing" |
 | Ground and cabin | "request push back", "stop push back", "cabin crew seats for takeoff", "cabin crew prepare for landing", "cabin crew arm doors and cross check" |
-| Copilot | "callouts off", "say again", "cancel", "status" |
+| ATC and taxi | "climb four thousand squawk two three four five", "contact departure one two four decimal three five", "taxi via alpha bravo one hold short runway two five", "cross runway two five" |
+| Minimums | "minimums two hundred", "radio minimums two hundred", "baro five hundred", "set minimums two hundred", "check minimums", "continue" |
+| Systems | "packs off", "engine anti ice on", "wing anti ice on" (where the profile has them: FF 757) |
+| Copilot | "callouts off", "say again", "cancel", "status", "voice training" |
 
 Numbers can be spoken digit by digit ("two five zero") or as words ("two hundred fifty", "five thousand").
 

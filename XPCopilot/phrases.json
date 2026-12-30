@@ -3,7 +3,7 @@
 
   "fillers": ["please", "uh", "um", "and", "the", "copilot"],
 
-  "heard_as": {"_comment": "What the speech model often hears in place of a phrase (found by testing with recorded voices). Applied word by word, after the filler words are removed, before the patterns.", "four start": "before start", "four takeoff": "before takeoff", "four take off": "before take off", "four taxi": "before taxi", "four landing": "before landing", "crew no": "chrono", "crew now": "chrono", "a d r s": "a d i r s", "your s": "irs", "a r s": "irs", "t c a actions": "ecam actions", "t c m actions": "ecam actions", "e c a m": "ecam", "flex full": "flaps full", "flex level": "flight level", "a t h r": "athr", "localize arm": "loc arm", "localize are arm": "loc arm", "localize r arm": "loc arm", "below c": "loc", "a low c": "loc", "l c star": "loc star", "flow c star": "loc star", "ils c": "loc", "auto off": "autopilot off", "altitude fastened": "altitude five thousand", "speed brakes armed": "speed brakes arm", "spoilers armed": "spoilers arm", "ground spoilers armed": "ground spoilers arm", "speed man s": "speed minus", "sign on": "seatbelt signs on", "sign off": "seatbelt signs off", "signs on": "seatbelt signs on", "signs off": "seatbelt signs off", "off s r checklist": "after start checklist", "after s r checklist": "after start checklist", "have landing checklist": "after landing checklist", "have takeoff checklist": "after takeoff checklist", "have take off checklist": "after take off checklist", "have start checklist": "after start checklist", "clear it": "clear right", "clear": "clear my side", "clear set": "clear my side", "clear on set": "clear my side", "ra set clear": "right side clear", "let's it clear": "right side clear", "down left": "clear left"},
+  "heard_as": {"_comment": "What the speech model often hears in place of a phrase (found by testing with recorded voices). Applied word by word, after the filler words are removed, before the patterns.", "four start": "before start", "four takeoff": "before takeoff", "four take off": "before take off", "four taxi": "before taxi", "four landing": "before landing", "crew no": "chrono", "crew now": "chrono", "a d r s": "a d i r s", "your s": "irs", "a r s": "irs", "t c a actions": "ecam actions", "t c m actions": "ecam actions", "on approach": "arm approach", "e c a m": "ecam", "flex full": "flaps full", "flex level": "flight level", "a t h r": "athr", "localize arm": "loc arm", "localize are arm": "loc arm", "localize r arm": "loc arm", "below c": "loc", "a low c": "loc", "l c star": "loc star", "flow c star": "loc star", "ils c": "loc", "auto off": "autopilot off", "altitude fastened": "altitude five thousand", "speed brakes armed": "speed brakes arm", "spoilers armed": "spoilers arm", "ground spoilers armed": "ground spoilers arm", "speed man s": "speed minus", "sign on": "seatbelt signs on", "sign off": "seatbelt signs off", "signs on": "seatbelt signs on", "signs off": "seatbelt signs off", "off s r checklist": "after start checklist", "after s r checklist": "after start checklist", "have landing checklist": "after landing checklist", "have takeoff checklist": "after takeoff checklist", "have take off checklist": "after take off checklist", "have start checklist": "after start checklist", "clear it": "clear right", "clear": "clear my side", "clear set": "clear my side", "clear on set": "clear my side", "ra set clear": "right side clear", "let's it clear": "right side clear", "down left": "clear left"},
 
   "slots": {
     "flaps":     {"type": "enum", "values": {"up": "zero", "zero": "zero", "one": "one", "two": "two", "three": "three", "full": "full",
@@ -19,6 +19,8 @@
     "vs":        {"type": "signed", "min": -6000, "max": 6000},
     "flow":      {"type": "enum", "values": {"after start": "after_start", "taxi": "taxi_out", "line up": "lineup", "lineup": "lineup", "after takeoff": "after_takeoff", "after landing": "after_landing", "parking": "parking"}},
     "runway":    {"type": "runway"},
+    "hold":      {"type": "runway"},
+    "route":     {"type": "taxiway"},
     "side":      {"type": "enum", "values": {"left": "left", "right": "right"}},
     "freq":      {"type": "frequency"},
     "squawk":    {"type": "code"},
@@ -43,15 +45,15 @@
     {"action": "SPOILERS_ARM",     "patterns": ["[ground] spoilers arm", "arm [ground] spoilers", "speed brakes arm", "arm speed brakes"]},
     {"action": "SPOILERS_DISARM",  "patterns": ["[ground] spoilers disarm", "disarm [ground] spoilers", "speed brakes disarm"]},
 
-    {"action": "SET_HDG",          "patterns": ["[set] [turn] [left|right] heading {heading}"]},
+    {"action": "SET_HDG",          "patterns": ["[set] [turn] [left|right] heading {heading}", "fly heading {heading}"]},
     {"action": "HDG_PULL",         "patterns": ["pull heading", "heading pull", "heading select", "select heading"]},
     {"action": "HDG_PUSH",         "patterns": ["push heading", "heading push", "managed navigation", "heading managed"]},
 
-    {"action": "SET_ALT",          "patterns": ["[set] altitude {altitude}", "(climb|descend) [and] [maintain] {altitude}", "(climb|descend) [to] {altitude}"]},
+    {"action": "SET_ALT",          "patterns": ["[set] altitude {altitude}", "(climb|descend) [and] [maintain] {altitude}", "(climb|descend) [to] {altitude}", "maintain {altitude}", "initial [climb] {altitude}", "climb via sid {altitude}"]},
     {"action": "ALT_PULL",         "patterns": ["pull altitude", "altitude pull", "open climb", "open descent"]},
     {"action": "ALT_PUSH",         "patterns": ["push altitude", "altitude push", "managed climb", "managed descent"]},
 
-    {"action": "SET_SPD",          "patterns": ["[set] speed {speed}", "[set] speed {speed} knots"]},
+    {"action": "SET_SPD",          "patterns": ["[set] speed {speed}", "[set] speed {speed} knots", "(reduce|increase|maintain) speed [to] {speed} [knots]", "(reduce|increase) [to] {speed} knots"]},
     {"action": "SPD_PULL",         "patterns": ["pull speed", "speed pull", "selected speed"]},
     {"action": "SPD_PUSH",         "patterns": ["push speed", "speed push", "managed speed"]},
 
@@ -80,7 +82,7 @@
     {"action": "NEAREST_AIRPORT",  "patterns": ["nearest airport", "[find] [the] nearest [suitable] airport", "where is the nearest airport", "divert [to] [the] nearest airport"]},
     {"action": "ECAM_ACTIONS",     "patterns": ["ecam actions", "e cam actions", "ecam action", "read [the] ecam"]},
     {"action": "WX_RADAR",         "patterns": ["[weather] radar {onoff}", "w x radar {onoff}", "wx radar {onoff}"]},
-    {"action": "FMA_CHECK",        "patterns": ["(loc|lock|localizer) [star|blue|capture|captured]", "g s [star|blue|capture|captured]", "glide slope [star|blue|capture|captured]", "glide [star]", "land [green]", "flare", "roll out", "nav", "take off [mode]", "takeoff [mode]", "s r s", "runway mode", "alt [star]", "alt c s t", "open descent mode", "f m a checked"]},
+    {"action": "FMA_CHECK",        "patterns": ["(loc|lock|localizer) [star|blue|capture|captured]", "g s [star|blue|capture|captured]", "glide slope [star|blue|capture|captured]", "glide [star]", "land [green]", "flare", "roll out", "nav", "take off [mode]", "takeoff [mode]", "s r s", "runway mode", "alt [star]", "alt c s t", "open descent mode", "f m a checked", "open descent [mode]", "open climb [mode]", "speed [mode]", "mach [mode]", "thrust (climb|idle|lever)", "thrust m c t", "climb [blue]", "descent [blue]", "expedite (climb|descent)", "alt blue", "alt constraint [star|blue]", "alt cruise", "v s [mode]", "v s {vs}", "f p a", "heading mode", "track [mode]", "runway track", "go around track", "app nav", "final app", "final blue", "nav blue", "g s blue", "loc blue", "alpha floor", "toga lock", "f m a check", "f m a"]},
     {"action": "NAV_LIGHTS",       "patterns": ["(nav|navigation) [light|lights] {onoff}"]},
     {"action": "SEATBELTS",        "patterns": ["(seatbelt|seatbelts|seat) [belt|belts] [sign|signs] {onoff}"]},
 
@@ -121,9 +123,9 @@
     {"action": "SET_TL",           "patterns": ["transition level [is] {altitude}", "set transition level {altitude}"]},
     {"action": "DEST_QNH",         "patterns": ["(destination|arrival|landing) q n h [is] {qnh}"]},
 
-    {"action": "COM1_TUNE",        "patterns": ["(set|tune) com one {freq}", "com one {freq}"]},
+    {"action": "COM1_TUNE",        "patterns": ["(set|tune) com one {freq}", "com one {freq}", "contact [departure|approach|tower|ground|center|centre|radar|director|arrival] [on] {freq}", "monitor [tower|ground|departure] [on] {freq}"]},
     {"action": "COM2_TUNE",        "patterns": ["(set|tune) com two {freq}", "com two {freq}"]},
-    {"action": "COM1_STBY",        "patterns": ["com one standby {freq}", "standby com one {freq}", "preset com one {freq}"]},
+    {"action": "COM1_STBY",        "patterns": ["com one standby {freq}", "standby com one {freq}", "preset com one {freq}", "[departure|approach|tower|ground|center|centre|radar|director|arrival] frequency {freq}"]},
     {"action": "COM2_STBY",        "patterns": ["com two standby {freq}", "standby com two {freq}", "preset com two {freq}"]},
     {"action": "COM1_SWAP",        "patterns": ["(swap|flip) com one", "com one (swap|flip)"]},
     {"action": "COM2_SWAP",        "patterns": ["(swap|flip) com two", "com two (swap|flip)"]},
@@ -148,6 +150,12 @@
     {"action": "CALLOUTS",         "patterns": ["callouts {onoff}", "call outs {onoff}"]},
     {"action": "SAY_AGAIN",        "patterns": ["say again", "repeat"]},
     {"action": "CANCEL",           "patterns": ["cancel", "disregard", "belay that"]},
+    {"action": "TAXI_ROUTE",       "patterns": ["taxi [to] [holding] [point] [runway] {runway} via {route}", "taxi via {route}", "taxi via {route} hold short [of] [runway] {hold}", "taxi [to] [holding] [point] [runway] {runway} via {route} hold short [of] [runway] {hold}", "hold short [of] [runway] {hold}"]},
+    {"action": "TAXI_CROSS",       "patterns": ["[cleared] [to] cross [runway] {hold}", "crossing [runway] {hold}"]},
+    {"action": "PACKS",            "patterns": ["[air] (pack|packs) {onoff}", "{onoff} [the] (pack|packs)"]},
+    {"action": "ENG_ANTI_ICE",     "patterns": ["engine anti ice {onoff}", "engine (antiice|anti-ice) {onoff}", "anti ice engines {onoff}"]},
+    {"action": "WING_ANTI_ICE",    "patterns": ["wing anti ice {onoff}", "wing (antiice|anti-ice) {onoff}", "anti ice wings {onoff}"]},
+    {"action": "VOICE_TRAINING",   "patterns": ["[start] voice training", "train my voice", "stop [voice] training"]},
     {"action": "STATUS",           "patterns": ["status", "what phase", "flight phase"]}
   ]
 }

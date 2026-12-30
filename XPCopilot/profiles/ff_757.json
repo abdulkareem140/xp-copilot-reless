@@ -109,6 +109,602 @@
         "value": -0.4
       },
       "reply": "Speedbrake armed"
+    },
+    "BEACON": {
+      "_comment": "FF 757: red anti-collision switch (dataref names from the 757 checklist files; UNVERIFIED that writing them moves the switch: Log.txt says '<ACTION> not confirmed' if not).",
+      "do": [
+        {
+          "try": [
+            {
+              "set": "anim/44/button",
+              "value": {
+                "slot": "onoff",
+                "map": {
+                  "on": 1,
+                  "off": 0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "any": [
+          {
+            "dataref": "anim/44/button",
+            "value": {
+              "slot": "onoff",
+              "map": {
+                "on": 1,
+                "off": 0
+              }
+            }
+          },
+          {
+            "dataref": "sim/cockpit2/switches/beacon_on",
+            "value": {
+              "slot": "onoff",
+              "map": {
+                "on": 1,
+                "off": 0
+              }
+            }
+          }
+        ]
+      },
+      "reply": "Beacon {onoff}"
+    },
+    "STROBES": {
+      "_comment": "FF 757: white anti-collision switch (dataref names from the 757 checklist files; UNVERIFIED that writing them moves the switch: Log.txt says '<ACTION> not confirmed' if not).",
+      "do": [
+        {
+          "try": [
+            {
+              "set": "anim/45/button",
+              "value": {
+                "slot": "onoff",
+                "map": {
+                  "on": 1,
+                  "off": 0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "any": [
+          {
+            "dataref": "anim/45/button",
+            "value": {
+              "slot": "onoff",
+              "map": {
+                "on": 1,
+                "off": 0
+              }
+            }
+          },
+          {
+            "dataref": "sim/cockpit2/switches/strobe_lights_on",
+            "value": {
+              "slot": "onoff",
+              "map": {
+                "on": 1,
+                "off": 0
+              }
+            }
+          }
+        ]
+      },
+      "reply": "Strobes {onoff}"
+    },
+    "NAV_LIGHTS": {
+      "_comment": "FF 757: position light switch (dataref names from the 757 checklist files; UNVERIFIED that writing them moves the switch: Log.txt says '<ACTION> not confirmed' if not).",
+      "do": [
+        {
+          "try": [
+            {
+              "set": "anim/43/button",
+              "value": {
+                "slot": "onoff",
+                "map": {
+                  "on": 1,
+                  "off": 0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "any": [
+          {
+            "dataref": "anim/43/button",
+            "value": {
+              "slot": "onoff",
+              "map": {
+                "on": 1,
+                "off": 0
+              }
+            }
+          },
+          {
+            "dataref": "sim/cockpit2/switches/navigation_lights_on",
+            "value": {
+              "slot": "onoff",
+              "map": {
+                "on": 1,
+                "off": 0
+              }
+            }
+          }
+        ]
+      },
+      "reply": "Nav lights {onoff}"
+    },
+    "LANDING_LIGHTS": {
+      "_comment": "FF 757: landing light switches L, R and nose (dataref names from the 757 checklist files; UNVERIFIED that writing them moves the switch: Log.txt says '<ACTION> not confirmed' if not).",
+      "do": [
+        {
+          "try": [
+            {
+              "set": "1-sim/lights/landingL/switch",
+              "value": {
+                "slot": "onoff",
+                "map": {
+                  "on": 1,
+                  "off": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "try": [
+            {
+              "set": "1-sim/lights/landingR/switch",
+              "value": {
+                "slot": "onoff",
+                "map": {
+                  "on": 1,
+                  "off": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "try": [
+            {
+              "set": "1-sim/lights/landingN/switch",
+              "value": {
+                "slot": "onoff",
+                "map": {
+                  "on": 1,
+                  "off": 0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "dataref": "1-sim/lights/landingL/switch",
+        "value": {
+          "slot": "onoff",
+          "map": {
+            "on": 1,
+            "off": 0
+          }
+        }
+      },
+      "reply": "Landing lights {onoff}"
+    },
+    "RWY_TURNOFF": {
+      "_comment": "FF 757: runway turnoff light switches (dataref names from the 757 checklist files; UNVERIFIED that writing them moves the switch: Log.txt says '<ACTION> not confirmed' if not).",
+      "do": [
+        {
+          "try": [
+            {
+              "set": "1-sim/lights/runwayL/switch",
+              "value": {
+                "slot": "onoff",
+                "map": {
+                  "on": 1,
+                  "off": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "try": [
+            {
+              "set": "1-sim/lights/runwayR/switch",
+              "value": {
+                "slot": "onoff",
+                "map": {
+                  "on": 1,
+                  "off": 0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "dataref": "1-sim/lights/runwayL/switch",
+        "value": {
+          "slot": "onoff",
+          "map": {
+            "on": 1,
+            "off": 0
+          }
+        }
+      },
+      "reply": "Runway turnoff lights {onoff}"
+    },
+    "APU_BLEED": {
+      "_comment": "FF 757: APU bleed switch (dataref names from the 757 checklist files; UNVERIFIED that writing them moves the switch: Log.txt says '<ACTION> not confirmed' if not).",
+      "do": [
+        {
+          "try": [
+            {
+              "set": "anim/61/button",
+              "value": {
+                "slot": "onoff",
+                "map": {
+                  "on": 1,
+                  "off": 0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "dataref": "anim/61/button",
+        "value": {
+          "slot": "onoff",
+          "map": {
+            "on": 1,
+            "off": 0
+          }
+        }
+      },
+      "reply": "APU bleed {onoff}"
+    },
+    "PACKS": {
+      "_comment": "FF 757: pack control selectors, OFF 0 / AUTO 1 (dataref names from the 757 checklist files; UNVERIFIED that writing them moves the switch: Log.txt says '<ACTION> not confirmed' if not).",
+      "do": [
+        {
+          "try": [
+            {
+              "set": "1-sim/cond/leftPackSelector",
+              "value": {
+                "slot": "onoff",
+                "map": {
+                  "on": 1,
+                  "off": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "try": [
+            {
+              "set": "1-sim/cond/rightPackSelector",
+              "value": {
+                "slot": "onoff",
+                "map": {
+                  "on": 1,
+                  "off": 0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "dataref": "1-sim/cond/leftPackSelector",
+        "value": {
+          "slot": "onoff",
+          "map": {
+            "on": 1,
+            "off": 0
+          }
+        }
+      },
+      "reply": "Packs {onoff}"
+    },
+    "ENG_ANTI_ICE": {
+      "_comment": "FF 757: engine anti-ice switches (dataref names from the 757 checklist files; UNVERIFIED that writing them moves the switch: Log.txt says '<ACTION> not confirmed' if not).",
+      "do": [
+        {
+          "try": [
+            {
+              "set": "anim/41/button",
+              "value": {
+                "slot": "onoff",
+                "map": {
+                  "on": 1,
+                  "off": 0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "dataref": "anim/41/button",
+        "value": {
+          "slot": "onoff",
+          "map": {
+            "on": 1,
+            "off": 0
+          }
+        }
+      },
+      "reply": "Engine anti ice {onoff}"
+    },
+    "WING_ANTI_ICE": {
+      "_comment": "FF 757: wing anti-ice switch (dataref names from the 757 checklist files; UNVERIFIED that writing them moves the switch: Log.txt says '<ACTION> not confirmed' if not).",
+      "do": [
+        {
+          "try": [
+            {
+              "set": "anim/40/button",
+              "value": {
+                "slot": "onoff",
+                "map": {
+                  "on": 1,
+                  "off": 0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "dataref": "anim/40/button",
+        "value": {
+          "slot": "onoff",
+          "map": {
+            "on": 1,
+            "off": 0
+          }
+        }
+      },
+      "reply": "Wing anti ice {onoff}"
+    },
+    "SEATBELTS": {
+      "_comment": "FF 757 seatbelt selector: OFF 0, AUTO 1, ON 2 (from the 757 checklist files).",
+      "do": [
+        {
+          "set": "sim/cockpit/switches/fasten_seat_belts",
+          "value": {
+            "slot": "onoff",
+            "map": {
+              "on": 2,
+              "off": 0
+            }
+          }
+        }
+      ],
+      "verify": {
+        "dataref": "sim/cockpit/switches/fasten_seat_belts",
+        "value": {
+          "slot": "onoff",
+          "map": {
+            "on": 2,
+            "off": 0
+          }
+        }
+      },
+      "reply": "Seatbelt signs {onoff}"
+    },
+    "APU_START": {
+      "_comment": "FF 757 APU selector: OFF 0, ON 1, START 2 (spring-loaded back to ON). UNVERIFIED.",
+      "require": [
+        {
+          "dataref": "sim/cockpit2/electrical/APU_running",
+          "value": 0,
+          "fail": "APU is already running"
+        }
+      ],
+      "do": [
+        {
+          "try": [
+            {
+              "set": "1-sim/engine/APUStartSelector",
+              "value": 2
+            },
+            {
+              "cmd": "sim/electrical/APU_start"
+            }
+          ]
+        },
+        {
+          "wait": 1.5
+        },
+        {
+          "try": [
+            {
+              "set": "1-sim/engine/APUStartSelector",
+              "value": 1
+            },
+            {
+              "wait": 0
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "any": [
+          {
+            "dataref": "sim/cockpit2/electrical/APU_N1_percent",
+            "op": ">",
+            "value": 1
+          },
+          {
+            "dataref": "sim/cockpit2/electrical/APU_running",
+            "value": 1
+          }
+        ]
+      },
+      "timeout": 10,
+      "reply": "APU starting",
+      "fail_reply": "APU did not start"
+    },
+    "APU_OFF": {
+      "_comment": "FF 757 APU selector to OFF.",
+      "do": [
+        {
+          "try": [
+            {
+              "set": "1-sim/engine/APUStartSelector",
+              "value": 0
+            },
+            {
+              "cmd": "sim/electrical/APU_off"
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "any": [
+          {
+            "dataref": "1-sim/engine/APUStartSelector",
+            "value": 0
+          },
+          {
+            "dataref": "sim/cockpit2/electrical/APU_running",
+            "value": 0
+          }
+        ]
+      },
+      "reply": "APU off"
+    },
+    "TCAS": {
+      "_comment": "FF 757 transponder mode selector: STBY 1 ... TA ONLY 4, TA/RA 5 (TA/RA and STBY from the 757 checklist files; TA ONLY assumed).",
+      "do": [
+        {
+          "try": [
+            {
+              "set": "1-sim/transponder/systemMode",
+              "value": {
+                "slot": "tcas",
+                "map": {
+                  "TA RA": 5,
+                  "TA only": 4,
+                  "standby": 1
+                }
+              }
+            },
+            {
+              "set": "sim/cockpit2/radios/actuators/transponder_mode",
+              "value": {
+                "slot": "tcas",
+                "map": {
+                  "TA RA": 7,
+                  "TA only": 6,
+                  "standby": 3
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "any": [
+          {
+            "dataref": "1-sim/transponder/systemMode",
+            "value": {
+              "slot": "tcas",
+              "map": {
+                "TA RA": 5,
+                "TA only": 4,
+                "standby": 1
+              }
+            }
+          },
+          {
+            "dataref": "sim/cockpit2/radios/actuators/transponder_mode",
+            "value": {
+              "slot": "tcas",
+              "map": {
+                "TA RA": 7,
+                "TA only": 6,
+                "standby": 3
+              }
+            }
+          }
+        ]
+      },
+      "reply": "TCAS {tcas}"
+    },
+    "AUTOBRAKE": {
+      "_comment": "FF 757 autobrake selector: RTO -1, OFF 0, DISARM 1, 1..4 = 2..5, MAX 6 (RTO from the 757 checklist files; the rest assumed). UNVERIFIED.",
+      "do": [
+        {
+          "try": [
+            {
+              "set": "1-sim/gauges/autoBrakeModeSwitcher",
+              "value": {
+                "slot": "autobrake",
+                "map": {
+                  "off": 0,
+                  "low": 2,
+                  "medium": 4,
+                  "max": 6
+                }
+              }
+            },
+            {
+              "set": "sim/cockpit2/switches/auto_brake_level",
+              "value": {
+                "slot": "autobrake",
+                "map": {
+                  "off": 1,
+                  "low": 2,
+                  "medium": 3,
+                  "max": 5
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "verify": {
+        "any": [
+          {
+            "dataref": "1-sim/gauges/autoBrakeModeSwitcher",
+            "value": {
+              "slot": "autobrake",
+              "map": {
+                "off": 0,
+                "low": 2,
+                "medium": 4,
+                "max": 6
+              }
+            }
+          },
+          {
+            "dataref": "sim/cockpit2/switches/auto_brake_level",
+            "value": {
+              "slot": "autobrake",
+              "map": {
+                "off": 1,
+                "low": 2,
+                "medium": 3,
+                "max": 5
+              }
+            }
+          }
+        ]
+      },
+      "reply": "Autobrake {autobrake}"
     }
   }
 }
