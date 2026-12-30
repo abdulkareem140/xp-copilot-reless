@@ -196,7 +196,7 @@
           "r": "Set"
         },
         {
-          "c": "Minimums",
+          "c": "Minimums", "answer": "minimums",
           "r": "Set",
           "check": {
             "var": "mins",

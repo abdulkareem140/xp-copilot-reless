@@ -3,7 +3,7 @@
 
   "fillers": ["please", "uh", "um", "and", "the", "copilot"],
 
-  "heard_as": {"_comment": "What the speech model often hears in place of a phrase (found by testing with recorded voices). Applied word by word, after the filler words are removed, before the patterns.", "four start": "before start", "four takeoff": "before takeoff", "four take off": "before take off", "four taxi": "before taxi", "four landing": "before landing", "crew no": "chrono", "crew now": "chrono", "a d r s": "a d i r s", "your s": "irs", "a r s": "irs", "t c a actions": "ecam actions", "e c a m": "ecam", "flex full": "flaps full", "flex level": "flight level", "a t h r": "athr", "localize arm": "loc arm", "localize are arm": "loc arm", "localize r arm": "loc arm", "below c": "loc", "a low c": "loc", "l c star": "loc star", "flow c star": "loc star", "ils c": "loc", "auto off": "autopilot off", "altitude fastened": "altitude five thousand", "speed brakes armed": "speed brakes arm", "spoilers armed": "spoilers arm", "ground spoilers armed": "ground spoilers arm", "speed man s": "speed minus"},
+  "heard_as": {"_comment": "What the speech model often hears in place of a phrase (found by testing with recorded voices). Applied word by word, after the filler words are removed, before the patterns.", "four start": "before start", "four takeoff": "before takeoff", "four take off": "before take off", "four taxi": "before taxi", "four landing": "before landing", "crew no": "chrono", "crew now": "chrono", "a d r s": "a d i r s", "your s": "irs", "a r s": "irs", "t c a actions": "ecam actions", "t c m actions": "ecam actions", "e c a m": "ecam", "flex full": "flaps full", "flex level": "flight level", "a t h r": "athr", "localize arm": "loc arm", "localize are arm": "loc arm", "localize r arm": "loc arm", "below c": "loc", "a low c": "loc", "l c star": "loc star", "flow c star": "loc star", "ils c": "loc", "auto off": "autopilot off", "altitude fastened": "altitude five thousand", "speed brakes armed": "speed brakes arm", "spoilers armed": "spoilers arm", "ground spoilers armed": "ground spoilers arm", "speed man s": "speed minus", "sign on": "seatbelt signs on", "sign off": "seatbelt signs off", "signs on": "seatbelt signs on", "signs off": "seatbelt signs off", "off s r checklist": "after start checklist", "after s r checklist": "after start checklist", "have landing checklist": "after landing checklist", "have takeoff checklist": "after takeoff checklist", "have take off checklist": "after take off checklist", "have start checklist": "after start checklist", "clear it": "clear right", "clear": "clear my side", "clear set": "clear my side", "clear on set": "clear my side", "ra set clear": "right side clear", "let's it clear": "right side clear", "down left": "clear left"},
 
   "slots": {
     "flaps":     {"type": "enum", "values": {"up": "zero", "zero": "zero", "one": "one", "two": "two", "three": "three", "full": "full",
@@ -92,7 +92,10 @@
     {"action": "SET_V1",           "patterns": ["v one {speed}", "v one is {speed}"]},
     {"action": "SET_VR",           "patterns": ["v r {speed}", "rotate speed {speed}", "v rotate {speed}"]},
     {"action": "SET_V2",           "patterns": ["v two {speed}", "v two is {speed}"]},
-    {"action": "SET_MINS",         "patterns": ["minimums {minimums}", "set minimums {minimums}", "decision (height|altitude) {minimums}"]},
+    {"action": "SET_MINS",         "patterns": ["minimums {minimums}", "minimums are {minimums}", "decision (height|altitude) {minimums}", "(radio|baro) [minimums] {minimums}", "minimums (radio|baro) {minimums}", "d h {minimums}", "m d a {minimums}", "minimum descent altitude {minimums}"]},
+    {"action": "CHECK_MINS",       "patterns": ["check [the] minimums", "minimums check", "confirm [the] minimums", "what are [the] minimums", "read [the] minimums"]},
+    {"action": "DECISION",         "patterns": ["continue", "continue [the] approach", "continuing", "we land", "i land"]},
+    {"action": "SET_MINS_ACF",     "patterns": ["set [the] minimums [to] {minimums}", "set [the] decision (height|altitude) [to] {minimums}"]},
 
     {"action": "APU_START",        "patterns": ["start apu", "turn on apu", "apu (on|start)", "start up apu", "start [a] p u", "turn on [a] p u", "[a] p u (on|start)", "start up [a] p u"]},
     {"action": "APU_OFF",          "patterns": ["apu off", "(stop|shutdown) apu", "shut down apu", "turn off apu", "apu shut down", "[a] p u off", "(stop|shutdown) [a] p u", "shut down [a] p u", "turn off [a] p u", "[a] p u shut down"]},
@@ -137,8 +140,8 @@
     {"action": "DEP_RWY",          "patterns": ["departure runway {runway}", "departing [from] runway {runway}", "we are departing [from] runway {runway}", "runway {runway} for departure", "takeoff runway {runway}"]},
     {"action": "ARR_RWY",          "patterns": ["landing runway {runway}", "arrival runway {runway}", "runway {runway} for landing", "we are landing [on] runway {runway}", "expect [the] [ils] [approach] runway {runway}"]},
     {"action": "CONFIRM_RWY",      "patterns": ["confirm [the] runway", "check [the] runway", "runway check", "verify [the] runway", "which runway [is] [this]"]},
-    {"action": "TRAFFIC_CHECK",    "patterns": ["check traffic", "traffic check", "any traffic", "check [the] final", "is [the] final clear", "check [the] approach", "is [the] runway clear", "final clear"]},
-    {"action": "CLEAR_SIDE",       "patterns": ["clear left", "left side clear", "clear on the left", "clear right", "clear on the right"]},
+    {"action": "TRAFFIC_CHECK",    "patterns": ["check traffic", "traffic check", "any traffic", "traffic", "check [the] final", "is [the] final clear", "check [the] approach", "is [the] runway clear", "final clear"]},
+    {"action": "CLEAR_SIDE",       "patterns": ["clear [on] [the] {side} [side]", "{side} [side] [is] clear", "{side} side clear", "clear my side", "my side [is] clear"]},
     {"action": "CHECK_SIDE",       "patterns": ["check {side}", "check [the] {side} side", "is [it] clear [on] [the] {side}"]},
     {"action": "CONFIRM_NO",       "patterns": ["no", "negative", "standby", "stand by", "later", "not now", "not yet", "wait", "hold on"]},
 

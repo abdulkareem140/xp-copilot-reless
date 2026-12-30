@@ -165,7 +165,7 @@
           "r": "Fastened"
         },
         {
-          "c": "V speeds",
+          "c": "V speeds", "answer": "speeds",
           "r": "Checked",
           "check": {
             "var": "v1",
@@ -330,7 +330,7 @@
           "r": "Set"
         },
         {
-          "c": "Minimums",
+          "c": "Minimums", "answer": "minimums",
           "r": "Set",
           "check": {
             "var": "mins",

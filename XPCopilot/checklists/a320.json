@@ -101,7 +101,7 @@
           "r": "Checked"
         },
         {
-          "c": "Takeoff data",
+          "c": "Takeoff data", "answer": "speeds",
           "r": "Set",
           "check": {
             "var": "v1",
@@ -222,7 +222,7 @@
           }
         },
         {
-          "c": "Takeoff speeds and thrust",
+          "c": "Takeoff speeds and thrust", "answer": "speeds",
           "r": "Rechecked",
           "check": {
             "var": "v1",
@@ -347,7 +347,7 @@
           "r": "Set"
         },
         {
-          "c": "Minimums",
+          "c": "Minimums", "answer": "minimums",
           "r": "Set",
           "check": {
             "var": "mins",

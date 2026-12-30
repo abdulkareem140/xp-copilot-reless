@@ -2,8 +2,18 @@
   "name": "Generic (X-Plane default systems)",
   "_comment": "Fallback for any aircraft. Uses only standard X-Plane datarefs/commands, so it works fully on the default airliners and partly on add-ons. Aircraft profiles inherit from this one and override what differs.",
   "checklists": "generic",
-  "vars": {"target_speed": {"dataref": "sim/cockpit2/autopilot/airspeed_dial_kts"}},
+  "vars": {"target_speed": {"dataref": "sim/cockpit2/autopilot/airspeed_dial_kts"},
+           "dh_acf": {"dataref": "sim/cockpit2/gauges/actuators/radio_altimeter_bug_ft_pilot"}},
   "actions": {
+              "MINIMUMS_SET": {
+                                "_comment": "\"Set minimums two hundred\": the radio altimeter bug (DH). Aircraft with minimums in the FMS override this.",
+                                "do": [
+                                        {"set": "sim/cockpit2/gauges/actuators/radio_altimeter_bug_ft_pilot", "value": {"slot": "minimums"}},
+                                        {"set": "sim/cockpit/misc/radio_altimeter_minimum", "value": {"slot": "minimums"}}
+                                      ],
+                                "verify": {"dataref": "sim/cockpit2/gauges/actuators/radio_altimeter_bug_ft_pilot", "value": {"slot": "minimums"}, "tolerance": 1},
+                                "reply": "Minimums {minimums:words} set"
+                              },
               "GEAR_UP": {
                             "require": [
                                         {
@@ -194,6 +204,8 @@
                                     "value": {"slot": "qnh", "mul": 0.0295299830714},
                                     "tolerance": 0.01
                                   },
+                        "say_first": "QNH {qnh:digits}",
+                        "reply_after_first": "Set",
                         "reply": "QNH {qnh:digits} set"
                       },
               "ALTIMETER": {
@@ -743,10 +755,14 @@
                   "text": "Approaching minimums",
                   "phases": ["APPROACH"],
                   "requires_var": "mins",
+                  "_comment_kind": "Radio minimums (DH) on the radio altimeter, baro (MDA / DA) on the altimeter.",
                   "when": {
-                            "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
-                            "op": "<=",
-                            "value": {"var": "mins", "add": 100}
+                            "any": [
+                                    {"all": [{"var": "mins_radio", "value": 1},
+                                             {"dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot", "op": "<=", "value": {"var": "mins", "add": 100}}]},
+                                    {"all": [{"var": "mins_radio", "value": 0},
+                                             {"dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot", "op": "<=", "value": {"var": "mins", "add": 100}}]}
+                                  ]
                           }
                 },
                 {
@@ -754,10 +770,14 @@
                   "text": "Minimums",
                   "phases": ["APPROACH"],
                   "requires_var": "mins",
+                  "_comment_kind": "Radio minimums (DH) on the radio altimeter, baro (MDA / DA) on the altimeter.",
                   "when": {
-                            "dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot",
-                            "op": "<=",
-                            "value": {"var": "mins"}
+                            "any": [
+                                    {"all": [{"var": "mins_radio", "value": 1},
+                                             {"dataref": "sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot", "op": "<=", "value": {"var": "mins"}}]},
+                                    {"all": [{"var": "mins_radio", "value": 0},
+                                             {"dataref": "sim/cockpit2/gauges/indicators/altitude_ft_pilot", "op": "<=", "value": {"var": "mins"}}]}
+                                  ]
                           }
                 },
                 {

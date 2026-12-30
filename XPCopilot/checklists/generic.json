@@ -15,7 +15,7 @@
           "r": "Checked"
         },
         {
-          "c": "Takeoff speeds",
+          "c": "Takeoff speeds", "answer": "speeds",
           "r": "Set",
           "check": {
             "var": "v1",
@@ -191,7 +191,7 @@
           "r": "Set"
         },
         {
-          "c": "Minimums",
+          "c": "Minimums", "answer": "minimums",
           "r": "Set",
           "check": {
             "var": "mins",

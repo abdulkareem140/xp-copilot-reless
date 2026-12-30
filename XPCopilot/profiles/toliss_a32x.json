@@ -7,6 +7,8 @@
   "vars": {
             "_comment": "V speeds and FLEX entered in the MCDU PERF page (names from the ToLiss dataref list). If missing, say 'V one one four five' etc.",
             "v1": {"dataref": "toliss_airbus/performance/V1"},
+            "dh_acf": {"dataref": "toliss_airbus/performance/DH"},
+            "mda_acf": {"dataref": "toliss_airbus/performance/MDA"},
             "vr": {"dataref": "toliss_airbus/performance/VR"},
             "v2": {"dataref": "toliss_airbus/performance/V2"},
             "flex": {"dataref": "toliss_airbus/performance/flextemp"},
@@ -259,6 +261,11 @@
                                         },
                               "reply": "Taxi light {onoff}"
                             },
+              "MINIMUMS_SET": {
+                                "_comment": "ToLiss: minimums are entered on the MCDU (PERF APPR); the F/O only notes them.",
+                                "require": [{"var": "fo_cannot_type_in_the_mcdu", "op": ">", "value": 0, "unknown": false,
+                                             "fail": "Minimums {minimums:words} noted. Set them on the MCDU, perf approach page"}]
+                              },
               "TAXI_LIGHT_TO": {
                               "_comment": "Nose light to T.O. (OHPLightSwitches[3] = 2): line up and approach. \"Taxi light on\" is TAXI (1).",
                               "do": [
@@ -713,6 +720,8 @@
                                             }
                                           ]
                                   },
+                        "say_first": "QNH {qnh:digits}",
+                        "reply_after_first": "Set",
                         "reply": "QNH {qnh:digits} set"
                       },
               "TCAS": {

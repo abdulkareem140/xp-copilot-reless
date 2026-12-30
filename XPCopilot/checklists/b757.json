@@ -97,7 +97,7 @@
           "r": "Checked"
         },
         {
-          "c": "Takeoff speeds",
+          "c": "Takeoff speeds", "answer": "speeds",
           "r": "V1, VR, V2 set",
           "check": {
             "var": "v1",
@@ -389,7 +389,7 @@
           "r": "Set"
         },
         {
-          "c": "Landing data",
+          "c": "Landing data", "answer": "minimums",
           "r": "VREF and minimums set",
           "check": {
             "var": "mins",
