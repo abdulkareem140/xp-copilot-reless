@@ -11,7 +11,7 @@ XPCopilot is a native X-Plane 12 plugin (C++, XPLM SDK 4.x) that acts as your Pi
 - **Everything runs offline.** Speech recognition is Vosk and the voice is Piper (four natural voices included: American and British, male and female) or the system voice. There is no cloud service and no subscription.
 - **New aircraft without recompiling.** Each aircraft is a JSON profile. A profile inherits the generic one and overrides only what differs.
 
-Status: **v1.12.0.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
+Status: **v1.12.1.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
 
 ## Supported aircraft
 
@@ -211,20 +211,19 @@ A 3D F/O in the right seat of the ToLiss A319 / A320 / A321 / A330 / A340. He mo
   autobrake, down to the pedestal (radios, transponder, TCAS, park brake) and the flaps lever, and for his chrono.
 - Between jobs he looks at the PFD, the ND, the ECAM or outside; he blinks and breathes.
 
-**To add him:** load the Airbus, then *Plugins > XPCopilot > 3D First Officer: add him to this Airbus*, and load
-the aircraft again. XPCopilot adds his object to that aircraft file (`.acf`) and keeps a backup of the file
-(`<name>.acf.xpcopilot-backup`); each variant (A319, A320, A321 ...) is added once. *Remove him from this
-aircraft* takes him out again; *Show / hide* hides him without removing him.
+**He comes in by himself:** the first time a ToLiss Airbus loads, XPCopilot puts him in the place of the
+ToLiss F/O figure (`objects/Copilot.obj`, kept as `Copilot.obj.xpcopilot-backup`), and asks you to load the
+aircraft again once. He sits exactly where the ToLiss figure sat and moves with the F/O seat. The aircraft file
+(`.acf`) is never changed: ToLiss checks it, and hides the cockpit when it differs.
 
-**His seat** is worked out from the aircraft's eye point. To set it exactly, open *Settings > 3D F/O*:
-- **Sit him where I look from:** move your view (the head) to where the F/O's eyes should be in the right
-  seat, press it, and he sits there. Go back to your seat to check him.
-- **Left / right, Down / up, Forward / back:** 1 cm or 5 cm a press. **Reset** goes back to the eye point.
-- **Check a pose:** Rest, Look, Talk, Overhead, FCU, Gear, Pedestal, Flaps, MCDU, Chrono. He holds the pose
-  until you press it again, so you can see from your seat if his hand meets the control.
-
-The place is kept per aircraft. The same moves are commands too: `XPCopilot/fo3d/seat_forward`, `seat_back`,
-`seat_up`, `seat_down`, `seat_left`, `seat_right` (1 cm a press).
+**Settings > 3D F/O:**
+- **Remove** puts the ToLiss figure back, and he is not added again in that aircraft. **Add him** brings him back.
+- **Shown** hides him without removing him (it also switches the ToLiss pilot-figure option).
+- **Left / right, Down / up, Forward / back:** 1 cm or 5 cm a press, kept per aircraft. **Reset** puts him back
+  onto the ToLiss seat. The moves are commands too: `XPCopilot/fo3d/seat_forward`, `seat_back`, `seat_up`,
+  `seat_down`, `seat_left`, `seat_right`.
+- **Check a pose:** Rest, Look, Talk, Overhead, FCU, Gear, Pedestal, Flaps, MCDU, Chrono. He holds the pose until
+  you press it again, so you can see from your seat whether his hand meets the control.
 
 His poses are in `3d/fo_poses.json` (angles per joint, and which action reaches for which pose), so they can be
 tuned without a new build: *Reload profiles and phrases* does not reload them, restart X-Plane.
