@@ -356,6 +356,7 @@
               "value": {
                 "slot": "autobrake",
                 "map": {
+                  "R T O": 0,
                   "off": 1,
                   "low": 2,
                   "medium": 3,
@@ -368,6 +369,7 @@
               "value": {
                 "slot": "autobrake",
                 "map": {
+                  "R T O": 0,
                   "off": 1,
                   "low": 2,
                   "medium": 3,

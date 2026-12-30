@@ -654,6 +654,7 @@
               "value": {
                 "slot": "autobrake",
                 "map": {
+                  "R T O": -1,
                   "off": 0,
                   "low": 2,
                   "medium": 4,
@@ -666,6 +667,7 @@
               "value": {
                 "slot": "autobrake",
                 "map": {
+                  "R T O": 0,
                   "off": 1,
                   "low": 2,
                   "medium": 3,
@@ -683,6 +685,7 @@
             "value": {
               "slot": "autobrake",
               "map": {
+                "R T O": -1,
                 "off": 0,
                 "low": 2,
                 "medium": 4,
@@ -695,6 +698,7 @@
             "value": {
               "slot": "autobrake",
               "map": {
+                "R T O": 0,
                 "off": 1,
                 "low": 2,
                 "medium": 3,

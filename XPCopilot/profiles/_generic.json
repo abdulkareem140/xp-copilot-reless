@@ -482,7 +482,7 @@
                                         "set": "sim/cockpit2/switches/auto_brake_level",
                                         "value": {
                                                   "slot": "autobrake",
-                                                  "map": {"off": 1, "low": 2, "medium": 3, "max": 5}
+                                                  "map": {"R T O": 0, "off": 1, "low": 2, "medium": 3, "max": 5}
                                                 }
                                       }
                                     ],
@@ -490,7 +490,7 @@
                                           "dataref": "sim/cockpit2/switches/auto_brake_level",
                                           "value": {
                                                     "slot": "autobrake",
-                                                    "map": {"off": 1, "low": 2, "medium": 3, "max": 5}
+                                                    "map": {"R T O": 0, "off": 1, "low": 2, "medium": 3, "max": 5}
                                                   }
                                         },
                               "reply": "Autobrake {autobrake}"

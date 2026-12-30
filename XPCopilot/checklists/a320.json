@@ -49,7 +49,7 @@
           }
         },
         {
-          "c": "Baro reference",
+          "c": "Baro reference", "answer": "baro",
           "r": "Set"
         }
       ]
@@ -112,7 +112,7 @@
           "hint": "V speeds are not entered in the FMS"
         },
         {
-          "c": "Baro reference",
+          "c": "Baro reference", "answer": "baro",
           "r": "Set"
         },
         {
@@ -310,7 +310,7 @@
           "r": "On"
         },
         {
-          "c": "Baro reference",
+          "c": "Baro reference", "answer": "baro",
           "r": "Set"
         }
       ]
@@ -343,7 +343,7 @@
           }
         },
         {
-          "c": "Baro reference",
+          "c": "Baro reference", "answer": "baro",
           "r": "Set"
         },
         {

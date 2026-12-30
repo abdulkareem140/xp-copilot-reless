@@ -364,7 +364,7 @@
           }
         },
         {
-          "c": "Altimeters",
+          "c": "Altimeters", "answer": "baro",
           "r": "Set"
         }
       ]
@@ -409,7 +409,7 @@
       "name": "Approach",
       "items": [
         {
-          "c": "Altimeters",
+          "c": "Altimeters", "answer": "baro",
           "r": "Set"
         },
         {

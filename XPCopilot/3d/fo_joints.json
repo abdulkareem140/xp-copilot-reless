@@ -1,0 +1,245 @@
+{
+ "_comment": "The 3D F/O joints (made by tools/make_fo_obj.py). origin: seat surface under the hips; +X right, +Y up, -Z forward; metres",
+ "eye": [
+  0.02982,
+  0.84377,
+  -0.13418
+ ],
+ "joints": {
+  "xpcopilot/fo/torso/pitch": {
+   "min": -10,
+   "max": 30,
+   "note": "deg, + leans forward"
+  },
+  "xpcopilot/fo/torso/roll": {
+   "min": -15,
+   "max": 15,
+   "note": "deg, + leans right"
+  },
+  "xpcopilot/fo/torso/yaw": {
+   "min": -25,
+   "max": 25,
+   "note": "deg, + turns right"
+  },
+  "xpcopilot/fo/torso/breath": {
+   "min": 0,
+   "max": 1,
+   "note": "ratio, 0 out 1 in"
+  },
+  "xpcopilot/fo/head/yaw": {
+   "min": -75,
+   "max": 75,
+   "note": "deg, + looks right"
+  },
+  "xpcopilot/fo/head/pitch": {
+   "min": -40,
+   "max": 30,
+   "note": "deg, + looks up"
+  },
+  "xpcopilot/fo/head/roll": {
+   "min": -25,
+   "max": 25,
+   "note": "deg, + tilts right"
+  },
+  "xpcopilot/fo/head/mouth_open": {
+   "min": 0,
+   "max": 1,
+   "note": "ratio, 0 closed 1 open"
+  },
+  "xpcopilot/fo/eyes/yaw": {
+   "min": -30,
+   "max": 30,
+   "note": "deg, + looks right (both eyes)"
+  },
+  "xpcopilot/fo/eyes/pitch": {
+   "min": -20,
+   "max": 20,
+   "note": "deg, + looks up (both eyes)"
+  },
+  "xpcopilot/fo/eyes/blink": {
+   "min": 0,
+   "max": 1,
+   "note": "ratio, 0 open 1 closed"
+  },
+  "xpcopilot/fo/arm_left/shrug": {
+   "min": -5,
+   "max": 20,
+   "note": "deg, + lifts shoulder"
+  },
+  "xpcopilot/fo/arm_left/reach": {
+   "min": -10,
+   "max": 20,
+   "note": "deg, + pushes shoulder forward"
+  },
+  "xpcopilot/fo/arm_left/shoulder_flex": {
+   "min": -40,
+   "max": 95,
+   "note": "deg, + raises arm forward"
+  },
+  "xpcopilot/fo/arm_left/shoulder_abduct": {
+   "min": -20,
+   "max": 70,
+   "note": "deg, + raises arm outward"
+  },
+  "xpcopilot/fo/arm_left/shoulder_twist": {
+   "min": -60,
+   "max": 60,
+   "note": "deg, + swings forearm outward"
+  },
+  "xpcopilot/fo/arm_left/elbow": {
+   "min": -65,
+   "max": 60,
+   "note": "deg, + bends, - straightens"
+  },
+  "xpcopilot/fo/arm_left/forearm_twist": {
+   "min": -80,
+   "max": 100,
+   "note": "deg, + turns palm up/inward"
+  },
+  "xpcopilot/fo/arm_left/wrist_pitch": {
+   "min": -60,
+   "max": 60,
+   "note": "deg, + lifts hand"
+  },
+  "xpcopilot/fo/arm_left/wrist_yaw": {
+   "min": -25,
+   "max": 25,
+   "note": "deg, + turns hand outward"
+  },
+  "xpcopilot/fo/arm_left/finger_index": {
+   "min": -0.35,
+   "max": 1,
+   "note": "ratio, 0 relaxed 1 fist -0.35 straight"
+  },
+  "xpcopilot/fo/arm_left/finger_middle": {
+   "min": -0.35,
+   "max": 1,
+   "note": "ratio, 0 relaxed 1 fist -0.35 straight"
+  },
+  "xpcopilot/fo/arm_left/finger_ring": {
+   "min": -0.35,
+   "max": 1,
+   "note": "ratio, 0 relaxed 1 fist -0.35 straight"
+  },
+  "xpcopilot/fo/arm_left/finger_little": {
+   "min": -0.35,
+   "max": 1,
+   "note": "ratio, 0 relaxed 1 fist -0.35 straight"
+  },
+  "xpcopilot/fo/arm_left/thumb": {
+   "min": -0.35,
+   "max": 1,
+   "note": "ratio, 0 relaxed 1 gripping"
+  },
+  "xpcopilot/fo/leg_left/hip": {
+   "min": -25,
+   "max": 20,
+   "note": "deg, + raises thigh"
+  },
+  "xpcopilot/fo/leg_left/splay": {
+   "min": -10,
+   "max": 20,
+   "note": "deg, + knee outward"
+  },
+  "xpcopilot/fo/leg_left/knee": {
+   "min": -40,
+   "max": 60,
+   "note": "deg, + straightens leg"
+  },
+  "xpcopilot/fo/leg_left/ankle": {
+   "min": -25,
+   "max": 30,
+   "note": "deg, + presses toes down"
+  },
+  "xpcopilot/fo/arm_right/shrug": {
+   "min": -5,
+   "max": 20,
+   "note": "deg, + lifts shoulder"
+  },
+  "xpcopilot/fo/arm_right/reach": {
+   "min": -10,
+   "max": 20,
+   "note": "deg, + pushes shoulder forward"
+  },
+  "xpcopilot/fo/arm_right/shoulder_flex": {
+   "min": -40,
+   "max": 95,
+   "note": "deg, + raises arm forward"
+  },
+  "xpcopilot/fo/arm_right/shoulder_abduct": {
+   "min": -20,
+   "max": 70,
+   "note": "deg, + raises arm outward"
+  },
+  "xpcopilot/fo/arm_right/shoulder_twist": {
+   "min": -60,
+   "max": 60,
+   "note": "deg, + swings forearm outward"
+  },
+  "xpcopilot/fo/arm_right/elbow": {
+   "min": -65,
+   "max": 60,
+   "note": "deg, + bends, - straightens"
+  },
+  "xpcopilot/fo/arm_right/forearm_twist": {
+   "min": -80,
+   "max": 100,
+   "note": "deg, + turns palm up/inward"
+  },
+  "xpcopilot/fo/arm_right/wrist_pitch": {
+   "min": -60,
+   "max": 60,
+   "note": "deg, + lifts hand"
+  },
+  "xpcopilot/fo/arm_right/wrist_yaw": {
+   "min": -25,
+   "max": 25,
+   "note": "deg, + turns hand outward"
+  },
+  "xpcopilot/fo/arm_right/finger_index": {
+   "min": -0.35,
+   "max": 1,
+   "note": "ratio, 0 relaxed 1 fist -0.35 straight"
+  },
+  "xpcopilot/fo/arm_right/finger_middle": {
+   "min": -0.35,
+   "max": 1,
+   "note": "ratio, 0 relaxed 1 fist -0.35 straight"
+  },
+  "xpcopilot/fo/arm_right/finger_ring": {
+   "min": -0.35,
+   "max": 1,
+   "note": "ratio, 0 relaxed 1 fist -0.35 straight"
+  },
+  "xpcopilot/fo/arm_right/finger_little": {
+   "min": -0.35,
+   "max": 1,
+   "note": "ratio, 0 relaxed 1 fist -0.35 straight"
+  },
+  "xpcopilot/fo/arm_right/thumb": {
+   "min": -0.35,
+   "max": 1,
+   "note": "ratio, 0 relaxed 1 gripping"
+  },
+  "xpcopilot/fo/leg_right/hip": {
+   "min": -25,
+   "max": 20,
+   "note": "deg, + raises thigh"
+  },
+  "xpcopilot/fo/leg_right/splay": {
+   "min": -10,
+   "max": 20,
+   "note": "deg, + knee outward"
+  },
+  "xpcopilot/fo/leg_right/knee": {
+   "min": -40,
+   "max": 60,
+   "note": "deg, + straightens leg"
+  },
+  "xpcopilot/fo/leg_right/ankle": {
+   "min": -25,
+   "max": 30,
+   "note": "deg, + presses toes down"
+  }
+ }
+}

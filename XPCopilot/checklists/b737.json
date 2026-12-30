@@ -224,7 +224,7 @@
           "r": "Completed"
         },
         {
-          "c": "Altimeters",
+          "c": "Altimeters", "answer": "baro",
           "r": "Set"
         }
       ],

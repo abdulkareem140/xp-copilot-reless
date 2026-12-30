@@ -362,6 +362,7 @@
                                   "reply": "Parking brake released"
                                 },
               "AUTOBRAKE": {
+                        "slot_alias": {"autobrake": {"R T O": "max"}},
                               "_comment": "UNVERIFIED commands AirbusFBW/AbrkLo, AbrkMed, AbrkMax.",
                               "require": [
                                           {

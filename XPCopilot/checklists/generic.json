@@ -173,7 +173,7 @@
           "fo": true
         },
         {
-          "c": "Altimeters",
+          "c": "Altimeters", "answer": "baro",
           "r": "Set"
         }
       ]
@@ -187,7 +187,7 @@
           "r": "Confirmed"
         },
         {
-          "c": "Altimeters",
+          "c": "Altimeters", "answer": "baro",
           "r": "Set"
         },
         {

@@ -24,7 +24,7 @@
           "r": "Nav"
         },
         {
-          "c": "Altimeters",
+          "c": "Altimeters", "answer": "baro",
           "r": "Set"
         },
         {
@@ -261,7 +261,7 @@
           "fo": true
         },
         {
-          "c": "Altimeters",
+          "c": "Altimeters", "answer": "baro",
           "r": "Set"
         }
       ]
@@ -277,7 +277,7 @@
       "_comment": "Offered at ten thousand feet on the descent.",
       "items": [
         {
-          "c": "Altimeters",
+          "c": "Altimeters", "answer": "baro",
           "r": "Set"
         },
         {
@@ -326,7 +326,7 @@
           "r": "Complete"
         },
         {
-          "c": "Altimeters",
+          "c": "Altimeters", "answer": "baro",
           "r": "Set"
         },
         {

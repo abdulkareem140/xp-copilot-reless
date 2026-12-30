@@ -1,0 +1,39 @@
+{
+  "_comment": "The 3D F/O's poses (ToLiss Airbus). Joint values in the units of fo_joints.json (degrees, or 0..1); joints not named stay at rest (hands on the knees). 'actions': which pose an action reaches for (a name ending in * matches the start). 'look' poses move only the head and eyes.",
+  "poses": {
+    "rest": {},
+    "look_captain": {"head/yaw": -45, "head/pitch": -3, "eyes/yaw": -15, "torso/yaw": -5},
+    "look_pfd": {"head/pitch": -12, "eyes/pitch": -6},
+    "look_nd": {"head/yaw": -10, "head/pitch": -15, "eyes/pitch": -5},
+    "look_ecam": {"head/yaw": -30, "head/pitch": -18, "eyes/yaw": -8},
+    "look_out": {"head/yaw": 8, "head/pitch": 3},
+    "look_out_left": {"head/yaw": -20, "head/pitch": 2},
+    "overhead": {"head/pitch": 28, "head/yaw": -8, "torso/pitch": -4,
+                 "arm_left/shoulder_flex": 95, "arm_left/shoulder_abduct": 5, "arm_left/elbow": -20, "arm_left/wrist_pitch": 20,
+                 "arm_left/finger_index": -0.35, "arm_left/finger_middle": 0.7, "arm_left/finger_ring": 0.8, "arm_left/finger_little": 0.8, "arm_left/thumb": 0.5},
+    "fcu": {"head/pitch": 5, "head/yaw": -15, "torso/pitch": 8,
+            "arm_left/shoulder_flex": 70, "arm_left/shoulder_abduct": -12, "arm_left/elbow": -45,
+            "arm_left/finger_index": 0.3, "arm_left/finger_middle": 0.5, "arm_left/finger_ring": 0.8, "arm_left/finger_little": 0.8, "arm_left/thumb": 0.6},
+    "gear": {"arm_left/shoulder_flex": 81.3, "arm_left/shoulder_abduct": 3.1, "arm_left/shoulder_twist": -42.8, "arm_left/elbow": -52.8, "arm_left/reach": -5.5, "torso/pitch": 16.3, "arm_left/wrist_pitch": 9.5, "head/pitch": -12, "head/yaw": -25, "arm_left/finger_index": 0.7, "arm_left/finger_middle": 0.75, "arm_left/finger_ring": 0.75, "arm_left/finger_little": 0.75, "arm_left/thumb": 0.6, "torso/roll": -3},
+    "pedestal": {"arm_left/shoulder_flex": 7.9, "arm_left/shoulder_abduct": 42.0, "arm_left/shoulder_twist": -5.9, "arm_left/elbow": -35.6, "arm_left/reach": 5.4, "torso/pitch": -10.0, "arm_left/wrist_pitch": 16.2, "head/pitch": -28, "head/yaw": -38, "arm_left/finger_index": -0.3, "arm_left/finger_middle": 0.6, "arm_left/finger_ring": 0.7, "arm_left/finger_little": 0.7, "arm_left/thumb": 0.4, "torso/roll": -5, "torso/yaw": -8},
+    "flaps": {"arm_left/shoulder_flex": 4.6, "arm_left/shoulder_abduct": 39.2, "arm_left/shoulder_twist": -4.5, "arm_left/elbow": -10.8, "arm_left/reach": -10.0, "torso/pitch": -10.0, "arm_left/wrist_pitch": 23.6, "head/pitch": -28, "head/yaw": -42, "arm_left/finger_index": 0.7, "arm_left/finger_middle": 0.75, "arm_left/finger_ring": 0.75, "arm_left/finger_little": 0.75, "arm_left/thumb": 0.6, "torso/roll": -5, "torso/yaw": -10},
+    "mcdu": {"arm_left/shoulder_flex": 57.1, "arm_left/shoulder_abduct": 20.9, "arm_left/shoulder_twist": -51.3, "arm_left/elbow": -52.9, "arm_left/reach": -3.1, "torso/pitch": 5.2, "arm_left/wrist_pitch": 10.8, "head/pitch": -22, "head/yaw": -30, "arm_left/finger_index": -0.3, "arm_left/finger_middle": 0.6, "arm_left/finger_ring": 0.7, "arm_left/finger_little": 0.7, "arm_left/thumb": 0.4, "torso/roll": -3, "torso/yaw": -6},
+    "chrono": {"head/pitch": 5, "torso/pitch": 6,
+               "arm_right/shoulder_flex": 75, "arm_right/shoulder_abduct": -5, "arm_right/elbow": -40,
+               "arm_right/finger_index": -0.35, "arm_right/finger_middle": 0.7, "arm_right/finger_ring": 0.8, "arm_right/finger_little": 0.8, "arm_right/thumb": 0.5}
+  },
+  "actions": {
+    "ADIRS": "overhead", "APU*": "overhead", "BEACON": "overhead", "LANDING_LIGHTS": "overhead", "NAV_LIGHTS": "overhead",
+    "RWY_TURNOFF": "overhead", "SEATBELTS": "overhead", "STROBES": "overhead", "TAXI_LIGHT*": "overhead", "WING_LIGHTS": "overhead",
+    "ALL_LIGHTS": "overhead", "PACKS": "overhead", "ENG_ANTI_ICE": "overhead", "WING_ANTI_ICE": "overhead", "NO_SMOKING": "overhead",
+    "ALT_*": "fcu", "AP*": "fcu", "ATHR*": "fcu", "LOC_ARM": "fcu", "HDG_*": "fcu", "SPD_*": "fcu", "SET_*": "fcu",
+    "BARO_STD": "fcu", "QNH": "fcu", "ALTIMETER": "fcu", "FD*": "fcu",
+    "GEAR*": "gear", "AUTOBRAKE": "gear",
+    "FLAPS": "flaps",
+    "PARK_BRAKE*": "pedestal", "SQUAWK": "pedestal", "TCAS": "pedestal", "WX_RADAR": "pedestal", "COM*": "pedestal",
+    "NAV1*": "pedestal", "NAV2*": "pedestal", "XPDR*": "pedestal", "ENGINE*": "pedestal", "SPOILERS*": "pedestal",
+    "MINIMUMS_SET": "mcdu", "V_SPEEDS*": "mcdu",
+    "CHRONO_*": "chrono"
+  },
+  "glances": ["look_pfd", "look_nd", "look_pfd", "look_ecam", "look_out", "look_out_left", "look_pfd"]
+}

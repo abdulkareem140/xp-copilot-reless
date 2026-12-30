@@ -11,7 +11,7 @@ XPCopilot is a native X-Plane 12 plugin (C++, XPLM SDK 4.x) that acts as your Pi
 - **Everything runs offline.** Speech recognition is Vosk and the voice is Piper (four natural voices included: American and British, male and female) or the system voice. There is no cloud service and no subscription.
 - **New aircraft without recompiling.** Each aircraft is a JSON profile. A profile inherits the generic one and overrides only what differs.
 
-Status: **v1.11.0.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
+Status: **v1.12.0.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
 
 ## Supported aircraft
 
@@ -203,6 +203,31 @@ These checklists (`checklists/emergency.json`) are short memory aids, the same f
 ```
 
 (X-Plane's keyboard settings list a plugin's commands: search for its name.)
+
+## 3D First Officer (ToLiss Airbus only)
+A 3D F/O in the right seat of the ToLiss A319 / A320 / A321 / A330 / A340. He moves with what he does:
+- He looks at you when you talk (push-to-talk) and while he talks, and his jaw moves with his voice.
+- He reaches up for the overhead (lights, APU, signs, packs), forward for the FCU, for the gear lever and
+  autobrake, down to the pedestal (radios, transponder, TCAS, park brake) and the flaps lever, and for his chrono.
+- Between jobs he looks at the PFD, the ND, the ECAM or outside; he blinks and breathes.
+
+**To add him:** load the Airbus, then *Plugins > XPCopilot > 3D First Officer: add him to this Airbus*, and load
+the aircraft again. XPCopilot adds his object to that aircraft file (`.acf`) and keeps a backup of the file
+(`<name>.acf.xpcopilot-backup`); each variant (A319, A320, A321 ...) is added once. *Remove him from this
+aircraft* takes him out again; *Show / hide* hides him without removing him.
+
+**His seat** is worked out from the aircraft's eye point. To set it exactly, open *Settings > 3D F/O*:
+- **Sit him where I look from:** move your view (the head) to where the F/O's eyes should be in the right
+  seat, press it, and he sits there. Go back to your seat to check him.
+- **Left / right, Down / up, Forward / back:** 1 cm or 5 cm a press. **Reset** goes back to the eye point.
+- **Check a pose:** Rest, Look, Talk, Overhead, FCU, Gear, Pedestal, Flaps, MCDU, Chrono. He holds the pose
+  until you press it again, so you can see from your seat if his hand meets the control.
+
+The place is kept per aircraft. The same moves are commands too: `XPCopilot/fo3d/seat_forward`, `seat_back`,
+`seat_up`, `seat_down`, `seat_left`, `seat_right` (1 cm a press).
+
+His poses are in `3d/fo_poses.json` (angles per joint, and which action reaches for which pose), so they can be
+tuned without a new build: *Reload profiles and phrases* does not reload them, restart X-Plane.
 
 ## APU
 
