@@ -452,7 +452,7 @@
                                                 {"set": "AirbusFBW/APUMaster", "value": 1}
                                               ]
                                       },
-                                      {"wait": 1.0},
+                                      {"wait": 4.0, "_comment": "the APU flap opens first: START pressed at once is not taken"},
                                       {
                                         "try": [
                                                 {"cmd": "toliss_airbus/apucommands/StarterOn"},
@@ -467,7 +467,7 @@
                                                   {"dataref": "AirbusFBW/APUAvail", "value": 1}
                                                 ]
                                         },
-                              "timeout": 8,
+                              "timeout": 12,
                               "reply": "APU starting",
                               "fail_reply": "APU did not start"
                             },

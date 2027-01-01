@@ -1,11 +1,11 @@
 LICENSE|896953970
-README.md|1101076332
+README.md|430168775
 THIRD_PARTY_NOTICES.md|399643782
 phrases.json|705383145
 voice_training.json|1961119362
 3d/fo_joints.json|1595788248
 3d/fo_poses.json|550286971
-3d/xpcopilot_fo.obj|3004212721
+3d/xpcopilot_fo.obj|737244719
 3d/xpcopilot_fo.png|2403173128
 3d/xpcopilot_fo_NML.png|1012739484
 checklists/a320.json|3443991698
@@ -415,11 +415,11 @@ profiles/ff_757f.json|1956763071
 profiles/ff_777.json|4212670172
 profiles/rotate_md11.json|281818450
 profiles/rotate_md11f.json|873539241
-profiles/toliss_a32x.json|3547065916
+profiles/toliss_a32x.json|3065763521
 profiles/toliss_a33x.json|2234059762
 profiles/zibo_737.json|1558348362
 sounds/README.txt|2065824628
-win_x64/XPCopilot.xpl|1454012340
+win_x64/XPCopilot.xpl|3631881329
 win_x64/libgcc_s_seh-1.dll|4262413580
 win_x64/libstdc++-6.dll|2858287396
 win_x64/libvosk.dll|1864734012
