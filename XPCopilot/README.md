@@ -11,7 +11,7 @@ XPCopilot is a native X-Plane 12 plugin (C++, XPLM SDK 4.x) that acts as your Pi
 - **Everything runs offline.** Speech recognition is Vosk and the voice is Piper (four natural voices included: American and British, male and female) or the system voice. There is no cloud service and no subscription.
 - **New aircraft without recompiling.** Each aircraft is a JSON profile. A profile inherits the generic one and overrides only what differs.
 
-Status: **v1.12.2.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
+Status: **v1.12.3.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
 
 ## Supported aircraft
 
@@ -211,14 +211,14 @@ A 3D F/O in the right seat of the ToLiss A319 / A320 / A321 / A330 / A340. He mo
   autobrake, down to the pedestal (radios, transponder, TCAS, park brake) and the flaps lever, and for his chrono.
 - Between jobs he looks at the PFD, the ND, the ECAM or outside; he blinks and breathes.
 
-**He comes in by himself:** the first time a ToLiss Airbus loads, XPCopilot puts him in the place of the
-ToLiss F/O figure (`objects/Copilot.obj`, kept as `Copilot.obj.xpcopilot-backup`), and asks you to load the
-aircraft again once. He sits exactly where the ToLiss figure sat and moves with the F/O seat. The aircraft file
-(`.acf`) is never changed: ToLiss checks it, and hides the cockpit when it differs.
+**He comes in by himself:** in a ToLiss Airbus XPCopilot draws him in the right seat, where the ToLiss F/O
+figure sits, and he moves with the F/O seat. The ToLiss figure is hidden while he is shown. No file of the
+aircraft is changed: the ToLiss hides its whole cockpit when one is. (If 1.12.0 to 1.12.2 changed the aircraft,
+XPCopilot puts it back by itself; load the aircraft once more then.)
 
 **Settings > 3D F/O:**
-- **Remove** puts the ToLiss figure back, and he is not added again in that aircraft. **Add him** brings him back.
-- **Shown** hides him without removing him (it also switches the ToLiss pilot-figure option).
+- **Remove** takes him out, the ToLiss figure comes back, and he is not added again in that aircraft. **Add him** brings him back.
+- **Shown** hides him without removing him (the ToLiss figure shows while he is hidden).
 - **Left / right, Down / up, Forward / back:** 1 cm or 5 cm a press, kept per aircraft. **Reset** puts him back
   onto the ToLiss seat. The moves are commands too: `XPCopilot/fo3d/seat_forward`, `seat_back`, `seat_up`,
   `seat_down`, `seat_left`, `seat_right`.
