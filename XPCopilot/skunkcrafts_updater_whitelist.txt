@@ -1,5 +1,5 @@
 LICENSE|896953970
-README.md|430168775
+README.md|1063966988
 THIRD_PARTY_NOTICES.md|399643782
 phrases.json|705383145
 voice_training.json|1961119362
@@ -419,7 +419,7 @@ profiles/toliss_a32x.json|3065763521
 profiles/toliss_a33x.json|2234059762
 profiles/zibo_737.json|1558348362
 sounds/README.txt|2065824628
-win_x64/XPCopilot.xpl|3631881329
+win_x64/XPCopilot.xpl|983954891
 win_x64/libgcc_s_seh-1.dll|4262413580
 win_x64/libstdc++-6.dll|2858287396
 win_x64/libvosk.dll|1864734012

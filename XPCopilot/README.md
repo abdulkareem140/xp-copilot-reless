@@ -11,7 +11,7 @@ XPCopilot is a native X-Plane 12 plugin (C++, XPLM SDK 4.x) that acts as your Pi
 - **Everything runs offline.** Speech recognition is Vosk and the voice is Piper (four natural voices included: American and British, male and female) or the system voice. There is no cloud service and no subscription.
 - **New aircraft without recompiling.** Each aircraft is a JSON profile. A profile inherits the generic one and overrides only what differs.
 
-Status: **v1.12.5.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
+Status: **v1.12.6.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
 
 ## Supported aircraft
 
@@ -229,6 +229,10 @@ him off, to test whether he has to do with it at all.
   `seat_down`, `seat_left`, `seat_right`.
 - **Check a pose:** Rest, Look, Talk, Overhead, FCU, Gear, Pedestal, Flaps, MCDU, Chrono. He holds the pose until
   you press it again, so you can see from your seat whether his hand meets the control.
+- **Each control its own hand position:** the row above the poses goes through every control he works
+  (landing lights, APU master, gear, flaps ...) with **<** and **>**. Press **Hold**: he puts his hand there, and
+  you move it with the controls below. From then on he uses that position for that control alone. A control
+  you have not set shares its group pose (shown as "as overhead", "as fcu" ...).
 - **Move his hand:** while a pose is held, choose Left hand or Right hand and a joint with **<** and **>**
   (arm up / down, arm out / in, elbow, wrist, fingers ...), then move it with **-5 -1 +1 +5**. He moves at once.
   Your changes are kept in `fo_poses_user.json` (an update does not replace it); **Reset this pose** goes back to
