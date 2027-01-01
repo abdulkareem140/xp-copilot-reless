@@ -11,7 +11,7 @@ XPCopilot is a native X-Plane 12 plugin (C++, XPLM SDK 4.x) that acts as your Pi
 - **Everything runs offline.** Speech recognition is Vosk and the voice is Piper (four natural voices included: American and British, male and female) or the system voice. There is no cloud service and no subscription.
 - **New aircraft without recompiling.** Each aircraft is a JSON profile. A profile inherits the generic one and overrides only what differs.
 
-Status: **v1.12.3.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
+Status: **v1.12.4.** Tested against a simulated X-Plane; first reports from the real sim are coming in. See [Testing status](#testing-status).
 
 ## Supported aircraft
 
@@ -215,6 +215,11 @@ A 3D F/O in the right seat of the ToLiss A319 / A320 / A321 / A330 / A340. He mo
 figure sits, and he moves with the F/O seat. The ToLiss figure is hidden while he is shown. No file of the
 aircraft is changed: the ToLiss hides its whole cockpit when one is. (If 1.12.0 to 1.12.2 changed the aircraft,
 XPCopilot puts it back by itself; load the aircraft once more then.)
+
+**If the ToLiss cockpit goes missing:** send `Resources/plugins/XPCopilot/cockpit_log.txt` with your Log.txt. At
+each aircraft load it writes down the aircraft's files, what XPCopilot put back, everything XPCopilot wrote to the
+aircraft, and the ToLiss switches that hide or show the cockpit. **3D F/O: Off** in Settings turns everything of
+him off, to test whether he has to do with it at all.
 
 **Settings > 3D F/O:**
 - **Remove** takes him out, the ToLiss figure comes back, and he is not added again in that aircraft. **Add him** brings him back.
